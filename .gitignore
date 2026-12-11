@@ -1,0 +1,23 @@
+# Virtual environments & caches
+.venv/
+.uv_cache/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large model weights & compiled binaries
+*.gguf
+*.safetensors
+*.bin
+*.sq8
+*.sq4
+*.o
+*.a
+benchmarks/vision_eval
+scratch/
+
+# Raw per-run benchmark output images (summaries & assets/ figures are tracked)
+benchmarks/ablation_ideogram_384/*/
+benchmarks/results_flux2_512/*/
+!benchmarks/ablation_ideogram_384/*.json
+!benchmarks/results_flux2_512/*.json

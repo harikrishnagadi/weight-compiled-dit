@@ -1,0 +1,322 @@
+diff --git a/src/model/diffusion/ideogram4.hpp b/src/model/diffusion/ideogram4.hpp
+index eac8092..85050cd 100644
+--- a/src/model/diffusion/ideogram4.hpp
++++ b/src/model/diffusion/ideogram4.hpp
+@@ -4,8 +4,11 @@
+ #include <algorithm>
+ #include <cinttypes>
+ #include <cmath>
++#include <cstdio>
+ #include <cstdlib>
++#include <fstream>
+ #include <memory>
++#include <sstream>
+ #include <string>
+ #include <vector>
+ #include "core/pe_cache.h"
+@@ -424,7 +427,12 @@ namespace Ideogram4 {
+                              ggml_tensor* pe,
+                              ggml_tensor* image_indicator_ids,
+                              ggml_tensor* reference_indicator_ids,
+-                             const std::vector<ggml_tensor*>& references) {
++                             const std::vector<ggml_tensor*>& references,
++                             std::vector<ggml_tensor*>* trace_states = nullptr,
++                             int trough_a                            = -1,
++                             int trough_b                            = -1,
++                             ggml_tensor* trough_inject              = nullptr,
++                             ggml_tensor** trough_delta_out          = nullptr) {
+             int64_t W = x->ne[0];
+             int64_t H = x->ne[1];
+             int64_t N = x->ne[3];
+@@ -475,10 +483,29 @@ namespace Ideogram4 {
+             auto t_cond      = t_embedding->forward(ctx, timestep);
+             auto adaln_input = ggml_silu(ctx->ggml_ctx, adaln_proj->forward(ctx, t_cond));
+ 
++            if (trace_states) {
++                trace_states->clear();
++                trace_states->push_back(h);
++            }
++            ggml_tensor* h_at_a = nullptr;
+             for (int i = 0; i < config.num_layers; ++i) {
++                if (i == trough_a) {
++                    h_at_a = h;
++                    if (trough_inject != nullptr && trough_b > trough_a) {
++                        h = ggml_add(ctx->ggml_ctx, h, trough_inject);
++                        i = trough_b - 1;
++                        continue;
++                    }
++                }
+                 auto block = std::dynamic_pointer_cast<Ideogram4TransformerBlock>(blocks["layers." + std::to_string(i)]);
+                 h          = block->forward(ctx, h, pe, adaln_input, nullptr);
+                 sd::ggml_graph_cut::mark_graph_cut(h, "ideogram4.layers." + std::to_string(i), "hidden");
++                if (trace_states) {
++                    trace_states->push_back(h);
++                }
++                if (trough_delta_out != nullptr && trough_inject == nullptr && h_at_a != nullptr && i == trough_b - 1) {
++                    *trough_delta_out = ggml_sub(ctx->ggml_ctx, h, h_at_a);
++                }
+             }
+ 
+             if (h->ne[1] > W * H) {
+@@ -494,6 +521,59 @@ namespace Ideogram4 {
+     class Ideogram4Runner : public DiffusionModelRunner {
+         sd::PECache pe_cache_;
+ 
++        // --- Weight-Compiled Trough Reuse & Trace State ---
++        int step_counter_       = 0;
++        float prev_timestep_    = -1.0f;
++        int64_t cached_ne0_     = 0;
++        int64_t cached_ne1_     = 0;
++        int last_full_step_     = -1;
++        int prev_full_gap_      = 1;
++        std::vector<float> trough_curr_;
++        std::vector<float> trough_prev_;
++        std::vector<float> trough_pred_buf_;
++        std::vector<std::vector<float>> trace_prev_deltas_;
++        std::vector<std::vector<float>> trace_prev2_states_;
++        std::vector<std::vector<float>> trace_prev1_states_;
++        std::vector<std::string> trace_json_steps_;
++
++        struct TroughSpec {
++            bool enabled = false;
++            int a = -1, b = -1;
++            std::string mask;
++            float alpha = 0.0f;
++        };
++
++        static TroughSpec parse_trough_env() {
++            TroughSpec sp;
++            const char* env = std::getenv("IDEO_TROUGH");
++            if (!env || !env[0]) return sp;
++            std::string s(env);
++            std::vector<std::string> parts;
++            std::stringstream ss(s);
++            std::string item;
++            while (std::getline(ss, item, ':')) parts.push_back(item);
++            if (parts.size() >= 3) {
++                sp.a = std::atoi(parts[0].c_str());
++                sp.b = std::atoi(parts[1].c_str());
++                sp.mask = parts[2];
++                if (parts.size() >= 4) sp.alpha = std::atof(parts[3].c_str());
++                if (sp.a >= 0 && sp.b > sp.a && !sp.mask.empty()) sp.enabled = true;
++            }
++            return sp;
++        }
++
++        void reset_trajectory_state() {
++            step_counter_ = 0;
++            last_full_step_ = -1;
++            prev_full_gap_ = 1;
++            trough_curr_.clear();
++            trough_prev_.clear();
++            trace_prev_deltas_.clear();
++            trace_prev1_states_.clear();
++            trace_prev2_states_.clear();
++            trace_json_steps_.clear();
++        }
++
+     protected:
+         bool should_use_uncond_model(const DiffusionParams& diffusion_params) const {
+             return has_uncond_model &&
+@@ -544,7 +624,12 @@ namespace Ideogram4 {
+                                  const sd::Tensor<float>& timesteps_tensor,
+                                  const sd::Tensor<float>& context_tensor,
+                                  const std::vector<sd::Tensor<float>>* reference_latents,
+-                                 bool use_uncond_model = false) {
++                                 bool use_uncond_model,
++                                 std::vector<ggml_tensor*>* trace_states_out,
++                                 int trough_a,
++                                 int trough_b,
++                                 bool do_trough_skip,
++                                 ggml_tensor** trough_delta_tensor_out) {
+             ggml_cgraph* gf        = new_graph_custom(IDEOGRAM4_GRAPH_SIZE);
+             ggml_tensor* x         = make_input(x_tensor);
+             ggml_tensor* timesteps = make_input(timesteps_tensor);
+@@ -611,7 +696,25 @@ namespace Ideogram4 {
+                 set_backend_tensor_data(ref_indicator, reference_indicator_vec.data());
+             }
+ 
+-            ggml_tensor* out = active_model.forward(&runner_ctx, x, timesteps, context, pe, indicator, ref_indicator, references);
++            ggml_tensor* trough_inject = nullptr;
++            if (do_trough_skip && !trough_pred_buf_.empty()) {
++                trough_inject = ggml_new_tensor_3d(compute_ctx, GGML_TYPE_F32, config.emb_dim, pos_len, 1);
++                set_backend_tensor_data(trough_inject, trough_pred_buf_.data());
++            }
++
++            ggml_tensor* out = active_model.forward(&runner_ctx, x, timesteps, context, pe, indicator, ref_indicator, references,
++                                                    trace_states_out, trough_a, trough_b, trough_inject, trough_delta_tensor_out);
++            if (trough_delta_tensor_out && *trough_delta_tensor_out) {
++                ggml_set_output(*trough_delta_tensor_out);
++                ggml_build_forward_expand(gf, *trough_delta_tensor_out);
++            }
++            if (trace_states_out) {
++                for (auto* t : *trace_states_out) {
++                    ggml_set_output(t);
++                    ggml_build_forward_expand(gf, t);
++                }
++            }
++            // Keep `out` as the LAST node in `gf` so GGMLRunner::prepare_compute_graph selects it as final_result_name!
+             ggml_build_forward_expand(gf, out);
+             return gf;
+         }
+@@ -622,10 +725,158 @@ namespace Ideogram4 {
+                                   const sd::Tensor<float>& context,
+                                   const std::vector<sd::Tensor<float>>* references,
+                                   bool use_uncond_model = false) {
++            float cur_t = timesteps.empty() ? 0.0f : timesteps[0];
++            int64_t pos_len = (context.empty() ? 0 : context.shape()[1]) + x.shape()[0] * x.shape()[1];
++            // Ideogram 4.6 uses increasing t (0 -> 1); Ideogram 4.0 uses decreasing t (1 -> 0).
++            bool new_traj = (prev_timestep_ < 0.0f || cached_ne1_ != pos_len);
++            if (!new_traj) {
++                if (config.has_reference_projection) {
++                    if (cur_t < prev_timestep_ - 1e-4f) new_traj = true;
++                } else {
++                    if (cur_t > prev_timestep_ + 1e-4f) new_traj = true;
++                }
++            }
++            if (new_traj) {
++                reset_trajectory_state();
++                cached_ne0_ = config.emb_dim;
++                cached_ne1_ = pos_len;
++            }
++            prev_timestep_ = cur_t;
++
++            const char* trace_path = std::getenv("IDEO_TRACE");
++            bool do_trace = (trace_path != nullptr && trace_path[0] != '\0');
++            TroughSpec ts = parse_trough_env();
++
++            bool do_skip = false;
++            if (ts.enabled && !trough_curr_.empty() && step_counter_ < (int)ts.mask.size() && ts.mask[step_counter_] == '0') {
++                do_skip = true;
++                size_t n = trough_curr_.size();
++                trough_pred_buf_.resize(n);
++                if (ts.alpha > 1e-6f && trough_prev_.size() == n && prev_full_gap_ > 0) {
++                    float scale = ts.alpha * float(step_counter_ - last_full_step_) / float(prev_full_gap_);
++                    for (size_t k = 0; k < n; ++k) {
++                        trough_pred_buf_[k] = trough_curr_[k] + scale * (trough_curr_[k] - trough_prev_[k]);
++                    }
++                } else {
++                    trough_pred_buf_ = trough_curr_;
++                }
++                LOG_INFO("[IDEO_TROUGH] step=%d t=%.4f SKIP L%02d..L%02d (alpha=%.2f)", step_counter_, cur_t, ts.a, ts.b - 1, ts.alpha);
++            } else if (ts.enabled) {
++                LOG_INFO("[IDEO_TROUGH] step=%d t=%.4f FULL (cache L%02d..L%02d)", step_counter_, cur_t, ts.a, ts.b - 1);
++            }
++
++            std::vector<ggml_tensor*> trace_tensors;
++            ggml_tensor* trough_delta_t = nullptr;
++
+             auto get_graph = [&]() -> ggml_cgraph* {
+-                return build_graph(x, timesteps, context, references, use_uncond_model);
++                trace_tensors.clear();
++                trough_delta_t = nullptr;
++                return build_graph(x, timesteps, context, references, use_uncond_model,
++                                   do_trace ? &trace_tensors : nullptr,
++                                   ts.enabled ? ts.a : -1,
++                                   ts.enabled ? ts.b : -1,
++                                   do_skip,
++                                   (ts.enabled && !do_skip) ? &trough_delta_t : nullptr);
++            };
++
++            auto read_cb = [&]() -> bool {
++                if (ts.enabled && !do_skip && trough_delta_t != nullptr) {
++                    size_t ne = (size_t)ggml_nelements(trough_delta_t);
++                    trough_prev_ = std::move(trough_curr_);
++                    trough_curr_.resize(ne);
++                    ggml_backend_tensor_get(trough_delta_t, trough_curr_.data(), 0, ne * sizeof(float));
++                    if (last_full_step_ >= 0) prev_full_gap_ = std::max(1, step_counter_ - last_full_step_);
++                    last_full_step_ = step_counter_;
++                }
++                if (do_trace && !trace_tensors.empty()) {
++                    int nL = (int)trace_tensors.size() - 1;
++                    std::vector<std::vector<float>> states(trace_tensors.size());
++                    for (size_t i = 0; i < trace_tensors.size(); ++i) {
++                        size_t ne = (size_t)ggml_nelements(trace_tensors[i]);
++                        states[i].resize(ne);
++                        ggml_backend_tensor_get(trace_tensors[i], states[i].data(), 0, ne * sizeof(float));
++                    }
++                    std::vector<std::vector<float>> deltas(nL);
++                    std::ostringstream js;
++                    js << "{\"step\":" << step_counter_ << ",\"t\":" << cur_t << ",\"layers\":[";
++                    for (int l = 0; l < nL; ++l) {
++                        size_t ne = states[l].size();
++                        deltas[l].resize(ne);
++                        double norm_h = 0, norm_d = 0, dot = 0, norm_p = 0, diff2 = 0;
++                        bool has_prev = (l < (int)trace_prev_deltas_.size() && trace_prev_deltas_[l].size() == ne);
++                        for (size_t k = 0; k < ne; ++k) {
++                            float d = states[l + 1][k] - states[l][k];
++                            deltas[l][k] = d;
++                            norm_h += double(states[l][k]) * states[l][k];
++                            norm_d += double(d) * d;
++                            if (has_prev) {
++                                float p = trace_prev_deltas_[l][k];
++                                dot += double(d) * p;
++                                norm_p += double(p) * p;
++                                double df = double(d) - p;
++                                diff2 += df * df;
++                            }
++                        }
++                        double rel_d = std::sqrt(norm_d / (norm_h + 1e-12));
++                        double cos_s = has_prev ? (dot / (std::sqrt(norm_d * norm_p) + 1e-12)) : 0.0;
++                        double rel_e = has_prev ? std::sqrt(diff2 / (norm_d + 1e-12)) : 0.0;
++                        if (l > 0) js << ",";
++                        js << "{\"l\":" << l << ",\"rel_delta\":" << rel_d << ",\"cos_prev\":" << cos_s << ",\"rel_err_prev\":" << rel_e << "}";
++                    }
++                    // Also compute candidate contiguous troughs (a, b) reuse & Taylor error
++                    js << "],\"troughs\":[";
++                    const int cand[][2] = {{4,20},{4,24},{4,28},{6,22},{6,26},{6,28},{8,24},{8,26},{8,28},{10,26},{10,28},{12,28}};
++                    bool first_tr = true;
++                    for (auto& ab : cand) {
++                        int a = ab[0], b = ab[1];
++                        if (b > nL) continue;
++                        size_t ne = states[0].size();
++                        bool hp1 = (trace_prev1_states_.size() == states.size());
++                        bool hp2 = (trace_prev2_states_.size() == states.size());
++                        double nd = 0, np1 = 0, dot = 0, err0 = 0, err1 = 0;
++                        for (size_t k = 0; k < ne; ++k) {
++                            double d0 = double(states[b][k]) - states[a][k];
++                            nd += d0 * d0;
++                            if (hp1) {
++                                double d1 = double(trace_prev1_states_[b][k]) - trace_prev1_states_[a][k];
++                                np1 += d1 * d1;
++                                dot += d0 * d1;
++                                double e0 = d0 - d1;
++                                err0 += e0 * e0;
++                                if (hp2) {
++                                    double d2 = double(trace_prev2_states_[b][k]) - trace_prev2_states_[a][k];
++                                    double pred = 2.0 * d1 - d2;
++                                    double e1 = d0 - pred;
++                                    err1 += e1 * e1;
++                                }
++                            }
++                        }
++                        double cos_t = hp1 ? (dot / (std::sqrt(nd * np1) + 1e-12)) : 0.0;
++                        double re0   = hp1 ? std::sqrt(err0 / (nd + 1e-12)) : 0.0;
++                        double re1   = hp2 ? std::sqrt(err1 / (nd + 1e-12)) : 0.0;
++                        if (!first_tr) js << ",";
++                        first_tr = false;
++                        js << "{\"a\":" << a << ",\"b\":" << b << ",\"cos\":" << cos_t << ",\"err0\":" << re0 << ",\"err1\":" << re1 << "}";
++                    }
++                    js << "]}";
++                    trace_json_steps_.push_back(js.str());
++                    // Flush trace JSON on every step so it's always complete
++                    std::ofstream ofs(trace_path);
++                    ofs << "[\n";
++                    for (size_t i = 0; i < trace_json_steps_.size(); ++i) {
++                        ofs << "  " << trace_json_steps_[i] << (i + 1 < trace_json_steps_.size() ? ",\n" : "\n");
++                    }
++                    ofs << "]\n";
++                    trace_prev_deltas_  = std::move(deltas);
++                    trace_prev2_states_ = std::move(trace_prev1_states_);
++                    trace_prev1_states_ = std::move(states);
++                }
++                return true;
+             };
+-            return restore_trailing_singleton_dims(GGMLRunner::compute(get_graph, n_threads, false), x.dim());
++
++            auto res = restore_trailing_singleton_dims(GGMLRunner::compute(get_graph, n_threads, false, false, read_cb), x.dim());
++            step_counter_++;
++            return res;
+         }
+ 
+         sd::Tensor<float> compute(int n_threads,

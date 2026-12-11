@@ -1,0 +1,102 @@
+[
+  {
+    "id": "portrait_indian_fashion",
+    "category": "portrait",
+    "seed": 42,
+    "prompt": "a fashion model in india with colors popping out, editorial studio photography"
+  },
+  {
+    "id": "portrait_barista",
+    "category": "portrait",
+    "seed": 101,
+    "prompt": "close-up portrait of a smiling barista in a sunlit cafe, shallow depth of field, 85mm lens"
+  },
+  {
+    "id": "portrait_elderly_craftsman",
+    "category": "portrait",
+    "seed": 202,
+    "prompt": "documentary portrait of an elderly Japanese ceramicist in his workshop, natural window light, crisp facial detail"
+  },
+  {
+    "id": "portrait_violinist",
+    "category": "portrait",
+    "seed": 303,
+    "prompt": "studio portrait of a young woman playing a wooden violin, warm rim lighting, realistic eyes and hands"
+  },
+  {
+    "id": "text_neon_open",
+    "category": "typography",
+    "seed": 42,
+    "target_text": "OPEN",
+    "prompt": "a neon sign reading OPEN on a rainy cyberpunk street at night"
+  },
+  {
+    "id": "text_mug_morning",
+    "category": "typography",
+    "seed": 77,
+    "target_text": "MORNING",
+    "prompt": "a sunlit studio photograph of a ceramic coffee mug with bold black text MORNING printed on it, wooden table"
+  },
+  {
+    "id": "text_magazine_studio",
+    "category": "typography",
+    "seed": 88,
+    "target_text": "STUDIO",
+    "prompt": "a minimalist luxury fashion magazine cover with bold serif title STUDIO at the top center, clean ivory background"
+  },
+  {
+    "id": "text_road_stop",
+    "category": "typography",
+    "seed": 99,
+    "target_text": "STOP",
+    "prompt": "a red octagonal street sign reading STOP along a misty coastal highway at dawn, photorealistic"
+  },
+  {
+    "id": "obj_coffee_mug",
+    "category": "object",
+    "seed": 777,
+    "prompt": "a sunlit studio photograph of a ceramic coffee mug on a wooden table"
+  },
+  {
+    "id": "obj_red_fox",
+    "category": "object",
+    "seed": 123,
+    "prompt": "a red fox sitting in snow, crisp winter morning light, sharp fur texture"
+  },
+  {
+    "id": "obj_morpho_butterfly",
+    "category": "object",
+    "seed": 456,
+    "prompt": "macro photography of a blue morpho butterfly on a green leaf with glistening dewdrops"
+  },
+  {
+    "id": "obj_mechanical_watch",
+    "category": "object",
+    "seed": 789,
+    "prompt": "product macro photograph of a brushed steel mechanical chronograph wristwatch on dark slate stone"
+  },
+  {
+    "id": "scene_sports_car",
+    "category": "scene",
+    "seed": 777,
+    "prompt": "a cinematic shot of a vintage sports car parked in a misty pine forest"
+  },
+  {
+    "id": "scene_tokyo_alley",
+    "category": "scene",
+    "seed": 555,
+    "prompt": "wide angle photograph of a narrow lantern-lit alley in Kyoto during light rain, wet cobblestones reflecting warm glow"
+  },
+  {
+    "id": "scene_brutalist_museum",
+    "category": "scene",
+    "seed": 666,
+    "prompt": "architectural photography of a minimalist concrete art museum with dramatic geometric skylights and afternoon shadows"
+  },
+  {
+    "id": "scene_alpine_lake",
+    "category": "scene",
+    "seed": 888,
+    "prompt": "landscape photograph of a calm turquoise alpine lake reflecting snow-capped peaks under golden hour clouds"
+  }
+]

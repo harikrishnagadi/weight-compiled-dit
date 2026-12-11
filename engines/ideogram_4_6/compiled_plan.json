@@ -1,0 +1,106 @@
+{
+  "n_steps": 12,
+  "n_layers": 34,
+  "detected_strict_span_cos94": {
+    "a": 0,
+    "b": 15,
+    "mean_cos": 0.9697
+  },
+  "detected_broad_span_cos90": {
+    "a": 0,
+    "b": 19,
+    "mean_cos": 0.9592
+  },
+  "low_rank_weight_candidates": [
+    {
+      "layer": 0,
+      "module": "attention.o",
+      "pr_rank": 170.0,
+      "dim": 4608,
+      "pr_frac": 0.0369,
+      "e512": 0.8369
+    },
+    {
+      "layer": 2,
+      "module": "attention.o",
+      "pr_rank": 132.6,
+      "dim": 4608,
+      "pr_frac": 0.0288,
+      "e512": 0.9159
+    },
+    {
+      "layer": 5,
+      "module": "attention.o",
+      "pr_rank": 222.5,
+      "dim": 4608,
+      "pr_frac": 0.0483,
+      "e512": 0.895
+    },
+    {
+      "layer": 5,
+      "module": "feed_forward.w1",
+      "pr_rank": 359.0,
+      "dim": 4608,
+      "pr_frac": 0.0779,
+      "e512": 0.3543
+    },
+    {
+      "layer": 5,
+      "module": "feed_forward.w2",
+      "pr_rank": 488.2,
+      "dim": 4608,
+      "pr_frac": 0.1059,
+      "e512": 0.4117
+    },
+    {
+      "layer": 10,
+      "module": "attention.o",
+      "pr_rank": 478.7,
+      "dim": 4608,
+      "pr_frac": 0.1039,
+      "e512": 0.7732
+    },
+    {
+      "layer": 10,
+      "module": "feed_forward.w1",
+      "pr_rank": 232.8,
+      "dim": 4608,
+      "pr_frac": 0.0505,
+      "e512": 0.4324
+    },
+    {
+      "layer": 10,
+      "module": "feed_forward.w2",
+      "pr_rank": 514.6,
+      "dim": 4608,
+      "pr_frac": 0.1117,
+      "e512": 0.4349
+    }
+  ],
+  "compiled_tiers": [
+    {
+      "tier": "Studio (Near-Lossless)",
+      "temporal_cache": "taylorseer",
+      "temporal_option": "warmup=3",
+      "trough_env": "4:19:1110100:0.0",
+      "trough_layers": "L04-L18 (15/34 layers)",
+      "theoretical_dit_speedup": 1.8
+    },
+    {
+      "tier": "Champion (Balanced)",
+      "temporal_cache": "spectrum",
+      "temporal_option": "warmup=3,window=2",
+      "trough_env": "4:19:11101000:0.0",
+      "trough_layers": "L04-L18 (15/34 layers)",
+      "theoretical_dit_speedup": 2.11
+    },
+    {
+      "tier": "Turbo (2.1x+)",
+      "temporal_cache": "spectrum",
+      "temporal_option": "warmup=3,window=2",
+      "trough_env": "0:19:11101000:0.0",
+      "trough_layers": "L00-L18 (19/34 layers)",
+      "theoretical_dit_speedup": 2.25
+    }
+  ]
+}
