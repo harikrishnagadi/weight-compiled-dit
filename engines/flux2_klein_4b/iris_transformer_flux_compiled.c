@@ -4210,9 +4210,11 @@ static float *forward_dev_flux(iris_transformer_flux_t *tf,
     double double_time = tf_get_time_ms() - start;
     start = tf_get_time_ms();
     int trough_mode = getenv("IRIS_TROUGH_MODE") ? atoi(getenv("IRIS_TROUGH_MODE")) : 0;
+    int trough_start = getenv("IRIS_TROUGH_START") ? atoi(getenv("IRIS_TROUGH_START")) : 6;
+    int trough_end   = getenv("IRIS_TROUGH_END")   ? atoi(getenv("IRIS_TROUGH_END"))   : 10;
     for (int l = 0; l < tf->num_single_layers; l++) {
         dev_single_flux_t *b = &d->single[l];
-        int is_trough = (l >= 6 && l <= 10);
+        int is_trough = (l >= trough_start && l <= trough_end);
         if (trough_mode == 1 && is_trough && cur_step == 0) continue;
         if (trough_mode == 2 && (l == 7 || l == 9)) continue;
         if ((trough_mode == 3 || trough_mode == 4) && is_trough && cur_step == 0 && trough_mode == 4) continue;
