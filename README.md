@@ -109,13 +109,31 @@ Compiling all 100 DiT linear layers with [`quantize_flux_nf4_svd.py`](engines/nu
 
 ## Track 4 (Research Paper Candidate) — `Semantic-RALU`: Cross-Attention Face & Text-Guided Spatial Acceleration
 
-Official CVPR 2026 Highlight **RALU** (`ignoww/RALU`) accelerates DiTs `4×–7×` spatially by running Stage 1 at low resolution and early-upsampling `up_ratio` (`10%–30%`) of patches in Stage 2 via `cv2.Canny` on an extra Stage-1 VAE decode. On textured backgrounds (forests, brick, city lights), `Canny` allocates scarce Stage-2 tokens to background edges while starving faces and emerging typography.
+Official CVPR 2026 Highlight **RALU** (`ignoww/RALU`) accelerates DiTs spatially by running Stage 1 at low resolution and early-upsampling `up_ratio` (`10%–30%`) of patches in Stage 2 via `cv2.Canny` on an extra Stage-1 VAE decode. On textured backgrounds (forests, brick, city lights), `Canny` allocates scarce Stage-2 tokens to background edges while starving subjects and emerging typography.
 
 **[`semantic_ralu/semantic_ralu_flux.py`](semantic_ralu/semantic_ralu_flux.py)** eliminates the Stage-1 VAE decode completely and replaces `Canny` with **Stage-1 Cross-Attention Spatial Concentration** ($c_j = (1 - H(p_j)/\log M)^\gamma$) + **Quoted-Text Span Boosting** + **Latent Spatial Gradient**, selecting the **exact same `top_k` token budget** (100% Iso-FLOP, slightly faster wall-clock).
 
-- **1-Click 100-Sample Colab A100/L4 Benchmark:** [`notebooks/eval_100_semantic_ralu_colab.ipynb`](notebooks/eval_100_semantic_ralu_colab.ipynb)
-- **Stratified Prompt Suite (`N=100`):** [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json) (`30 portrait`, `30 typography` with ground-truth `target_text`, `20 object`, `20 scene`)
-- Evaluates `ref_dense_28s`, `ralu_official`, `ralu_canny_fixed`, `semantic_ralu_entropy`, and `semantic_ralu_guided` with automated `LPIPS`, `SSIM`, `PSNR`, `CLIP`, MTCNN `Face-LPIPS`, EasyOCR `OCR CER`, and paired Wilcoxon signed-rank tests.
+### Verified `N = 100` Iso-FLOP Benchmark (`1024×1024`, Pure BF16 `Freepik/flux.1-lite-8B`, NVIDIA L4, `level=7` / `up_ratio=0.10`)
+Full per-image results & paired Wilcoxon tests in [`semantic_ralu/results_N100_L7_1024.json`](semantic_ralu/results_N100_L7_1024.json) (`30 portrait`, `30 typography`, `20 object`, `20 scene`, 500 `1024×1024` images generated via [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py)):
+
+| Config (`1024×1024`, `N=100`, exact Iso-FLOP) | Time | Spd | **PickScore ↑** | **CLIP ↑** | **CLIPSim ↑** | **FID ↓** | **OCR CER ↓** | **OCR Acc ↑** | **LPIPS ↓** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `ref_dense_28s` (28-step Dense BF16) | `40.74 s` | `1.00×` | `23.0705` | `0.3733` | `1.0000` | `0.00` | `0.1484` | `80.0%` (`24/30`) | `0.0000` |
+| `ralu_official` (CVPR '26 Highlight, `Canny`) | `9.86 s` | `4.13×` | `22.7409` | `0.3696` | `0.8802` | `131.98` | `0.1518` | `66.7%` (`20/30`) | `0.6489` |
+| `ralu_canny_fixed` (`[-1,1]→[0,1]` fix) | `9.87 s` | `4.13×` | `22.6868` | `0.3700` | `0.8758` | `130.57` | `0.2603` | `63.3%` (`19/30`) | `0.6426` |
+| **`semantic_ralu_entropy` [Ours, zero-dict]** | **`9.77 s`** | **`4.17×`** | **`22.7911`** | `0.3711` | `0.8779` | **`129.83`** | `0.1651` | `70.0%` (`21/30`) | `0.6434` |
+| **`semantic_ralu_guided` [Ours, quote+ent]** | **`9.77 s`** | **`4.17×`** | **`22.7893`** | **`0.3747`** | **`0.8820`** | `134.89` | **`0.1265`** | **`80.0%` (`24/30`)** | `0.6447` |
+
+**Key `N=100` Findings:**
+- **Faster than official `RALU` (`9.77 s` vs. `9.86 s`, `4.17×`)** by removing the extra Stage-1 VAE decode.
+- **Statistically significant `CLIPScore` gain (`p = 0.0112`, `N=100`):** `0.3696 → 0.3747` (`+0.0051`, surpassing dense 28-step `0.3733`).
+- **100% Recovery of Dense 28-Step Typography Accuracy (`N=30`):** Official `RALU` drops exact OCR match from `80.0%` → `66.7%` (`20/30`); **`semantic_ralu_guided` restores `80.0%` (`24/30`, +13.3 pts, 7–3 H2H)** and cuts OCR CER by `-16.7%` (`0.1518 → 0.1265`).
+- **Zero-Dictionary `semantic_ralu_entropy` achieves best FID (`129.83`) and PickScore (`22.7911`)** across all 4× spatial accelerators (winning on portraits, objects `+0.187`, and scenes `+0.181`).
+
+![Semantic-RALU vs Official RALU N=100 Visual Showcase](assets/semantic_ralu_N100_showcase.png)
+
+- **1-Click Colab Notebook:** [`notebooks/eval_100_semantic_ralu_colab.ipynb`](notebooks/eval_100_semantic_ralu_colab.ipynb)
+- **Headless Runner:** [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py) & [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json)
 
 ---
 
