@@ -20,16 +20,20 @@ IRIS_BIN = os.path.join(WEB_DIR, "iris_compiled")
 MODEL_DIR = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b"
 LR_BIN = os.path.join(WEB_DIR, "flux_klein_4b_compiled_lr.bin")
 SQ8_BIN = os.path.join(WEB_DIR, "flux_klein_4b_dit.sq8")
+NF4_BIN = os.path.join(WEB_DIR, "flux_klein_4b_dit.nf4")
 
 
 class IrisRunner:
-    def __init__(self, use_sq8=True):
+    def __init__(self, use_sq8=True, dit_bin=None, sq4_kernel="mps16"):
         env = os.environ.copy()
         env["IRIS_SQ4"] = "1"
         env["IRIS_DIT_BF16"] = "0"
-        env["IRIS_SQ8"] = "1" if use_sq8 else "0"
-        if use_sq8:
+        env["IRIS_SQ8"] = "1" if (use_sq8 or dit_bin) else "0"
+        if dit_bin:
+            env["IRIS_DIT_SQ8"] = dit_bin
+        elif use_sq8:
             env["IRIS_DIT_SQ8"] = SQ8_BIN
+        env["IRIS_SQ4_KERNEL"] = sq4_kernel
         env["IRIS_LR_BIN"] = LR_BIN
         self.proc = subprocess.Popen(
             [IRIS_BIN, "-d", MODEL_DIR, "--serve", "--no-license-info"],
@@ -98,12 +102,13 @@ class IrisRunner:
 
 
 CONFIGS = {
-    "ref_int8_dense":   {"use_sq8": True,  "steps": 4, "txt": 512, "trough": 0, "sgl19": 0, "lr_win": 0},
-    "int8_tierA":       {"use_sq8": True,  "steps": 4, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
-    "int8_tierB":       {"use_sq8": True,  "steps": 3, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
-    "int8_tierC":       {"use_sq8": True,  "steps": 2, "txt": 128, "trough": 0, "sgl19": 1, "lr_win": 0},
-    "int8_lr_win_neg":  {"use_sq8": True,  "steps": 4, "txt": 128, "trough": 0, "sgl19": 1, "lr_win": 1},
-    "sq4_4bit_ablation":{"use_sq8": False, "steps": 4, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
+    "ref_int8_dense":    {"mode": "sq8", "steps": 4, "txt": 512, "trough": 0, "sgl19": 0, "lr_win": 0},
+    "int8_tierA":        {"mode": "sq8", "steps": 4, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
+    "int8_tierB":        {"mode": "sq8", "steps": 3, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
+    "int8_tierC":        {"mode": "sq8", "steps": 2, "txt": 128, "trough": 0, "sgl19": 1, "lr_win": 0},
+    "int8_lr_win_neg":   {"mode": "sq8", "steps": 4, "txt": 128, "trough": 0, "sgl19": 1, "lr_win": 1},
+    "sq4_4bit_ablation": {"mode": "sq4", "steps": 4, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
+    "nunchaku_nf4_tierA":{"mode": "nf4", "steps": 4, "txt": 128, "trough": 3, "sgl19": 1, "lr_win": 0},
 }
 
 
@@ -127,13 +132,14 @@ def main():
             prompts.append(p)
             by_cat[c] += 1
 
-    # Group by use_sq8 so we only load the model twice
-    for use_sq8 in [True, False]:
-        group = [c for c in args.configs if CONFIGS[c]["use_sq8"] == use_sq8]
+    # Group by quantization mode so we minimize model reloads
+    for qmode in ["sq8", "sq4", "nf4"]:
+        group = [c for c in args.configs if CONFIGS[c]["mode"] == qmode]
         if not group:
             continue
-        print(f"\n>>> Starting iris_compiled (use_sq8={use_sq8}) for {group}", flush=True)
-        runner = IrisRunner(use_sq8=use_sq8)
+        print(f"\n>>> Starting iris_compiled (mode={qmode}) for {group}", flush=True)
+        dit_bin = SQ8_BIN if qmode == "sq8" else (NF4_BIN if qmode == "nf4" else None)
+        runner = IrisRunner(use_sq8=(qmode == "sq8"), dit_bin=dit_bin)
         try:
             for cname in group:
                 cfg = CONFIGS[cname]

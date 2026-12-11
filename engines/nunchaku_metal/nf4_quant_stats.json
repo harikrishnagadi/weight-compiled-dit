@@ -1,0 +1,11 @@
+{
+  "out_path": "/Volumes/SSD/cpugen/webui/flux_klein_4b_dit.nf4",
+  "size_gb": 2.053,
+  "rank": 32,
+  "group_size": 64,
+  "n_layers": 100,
+  "mean_rel_err_plain_int4": 0.11115,
+  "mean_rel_err_svd_int4": 0.1034,
+  "mean_rel_err_svd_nf4": 0.08704,
+  "error_reduction_vs_svd_int4_pct": 15.82
+}

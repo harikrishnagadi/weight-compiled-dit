@@ -32,9 +32,10 @@ iris_sq4_file_t *iris_sq4_open(const char *path) {
     }
 
     uint8_t hdr[8];
-    int is_sq8 = 0;
+    int is_sq8 = 0, is_nf4 = 0;
     if (pread_all(fd, hdr, 8, 0) != 0) { close(fd); return NULL; }
     if (memcmp(hdr, "SQ8\x01", 4) == 0) is_sq8 = 1;
+    else if (memcmp(hdr, "NF4\x01", 4) == 0) is_nf4 = 1;
     else if (memcmp(hdr, IRIS_SQ4_MAGIC, 4) != 0) {
         close(fd);
         return NULL;
@@ -78,14 +79,14 @@ iris_sq4_file_t *iris_sq4_open(const char *path) {
         l->in_f = meta[1];
         l->rank = meta[2];
         l->group_size = meta[3];
-        l->has_bias = meta[4];
+        l->has_bias = meta[4] | (is_nf4 ? 2u : 0u);
 
         l->bytes_qweight = is_sq8 ? ((size_t)l->out_f * l->in_f) : ((size_t)l->out_f * (l->in_f / 2));
         l->bytes_scales = (size_t)l->out_f * (l->in_f / l->group_size) * 2;
         l->bytes_inv_smooth = (size_t)l->in_f * 2;
         l->bytes_l1 = (size_t)l->out_f * l->rank * 2;
         l->bytes_l2 = (size_t)l->rank * l->in_f * 2;
-        l->bytes_bias = l->has_bias ? (size_t)l->out_f * 2 : 0;
+        l->bytes_bias = (meta[4] & 1u) ? (size_t)l->out_f * 2 : 0;
 
         l->off_qweight = pos;    pos += l->bytes_qweight;
         l->off_scales = pos;     pos += l->bytes_scales;

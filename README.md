@@ -75,6 +75,58 @@ Combining bit-exact **Causal Qwen3-128 Early-Trim** (`3.3×–5.2×` faster enco
 
 ---
 
+## Track 3 — `Nunchaku-Metal`: Single-Pass Fused `NF4 + Rank-32 FP16` for Apple Silicon
+
+While `SVDQuant` + `Nunchaku` (ICLR 2025 Spotlight) solved 4-bit quantization collapse on CUDA GPUs, Apple Silicon (`ggml-metal`, `MLX`, `iris.c`) lacked a **single-pass register-fused `W4/NF4 + low-rank FP16` Metal kernel** and relied on uniform `INT4`, which degraded faces by `+34%` on `FLUX.2-klein-4B`.
+
+### 1. Single-Pass Register-Fused Metal `simdgroup_matrix` Kernel ([bench_nunchaku_metal.mm](engines/nunchaku_metal/bench_nunchaku_metal.mm))
+Instead of materializing a `162 MB` FP16 weight scratch buffer or reading/writing the output matrix `Y` twice for `L1 @ (L2 @ X)`, our `BK=32` `simdgroup_matrix` kernel reuses its `As`/`Bs` threadgroup tiles to accumulate `Z @ L1^T` directly into the live `simdgroup_float8x8` accumulators before a single store to `Y`:
+
+| DiT Matrix Shape (`512²`) | Weight Scratch Saved | `FusedW4 + Sep LR` | **`Nunchaku-W4` (`0 MB` scratch)** | **`Nunchaku-NF4` (`0 MB` scratch)** | `max_err` vs. MPS |
+|---|---:|---:|---:|---:|---:|
+| `FLUX2 sgl W_in` (`1152×27648×3072`, `R=32`) | **`162.0 MB → 0 MB`** | `115.64 ms` | **`102.04 ms` (`1.94 TFLOPs`)** | **`102.58 ms` (`1.93 TFLOPs`)** | `2.98e-7` |
+| `FLUX2 sgl W_out` (`1152×3072×12288`, `R=32`) | **`72.0 MB → 0 MB`** | `50.71 ms` | **`46.39 ms` (`1.90 TFLOPs`)** | **`46.56 ms` (`1.89 TFLOPs`)** | `5.96e-7` |
+| `IDEO46 FFN w1` (`1041×12288×4608`, `R=32`) | **`108.0 MB → 0 MB`** | `70.98 ms` | **`64.39 ms` (`1.85 TFLOPs`)** | **`64.68 ms` (`1.84 TFLOPs`)** | `3.58e-7` |
+| `IDEO46 FFN w2` (`1041×4608×12288`, `R=32`) | **`108.0 MB → 0 MB`** | `71.23 ms` | **`64.98 ms` (`1.83 TFLOPs`)** | **`65.43 ms` (`1.82 TFLOPs`)** | `5.96e-7` |
+| `IDEO46 Attn O` (`1041×4608×4608`, `R=32`) | **`40.5 MB → 0 MB`** | `27.04 ms` | **`24.59 ms` (`1.82 TFLOPs`)** | **`24.74 ms` (`1.81 TFLOPs`)** | `3.58e-7` |
+
+- **NormalFloat4 (`NF4`) LUT is essentially free on Apple GPU (`< 0.5%` vs. uniform `INT4`)** and beats `ggml-metal Q4_K` (`1.52–1.84 TFLOPs`) while carrying a fused rank-32 FP16 outlier branch.
+
+### 2. End-to-End `FLUX.2-klein-4B` Quantitative Result (`512×512`, `N=8`, Exact Apples-to-Apples `txt=128 + Trough + sgl19`)
+Compiling all 100 DiT linear layers with [`quantize_flux_nf4_svd.py`](engines/nunchaku_metal/quantize_flux_nf4_svd.py) (`42.6 s` on M2 MPS) cuts mean relative weight error from **`11.12%` (Plain INT4) → `10.34%` (INT4+r32) → `8.70%` (NF4+r32)** and recovers **86.2% of the 4-bit facial fidelity gap** at identical `2.05 GB` footprint:
+
+| Config (`512×512`, `N=8`, exact `txt=128+Trough+sgl19`) | DiT Size | LPIPS ↓ | SSIM ↑ | PSNR ↑ | Face-LPIPS ↓ | Face-SSIM ↑ | OCR CER ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `int8_tierA` (Group-64 INT8) | `3.80 GB` | `0.2087` | `0.6923` | `17.79 dB` | `0.2606` | `0.5054` | `0.0714` |
+| `sq4_4bit_ablation` (Uniform `INT4 + r=32`, existing) | `2.05 GB` | `0.2488` | `0.6475` | `16.46 dB` | `0.3500` | `0.3929` | `0.0714` |
+| **`nunchaku_nf4_tierA` (`NF4 + r=32`, Ours)** | **`2.05 GB`** | **`0.2426`** | **`0.6586`** | `16.43 dB` | **`0.2729`** | **`0.4993`** | `0.0714` |
+
+*(At dense `txt=512`, `nunchaku_nf4_r32` achieves **`LPIPS 0.1412`, `Face-LPIPS 0.1384`, `CLIP-ImgSim 0.9762`** vs. `3.80 GB` INT8 reference at half the memory.)*
+
+![Nunchaku-Metal NF4+r32 vs INT4+r32 and INT8](assets/nunchaku_nf4_comparison.png)
+
+---
+
+## Track 4 (Research Paper Candidate) — `Semantic-RALU`: Cross-Attention Face & Text-Guided Spatial Acceleration
+
+Official CVPR 2026 Highlight **RALU** (`ignoww/RALU`) accelerates DiTs `4×–7×` spatially by running Stage 1 at low resolution and early-upsampling `up_ratio` (`10%–30%`) of patches in Stage 2 via `cv2.Canny` on an extra Stage-1 VAE decode. On textured backgrounds (forests, brick, city lights), `Canny` allocates scarce Stage-2 tokens to background edges while starving faces and emerging typography.
+
+**[`semantic_ralu/semantic_ralu_flux.py`](semantic_ralu/semantic_ralu_flux.py)** eliminates the Stage-1 VAE decode completely and replaces `Canny` with **Stage-1 Cross-Attention Spatial Concentration** ($c_j = (1 - H(p_j)/\log M)^\gamma$) + **Quoted-Text Span Boosting** + **Latent Spatial Gradient**, selecting the **exact same `top_k` token budget** (100% Iso-FLOP, slightly faster wall-clock).
+
+- **1-Click 100-Sample Colab A100/L4 Benchmark:** [`notebooks/eval_100_semantic_ralu_colab.ipynb`](notebooks/eval_100_semantic_ralu_colab.ipynb)
+- **Stratified Prompt Suite (`N=100`):** [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json) (`30 portrait`, `30 typography` with ground-truth `target_text`, `20 object`, `20 scene`)
+- Evaluates `ref_dense_28s`, `ralu_official`, `ralu_canny_fixed`, `semantic_ralu_entropy`, and `semantic_ralu_guided` with automated `LPIPS`, `SSIM`, `PSNR`, `CLIP`, MTCNN `Face-LPIPS`, EasyOCR `OCR CER`, and paired Wilcoxon signed-rank tests.
+
+---
+
+## Honest Iso-FLOP Control: Block Placement (`DBCache` vs. Front Tower)
+
+Before claiming asymmetric block placement beats PyTorch `DBCache` (`cache-dit`), we ran exact compute-matched controls (`benchmarks/ablation_ideogram_384/isoflop_dbcache_vs_ours.json`, `benchmarks/results_flux2_512/isoflop_flux2_placement.json`):
+- **Confirmed:** `DBCache` with `Bn=0` (skipping rear layers `L18–L33`) fails catastrophically on `Ideogram 4.6 dev` (**`LPIPS 0.2706`** vs. `0.1365`, `+98%` worse).
+- **Honest nuance:** Once `DBCache` uses `Bn > 0` (`Fn=8, Bn=10` → `L08–L23`), full-image LPIPS is close (`0.1488` vs. `0.1365`) and `L08–L23` scores slightly better on `Face-LPIPS` (`0.0974` vs. `0.1256`). On `FLUX.2-klein-4B`, `sgl.0–4`, `sgl.6–10`, and `sgl.15–19` are flat within `0.004` LPIPS. Thus the `ideogram4_trough.patch` value is an **open-source `stable-diffusion.cpp` systems win** (adding missing `Fn/Bn` support), while **`Semantic-RALU`** and **`Nunchaku-Metal`** carry the primary research & kernel innovation.
+
+---
+
 ## Repository Structure
 
 ```text

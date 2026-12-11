@@ -3515,7 +3515,8 @@ static iris_sq4_dev_weight_t *dev_load_sq4_single_flux(const iris_sq4_file_t *sf
     if (!l) return NULL;
     iris_sq4_dev_weight_t *w = calloc(1, sizeof(*w));
     if (!w) return NULL;
-    w->magic = (l->bytes_qweight == (size_t)l->out_f * l->in_f) ? 0x53513831u : IRIS_SQ4_DEV_MAGIC;
+    w->magic = (l->bytes_qweight == (size_t)l->out_f * l->in_f) ? 0x53513831u
+             : ((l->has_bias & 2u) ? 0x4E463431u : IRIS_SQ4_DEV_MAGIC);
     w->out_f = l->out_f;
     w->in_f = l->in_f;
     w->rank = l->rank;
@@ -3549,7 +3550,8 @@ static iris_sq4_dev_weight_t *dev_load_sq4_stacked_flux(const iris_sq4_file_t *s
     iris_sq4_dev_weight_t *w = calloc(1, sizeof(*w));
     if (!w) return NULL;
     int is_sq8 = (ls[0]->bytes_qweight == (size_t)ls[0]->out_f * ls[0]->in_f);
-    w->magic = is_sq8 ? 0x53513831u : IRIS_SQ4_DEV_MAGIC;
+    int is_nf4 = ((ls[0]->has_bias & 2u) != 0);
+    w->magic = is_sq8 ? 0x53513831u : (is_nf4 ? 0x4E463431u : IRIS_SQ4_DEV_MAGIC);
     w->out_f = total_rows;
     w->in_f = in_f;
     w->rank = total_rank;

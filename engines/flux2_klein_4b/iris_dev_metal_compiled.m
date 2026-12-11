@@ -52,7 +52,8 @@ static float *g_gn_scratch = NULL;
 static size_t g_gn_scratch_size = 0;
 
 static id<MTLComputePipelineState> p_f32_to_bf16, p_bf16_to_f32, p_bf16_to_fp16, p_fp16_to_f32,
-    p_sq4_dequant_f32, p_sq4_dequant_fp16_v4, p_sq8_dequant_fp16_v4, p_sq4_fused_64x64x16, p_mfa_sdpa_d128,
+    p_sq4_dequant_f32, p_sq4_dequant_fp16_v4, p_nf4_dequant_fp16_v4, p_sq8_dequant_fp16_v4,
+    p_sq4_fused_64x64x16, p_nunchaku_w4_r32_fused, p_nunchaku_nf4_r32_fused, p_mfa_sdpa_d128,
     p_silu, p_add, p_add_bias, p_swiglu,
     p_residual, p_fill_rows, p_layer_norm_mod, p_rms_norm, p_rms_norm_residual,
     p_key_mask_bias, p_causal_mask_bias,
@@ -135,6 +136,184 @@ kernel void sq8_dequant_fp16_v4(device half4 *dst, device const char4 *qw,
     uint col_c4 = idx % K_c4;
     half s = scales[(ulong)row * num_groups + (col_c4 >> gshift_c4)];
     dst[idx] = half4(qw[idx]) * s;
+}
+
+/* Exact NormalFloat4 quantiles in [-1, 1] (QLoRA / SVDQuant NF4) */
+constant half NF4_LUT[16] = {
+    half(-1.0000000f), half(-0.6961928f), half(-0.5250731f), half(-0.3949175f),
+    half(-0.2844414f), half(-0.1847734f), half(-0.0910500f), half( 0.0000000f),
+    half( 0.0795803f), half( 0.1609302f), half( 0.2461123f), half( 0.3379152f),
+    half( 0.4407098f), half( 0.5626170f), half( 0.7229568f), half( 1.0000000f)
+};
+
+/* Vectorized NF4 -> FP16 dequant: 1 thread unpacks uchar4 (8 weights) -> half4 x 2 via LUT. */
+kernel void nf4_dequant_fp16_v4(device half4 *dst, device const uchar4 *qw,
+                                device const half *scales, constant uint &K_u4,
+                                constant uint &gshift_u4, constant uint &num_groups,
+                                constant ulong &total_u4, uint idx [[thread_position_in_grid]]) {
+    if (idx >= total_u4) return;
+    uint row = idx / K_u4;
+    uint col_u4 = idx % K_u4;
+    half s = scales[(ulong)row * num_groups + (col_u4 >> gshift_u4)];
+    uchar4 b = qw[idx];
+    dst[idx * 2]     = half4(NF4_LUT[b.x & 0xFu], NF4_LUT[b.x >> 4], NF4_LUT[b.y & 0xFu], NF4_LUT[b.y >> 4]) * s;
+    dst[idx * 2 + 1] = half4(NF4_LUT[b.z & 0xFu], NF4_LUT[b.z >> 4], NF4_LUT[b.w & 0xFu], NF4_LUT[b.w >> 4]) * s;
+}
+
+/* Nunchaku-Metal: Single-Pass Fused (W4 or NF4) + Low-Rank FP16 (Z @ L1^T) in registers (BK=32). */
+template<bool USE_NF4>
+inline void nunchaku_fused_impl(device float *Y, device const half *X,
+                                device const uchar *QW, device const half *Scales,
+                                device const half *Z, device const half *L1,
+                                threadgroup half *As, threadgroup half *Bs,
+                                threadgroup float (*Cs)[64],
+                                uint M, uint N, uint K, uint R, uint gshift,
+                                uint2 tgid, uint tid, uint sg_id, uint lane) {
+    constexpr uint BM = 64, BN = 64, BK = 32, STR = 40;
+    uint tg_m = tgid.x * BM, tg_n = tgid.y * BN;
+    uint sg_m = (sg_id >> 1) * 32, sg_n = (sg_id & 1) * 32;
+
+    simdgroup_float8x8 acc[4][4];
+    #pragma unroll
+    for (uint i = 0; i < 4; i++)
+        #pragma unroll
+        for (uint j = 0; j < 4; j++)
+            acc[i][j] = make_filled_simdgroup_matrix<float, 8, 8>(0.0f);
+
+    uint row = tid >> 1, col = (tid & 1u) * 16u;
+    uint gm = tg_m + row, gn = tg_n + row;
+    bool m_ok = (gm < M), n_ok = (gn < N);
+    uint Kh = K >> 1, ng = K >> gshift;
+
+    for (uint kb = 0; kb < K; kb += BK) {
+        threadgroup half4 *ad = (threadgroup half4 *)(As + row * STR + col);
+        if (m_ok) {
+            device const half4 *xp = (device const half4 *)(X + (ulong)gm * K + kb + col);
+            ad[0] = xp[0]; ad[1] = xp[1]; ad[2] = xp[2]; ad[3] = xp[3];
+        } else {
+            ad[0] = half4(0); ad[1] = half4(0); ad[2] = half4(0); ad[3] = half4(0);
+        }
+        threadgroup half4 *bd = (threadgroup half4 *)(Bs + row * STR + col);
+        if (n_ok) {
+            half s = Scales[(ulong)gn * ng + (kb >> gshift)];
+            device const uchar4 *qp = (device const uchar4 *)(QW + (ulong)gn * Kh + (kb >> 1) + (col >> 1));
+            uchar4 b0 = qp[0], b1 = qp[1];
+            if (USE_NF4) {
+                bd[0] = half4(NF4_LUT[b0.x & 0xFu], NF4_LUT[b0.x >> 4], NF4_LUT[b0.y & 0xFu], NF4_LUT[b0.y >> 4]) * s;
+                bd[1] = half4(NF4_LUT[b0.z & 0xFu], NF4_LUT[b0.z >> 4], NF4_LUT[b0.w & 0xFu], NF4_LUT[b0.w >> 4]) * s;
+                bd[2] = half4(NF4_LUT[b1.x & 0xFu], NF4_LUT[b1.x >> 4], NF4_LUT[b1.y & 0xFu], NF4_LUT[b1.y >> 4]) * s;
+                bd[3] = half4(NF4_LUT[b1.z & 0xFu], NF4_LUT[b1.z >> 4], NF4_LUT[b1.w & 0xFu], NF4_LUT[b1.w >> 4]) * s;
+            } else {
+                half n8 = half(-8.0f) * s;
+                bd[0] = fma(half4(b0.x & 0xFu, b0.x >> 4, b0.y & 0xFu, b0.y >> 4), s, n8);
+                bd[1] = fma(half4(b0.z & 0xFu, b0.z >> 4, b0.w & 0xFu, b0.w >> 4), s, n8);
+                bd[2] = fma(half4(b1.x & 0xFu, b1.x >> 4, b1.y & 0xFu, b1.y >> 4), s, n8);
+                bd[3] = fma(half4(b1.z & 0xFu, b1.z >> 4, b1.w & 0xFu, b1.w >> 4), s, n8);
+            }
+        } else {
+            bd[0] = half4(0); bd[1] = half4(0); bd[2] = half4(0); bd[3] = half4(0);
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        #pragma unroll
+        for (uint ks = 0; ks < BK; ks += 8) {
+            simdgroup_half8x8 ma[4], mb[4];
+            #pragma unroll
+            for (uint i = 0; i < 4; i++) {
+                simdgroup_load(ma[i], As + (sg_m + i * 8) * STR + ks, STR, ulong2(0,0), false);
+                simdgroup_load(mb[i], Bs + (sg_n + i * 8) * STR + ks, STR, ulong2(0,0), true);
+            }
+            #pragma unroll
+            for (uint i = 0; i < 4; i++)
+                #pragma unroll
+                for (uint j = 0; j < 4; j++)
+                    simdgroup_multiply_accumulate(acc[i][j], ma[i], mb[j], acc[i][j]);
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+    }
+
+    for (uint rb = 0; rb < R; rb += BK) {
+        threadgroup half4 *ad = (threadgroup half4 *)(As + row * STR + col);
+        if (m_ok) {
+            device const half4 *zp = (device const half4 *)(Z + (ulong)gm * R + rb + col);
+            ad[0] = zp[0]; ad[1] = zp[1]; ad[2] = zp[2]; ad[3] = zp[3];
+        } else {
+            ad[0] = half4(0); ad[1] = half4(0); ad[2] = half4(0); ad[3] = half4(0);
+        }
+        threadgroup half4 *bd = (threadgroup half4 *)(Bs + row * STR + col);
+        if (n_ok) {
+            device const half4 *l1p = (device const half4 *)(L1 + (ulong)gn * R + rb + col);
+            bd[0] = l1p[0]; bd[1] = l1p[1]; bd[2] = l1p[2]; bd[3] = l1p[3];
+        } else {
+            bd[0] = half4(0); bd[1] = half4(0); bd[2] = half4(0); bd[3] = half4(0);
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+        #pragma unroll
+        for (uint ks = 0; ks < BK; ks += 8) {
+            simdgroup_half8x8 ma[4], mb[4];
+            #pragma unroll
+            for (uint i = 0; i < 4; i++) {
+                simdgroup_load(ma[i], As + (sg_m + i * 8) * STR + ks, STR, ulong2(0,0), false);
+                simdgroup_load(mb[i], Bs + (sg_n + i * 8) * STR + ks, STR, ulong2(0,0), true);
+            }
+            #pragma unroll
+            for (uint i = 0; i < 4; i++)
+                #pragma unroll
+                for (uint j = 0; j < 4; j++)
+                    simdgroup_multiply_accumulate(acc[i][j], ma[i], mb[j], acc[i][j]);
+        }
+        threadgroup_barrier(mem_flags::mem_threadgroup);
+    }
+
+    if (tg_m + BM <= M && tg_n + BN <= N) {
+        #pragma unroll
+        for (uint i = 0; i < 4; i++)
+            #pragma unroll
+            for (uint j = 0; j < 4; j++)
+                simdgroup_store(acc[i][j], Y + (ulong)(tg_m + sg_m + i * 8) * N + (tg_n + sg_n + j * 8), N, ulong2(0,0), false);
+    } else {
+        for (uint i = 0; i < 4; i++) {
+            for (uint j = 0; j < 4; j++) {
+                simdgroup_store(acc[i][j], Cs[sg_id], 8, ulong2(0,0), false);
+                simdgroup_barrier(mem_flags::mem_threadgroup);
+                uint bm = tg_m + sg_m + i * 8, bn = tg_n + sg_n + j * 8;
+                for (uint e = lane; e < 64; e += 32) {
+                    uint rm = bm + (e >> 3), cn = bn + (e & 7u);
+                    if (rm < M && cn < N) Y[(ulong)rm * N + cn] = Cs[sg_id][e];
+                }
+                simdgroup_barrier(mem_flags::mem_threadgroup);
+            }
+        }
+    }
+}
+
+kernel void nunchaku_w4_r32_fused(device float *Y, device const half *X,
+                                  device const uchar *QW, device const half *Scales,
+                                  device const half *Z, device const half *L1,
+                                  constant uint &M, constant uint &N,
+                                  constant uint &K, constant uint &R, constant uint &gshift,
+                                  uint2 tgid [[threadgroup_position_in_grid]],
+                                  uint tid [[thread_index_in_threadgroup]],
+                                  uint sg_id [[simdgroup_index_in_threadgroup]],
+                                  uint lane [[thread_index_in_simdgroup]]) {
+    threadgroup half As[64 * 40];
+    threadgroup half Bs[64 * 40];
+    threadgroup float Cs[4][64];
+    nunchaku_fused_impl<false>(Y, X, QW, Scales, Z, L1, As, Bs, Cs, M, N, K, R, gshift, tgid, tid, sg_id, lane);
+}
+
+kernel void nunchaku_nf4_r32_fused(device float *Y, device const half *X,
+                                   device const uchar *QW, device const half *Scales,
+                                   device const half *Z, device const half *L1,
+                                   constant uint &M, constant uint &N,
+                                   constant uint &K, constant uint &R, constant uint &gshift,
+                                   uint2 tgid [[threadgroup_position_in_grid]],
+                                   uint tid [[thread_index_in_threadgroup]],
+                                   uint sg_id [[simdgroup_index_in_threadgroup]],
+                                   uint lane [[thread_index_in_simdgroup]]) {
+    threadgroup half As[64 * 40];
+    threadgroup half Bs[64 * 40];
+    threadgroup float Cs[4][64];
+    nunchaku_fused_impl<true>(Y, X, QW, Scales, Z, L1, As, Bs, Cs, M, N, K, R, gshift, tgid, tid, sg_id, lane);
 }
 
 /* Vectorized INT4 -> FP16 dequant: 1 thread unpacks uchar4 (8 weights) -> half4 x 2 via FMA. */
@@ -668,8 +847,11 @@ int iris_dev_init(void) {
         p_fp16_to_f32 = pipeline(lib, @"fp16_to_f32");
         p_sq4_dequant_f32 = pipeline(lib, @"sq4_dequant_f32");
         p_sq4_dequant_fp16_v4 = pipeline(lib, @"sq4_dequant_fp16_v4");
+        p_nf4_dequant_fp16_v4 = pipeline(lib, @"nf4_dequant_fp16_v4");
         p_sq8_dequant_fp16_v4 = pipeline(lib, @"sq8_dequant_fp16_v4");
         p_sq4_fused_64x64x16 = pipeline(lib, @"sq4_fused_64x64x16");
+        p_nunchaku_w4_r32_fused = pipeline(lib, @"nunchaku_w4_r32_fused");
+        p_nunchaku_nf4_r32_fused = pipeline(lib, @"nunchaku_nf4_r32_fused");
         p_mfa_sdpa_d128 = pipeline(lib, @"mfa_sdpa_d128");
         p_silu = pipeline(lib, @"silu");
         p_add = pipeline(lib, @"add");
@@ -1303,6 +1485,7 @@ static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
     if (mode < 0) {
         const char *k = getenv("IRIS_SQ4_KERNEL");
         if (k && !strcmp(k, "f32")) mode = 2;
+        else if (k && !strcmp(k, "nunchaku")) mode = 3;
         else if (k && !strcmp(k, "fused")) mode = 1;
         else mode = 0;
     }
@@ -1323,7 +1506,37 @@ static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
             arg_ulong(e, xn, 2);
             end_elementwise(e, xn);
 
-            if (mode == 1 && W->magic != 0x53513831u) {
+            int lr_already_fused = 0;
+            if (mode == 3 && W->magic != 0x53513831u && (in % 32 == 0) && (rank % 32 == 0) &&
+                (rank == 0 || (W->l1 && W->l2))) {
+                /* Nunchaku-Metal: Single-pass fused W4/NF4 + Low-Rank FP16 in registers (0 MB weight scratch) */
+                uint16_t *th = (rank > 0) ? sq4_h_scratch(2, (size_t)rows * rank) : NULL;
+                if (rank > 0) {
+                    if (!th) return;
+                    MPSMatrix *mX  = wrap_mps_matrix(xh, rows, in, MPSDataTypeFloat16);
+                    MPSMatrix *mL2 = wrap_mps_matrix(W->l2, rank, in, MPSDataTypeFloat16);
+                    MPSMatrix *mT  = wrap_mps_matrix(th, rows, rank, MPSDataTypeFloat16);
+                    [cached_mpsmm(rows, rank, in, 0) encodeToCommandBuffer:cmd() leftMatrix:mX rightMatrix:mL2 resultMatrix:mT];
+                }
+                uint32_t uM = (uint32_t)rows, uN = (uint32_t)out, uK = (uint32_t)in, uR = (uint32_t)rank;
+                uint32_t g_shift = (uint32_t)__builtin_ctz(W->group_size);
+                e = begin((W->magic == 0x4E463431u) ? p_nunchaku_nf4_r32_fused : p_nunchaku_w4_r32_fused);
+                arg_ptr(e, yf, 0);
+                arg_ptr(e, xh, 1);
+                arg_ptr(e, W->qweight, 2);
+                arg_ptr(e, W->scales, 3);
+                if (rank > 0) { arg_ptr(e, th, 4); arg_ptr(e, W->l1, 5); }
+                else { [e setBuffer:g_dummy offset:0 atIndex:4]; [e setBuffer:g_dummy offset:0 atIndex:5]; }
+                [e setBytes:&uM length:4 atIndex:6];
+                [e setBytes:&uN length:4 atIndex:7];
+                [e setBytes:&uK length:4 atIndex:8];
+                [e setBytes:&uR length:4 atIndex:9];
+                [e setBytes:&g_shift length:4 atIndex:10];
+                [e dispatchThreadgroups:MTLSizeMake((rows + 63) / 64, (out + 63) / 64, 1)
+                  threadsPerThreadgroup:MTLSizeMake(128, 1, 1)];
+                [e endEncoding];
+                lr_already_fused = 1;
+            } else if (mode == 1 && W->magic != 0x53513831u && W->magic != 0x4E463431u) {
                 /* Zero-weight-scratch fused Metal simdgroup_matrix W4A16 GEMM */
                 uint32_t uM = (uint32_t)rows, uN = (uint32_t)out, uK = (uint32_t)in;
                 uint32_t g_shift = (uint32_t)__builtin_ctz(W->group_size);
@@ -1363,14 +1576,14 @@ static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
                 MPSMatrixMultiplication *mmW = cached_mpsmm(rows, out, in, 0);
                 [mmW encodeToCommandBuffer:cmd() leftMatrix:mX rightMatrix:mW resultMatrix:mY];
             } else {
-                /* Default: vectorized uchar4 -> half4x2 dequant + MPSMatrixMultiplication FP16->FP32 */
+                /* Default: vectorized uchar4 -> half4x2 dequant (SQ4 or NF4) + MPSMatrixMultiplication FP16->FP32 */
                 uint16_t *wh = sq4_h_scratch(1, wn);
                 if (!wh) return;
                 uint32_t k_u4 = (uint32_t)(in / 8);
                 uint32_t g_shift_u4 = (uint32_t)__builtin_ctz(W->group_size) - 3u;
                 uint32_t num_g = (uint32_t)(in / W->group_size);
                 uint64_t total_u4 = (uint64_t)out * k_u4;
-                e = begin(p_sq4_dequant_fp16_v4);
+                e = begin((W->magic == 0x4E463431u) ? p_nf4_dequant_fp16_v4 : p_sq4_dequant_fp16_v4);
                 arg_ptr(e, wh, 0);
                 arg_ptr(e, W->qweight, 1);
                 arg_ptr(e, W->scales, 2);
@@ -1387,7 +1600,7 @@ static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
                 [mmW encodeToCommandBuffer:cmd() leftMatrix:mX rightMatrix:mW resultMatrix:mY];
             }
 
-            if (rank > 0 && W->l1 && W->l2) {
+            if (!lr_already_fused && rank > 0 && W->l1 && W->l2) {
                 uint16_t *th = sq4_h_scratch(2, (size_t)rows * rank);
                 if (!th) return;
                 MPSMatrix *mX  = wrap_mps_matrix(xh, rows, in, MPSDataTypeFloat16);
