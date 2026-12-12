@@ -68,6 +68,35 @@ def find_quoted_token_mask(prompt: str, tokenizer, max_sequence_length: int = 25
     return boost, max(n_valid, 1)
 
 
+def compute_joint_mmdit_saliency(
+    attn_joint_hmax: torch.Tensor,
+    gamma: float = 2.0,
+) -> torch.Tensor:
+    """
+    100% Zero-Regex, Zero-Dictionary Joint-MMDiT Semantic Saliency.
+    Given head-max joint MMDiT image->text attention A[x, j] = max_h softmax(Q_img [K_txt; K_img]^T)[h, x, j]
+    (with RoPE applied) of shape [M_active, L_prompt]:
+        p_j(x) = A[x, j] / sum_y A[y, j]
+        c_j    = max(0, 1 - H(p_j) / log(M_active)) ^ gamma
+        S(x)   = max_j (c_j * A[x, j])
+    Because image tokens compete against K_img in the joint softmax, background patches drop to ~0
+    text mass while focal subjects/faces/typography naturally peak without any quote heuristics.
+    """
+    M, L = attn_joint_hmax.shape
+    A = attn_joint_hmax.float().clamp(min=0.0)
+    col_sum = A.sum(dim=0, keepdim=True).clamp(min=1e-8)
+    P = A / col_sum
+    H = -(P * P.clamp(min=1e-10).log()).sum(dim=0) / math.log(max(M, 2))
+    conc = (1.0 - H).clamp(min=0.0).pow(gamma)
+    saliency = (A * conc.unsqueeze(0)).amax(dim=1)
+    s_min, s_max = saliency.min(), saliency.max()
+    if (s_max - s_min) > 1e-8:
+        saliency = (saliency - s_min) / (s_max - s_min)
+    else:
+        saliency = torch.zeros_like(saliency)
+    return saliency
+
+
 def compute_entropy_weighted_saliency(
     attn_img_txt: torch.Tensor,
     token_boost: Optional[torch.Tensor] = None,
@@ -252,6 +281,11 @@ def select_stage2_patches(
         )
     elif mode == "latent_grad_only":
         scores = compute_latent_spatial_gradient(latents_x0_unpacked).to(device)
+    elif mode == "semantic_joint_max":
+        assert mean_cross_attn is not None, "Joint MMDiT cross-attention map missing"
+        s_attn = compute_joint_mmdit_saliency(mean_cross_attn, gamma=entropy_gamma).to(device)
+        s_grad = compute_latent_spatial_gradient(latents_x0_unpacked).to(device)
+        scores = semantic_weight * s_attn + (1.0 - semantic_weight) * s_grad
     elif mode in ("semantic_entropy", "semantic_guided", "semantic_unified"):
         assert mean_cross_attn is not None, "Cross-attention map missing for Semantic-RALU"
         # In semantic_unified (default), token_boost is None when prompt has no quotes (pure entropy -> best FID/PickScore)

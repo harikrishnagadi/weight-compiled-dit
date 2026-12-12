@@ -136,15 +136,19 @@ Full per-image results & paired Wilcoxon tests in [`semantic_ralu/results_N100_L
 - **Unified `Semantic-RALU` beats Official CVPR '26 Highlight `RALU` across every metric at faster wall-clock (`9.77 s` vs. `9.86 s`, `4.17×`):** highest **`PickScore` (`22.8161` vs. `22.7409`)**, **100% recovery of dense 28-step OCR accuracy (`80.0%` vs. `66.7%`, `+13.3 pts`, 7–3 H2H)**, and `-16.7%` lower OCR CER (`0.1265` vs. `0.1518`, even beating dense `0.1484`).
 - **Quote-gating preserves zero-dictionary FID/PickScore on non-text prompts** while delivering `semantic_ralu_guided`'s full typography gains (`semantic_ralu_guided` also achieves statistically significant `CLIPScore` `0.3747` vs. `0.3696`, one-sided `p = 0.0112`).
 
-### Architecture 2: `black-forest-labs/FLUX.2-klein-base-4B` (Qwen3-4B LLM + 32-ch VAE, `512×512`, `N = 100`)
-To prove cross-architecture and cross-framework generality beyond `FLUX.1` + `RALU`, we plugged the exact same **Unified Cross-Attention Spatial Routing** directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) on **`FLUX.2-klein-base-4B`** (50-step rectified flow, Qwen3-4B causal LLM encoder, 32-channel VAE, pure FP16 on NVIDIA T4, `5.16×` faster than `58.44 s` dense 50-step — [`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py), [`semantic_ralu/results_flux2_N100_512.json`](semantic_ralu/results_flux2_N100_512.json)):
+### Architecture 2: `black-forest-labs/FLUX.2-klein-base-4B` (Qwen3-4B LLM + 32-ch VAE, `512×512`, `N = 100`) — 100% Zero-Regex Joint-MMDiT Equation
+To prove both cross-architecture generality **and** that our method requires **zero quote parsing, zero regex, and zero domain heuristics**, we discovered that computing the **true Joint MMDiT softmax over `[K_txt; K_img]` with RoPE + head-max** naturally suppresses background patches (which attend ~99% to `K_img`) and increases semantic token concentration by ~30× (`0.013 → 0.388`), collapsing routing into **one single parameter-minimal equation**:
 
-| Config (`FLUX.2-klein-base-4B`, `512×512`, `N=100`, pure FP16 T4, exact Iso-FLOP) | Time | Overhead | **PickScore ↑** | **Typo PickScore ↑** | **CLIP ↑** | **OCR CER ↓** | **OCR Acc ↑** |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `jit_official` (CVPR '26, `default_7x`, variance map) | `12.79 s` | `—` | `21.9679` | `22.3277` | `0.3739` | `0.3016` | `40.0%` (`12/30`) |
-| **`semantic_jit_unified` [Ours, cross-attn + quote-gated]** | **`12.79 s`** | **`0.00 s`** | **`22.0125`** (`+0.045`) | **`22.5508`** (`+0.223`) | **`0.3740`** | **`0.2603`** (`-13.7%`) | `40.0%` (`12/30`) |
+$$S(x) = \max_{j \in \text{prompt}} \Big[\big(1 - \tfrac{H(p_j)}{\log M}\big)^{\gamma} \cdot \max_{h} A^{\text{joint}}_{h, x, j}\Big]$$
 
-- **Zero wall-clock overhead (`12.79 s` vs. `12.79 s`, `0.00 s` delta)** at 100% Iso-FLOP, cutting OCR character error by **`-13.7%`** (`0.3016 → 0.2603`) and lifting overall `PickScore` (`+0.045`) and typography `PickScore` (`+0.223`)—fixing misspellings like `"SUMMIIT" → "SUMMIT"` and `"GATTE 7" → "GATE 7"` (shown below).
+Plugged directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) on **`FLUX.2-klein-base-4B`** in identical pure FP16 on NVIDIA T4 with **deterministic identical initial Stage-2 anchor grids** across both methods ([`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py), [`semantic_ralu/results_flux2_N100_512.json`](semantic_ralu/results_flux2_N100_512.json)):
+
+| Config (`FLUX.2-klein-base-4B`, `512×512`, `N=100`, exact same anchor grid & FP16 T4) | Time | **PickScore ↑** | **Typo PickScore ↑** | **CLIP ↑** | **Typo CLIP ↑** | **OCR CER ↓** | **OCR Acc ↑** | **H2H** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `jit_official` (CVPR '26, `default_7x`, variance map) | `13.91 s` | `21.8782` | `22.2341` | `0.3728` | `0.4005` | `0.2556` | `40.0%` (`12/30`) | `1` |
+| **`sem_jit_raw_max` [Ours, 1-line Zero-Regex Joint-MMDiT]** | `14.20 s` | **`21.9613`** (`+0.083`) | **`22.5623`** (`+0.328`, `p=0.0001`) | **`0.3742`** | **`0.4051`** (`p=0.043`) | **`0.1761`** (`-31.1%`) | **`63.3%` (`19/30`, `+23.3 pts`)** | **`8–1`** |
+
+- **100% Zero-Regex & Zero-Dictionary:** Beats Official CVPR '26 `JiT` by **`+23.3 percentage points` exact OCR match (`8–1` head-to-head)**, cuts OCR CER by **`-31.1%`**, and delivers highly significant typography gains (**`PickScore +0.328`, two-sided paired Wilcoxon `p = 0.0001`**; **`CLIPScore +0.0047`, `p = 0.0427`**) while preserving non-text portraits/objects/scenes—fixing misspellings like `"CINFMA" → "CINEMA"`, `"VISIOII" → "VISION"`, and `"ALPMNE" → "ALPINE"` on the exact same Stage-2 anchor grid.
 
 ![Semantic Spatial Token Routing vs CVPR 2026 RALU & JiT Multi-Architecture Chart](assets/semantic_ralu_N100_chart.png)
 
