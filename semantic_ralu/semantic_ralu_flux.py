@@ -54,6 +54,9 @@ def find_quoted_token_mask(prompt: str, tokenizer, max_sequence_length: int = 25
         quote_spans.append((m.start(0), m.end(0)))
 
     boost = torch.ones(n_valid, dtype=torch.float32)
+    has_quotes = len(quote_spans) > 0
+    if not has_quotes:
+        return None, max(n_valid, 1)
     for idx, (s, e) in enumerate(offsets):
         if s == e:
             boost[idx] = 0.0  # special / EOS token
@@ -249,9 +252,11 @@ def select_stage2_patches(
         )
     elif mode == "latent_grad_only":
         scores = compute_latent_spatial_gradient(latents_x0_unpacked).to(device)
-    elif mode in ("semantic_entropy", "semantic_guided"):
+    elif mode in ("semantic_entropy", "semantic_guided", "semantic_unified"):
         assert mean_cross_attn is not None, "Cross-attention map missing for Semantic-RALU"
-        boost = token_boost if mode == "semantic_guided" else None
+        # In semantic_unified (default), token_boost is None when prompt has no quotes (pure entropy -> best FID/PickScore)
+        # and 3.0x on quoted spans when prompt has quoted text (best OCR accuracy)!
+        boost = token_boost if mode in ("semantic_guided", "semantic_unified") else None
         s_attn = compute_entropy_weighted_saliency(mean_cross_attn, token_boost=boost, gamma=entropy_gamma).to(device)
         s_grad = compute_latent_spatial_gradient(latents_x0_unpacked).to(device)
         scores = semantic_weight * s_attn + (1.0 - semantic_weight) * s_grad

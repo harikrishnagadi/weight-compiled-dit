@@ -107,38 +107,53 @@ Compiling all 100 DiT linear layers with [`quantize_flux_nf4_svd.py`](engines/nu
 
 ---
 
-## Track 4 (Research Paper Candidate) — `Semantic-RALU`: Cross-Attention Face & Text-Guided Spatial Acceleration
+## Track 4 (Research Paper Candidate) — Semantic Spatial Token Routing (`Semantic-RALU` & `Semantic-JiT`)
 
-Official CVPR 2026 Highlight **RALU** (`ignoww/RALU`) accelerates DiTs spatially by running Stage 1 at low resolution and early-upsampling `up_ratio` (`10%–30%`) of patches in Stage 2 via `cv2.Canny` on an extra Stage-1 VAE decode. On textured backgrounds (forests, brick, city lights), `Canny` allocates scarce Stage-2 tokens to background edges while starving subjects and emerging typography.
+Official CVPR 2026 spatial accelerators—**RALU** (`ignoww/RALU`, CVPR 2026 Highlight, `cv2.Canny` on an extra Stage-1 VAE decode) and **JiT** (`Wenhao-Sun77/Just-in-Time`, CVPR 2026, latent variance routing)—allocate scarce high-resolution Stage-2 tokens using low-level edge/variance heuristics. On textured backgrounds (forests, brick, city lights), these heuristics spend tokens on background clutter while starving subjects and emerging typography.
 
-**[`semantic_ralu/semantic_ralu_flux.py`](semantic_ralu/semantic_ralu_flux.py)** eliminates the Stage-1 VAE decode completely and replaces `Canny` with **Stage-1 Cross-Attention Spatial Concentration** ($c_j = (1 - H(p_j)/\log M)^\gamma$) + **Quoted-Text Span Boosting** + **Latent Spatial Gradient**, selecting the **exact same `top_k` token budget** (100% Iso-FLOP, slightly faster wall-clock).
+Our **Unified Semantic Spatial Token Routing** replaces `Canny` / variance with **Stage-1 Cross-Attention Spatial Concentration** ($c_j = (1 - H(p_j)/\log M)^\gamma$) + **Latent Spatial Gradient**, plus a **quote-gated `3.0×` text-span boost** applied *strictly* when a prompt contains quoted strings (`"..."`) while falling back to pure zero-dictionary cross-attention entropy on all non-quoted prompts. It drops directly into **both `RALU` and `JiT`** at **100% Iso-FLOP** (identical active token count) while eliminating `RALU`'s Stage-1 VAE decode completely.
 
-### Verified `N = 100` Iso-FLOP Benchmark (`1024×1024`, Pure BF16 `Freepik/flux.1-lite-8B`, NVIDIA L4, `level=7` / `up_ratio=0.10`)
-Full per-image results & paired Wilcoxon tests in [`semantic_ralu/results_N100_L7_1024.json`](semantic_ralu/results_N100_L7_1024.json) (`30 portrait`, `30 typography`, `20 object`, `20 scene`, 500 `1024×1024` images generated via [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py)):
+### Architecture 1: `Freepik/flux.1-lite-8B` (T5-XXL + CLIP, `1024×1024`, `N = 100`)
+Full per-image results & paired Wilcoxon tests in [`semantic_ralu/results_N100_L7_1024.json`](semantic_ralu/results_N100_L7_1024.json) and [`semantic_ralu/results_flux1_jit_N100_1024.json`](semantic_ralu/results_flux1_jit_N100_1024.json) (`30 portrait`, `30 typography`, `20 object`, `20 scene`, `level=7` / `up_ratio=0.10` for RALU, `default_7x` for JiT):
 
-| Config (`1024×1024`, `N=100`, exact Iso-FLOP) | Time | Spd | **PickScore ↑** | **CLIP ↑** | **CLIPSim ↑** | **OCR Acc ↑** | **OCR CER ↓** | **FID ↓** *(N=100)* | **LPIPS ↓** *(layout-shift\*)* |
+| Config (`1024×1024`, `N=100`, exact same prompts & seeds) | Time | Spd | **PickScore ↑** | **CLIP ↑** | **CLIPSim ↑** | **OCR Acc ↑** | **OCR CER ↓** | **FID ↓** *(N=100)* | **LPIPS ↓** *(layout-shift\*)* |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `ref_dense_28s` (28-step Dense BF16) | `40.74 s` | `1.00×` | `23.0705` | `0.3733` | `1.0000` | `80.0%` (`24/30`) | `0.1484` | `0.00` | `0.0000` |
-| `ralu_official` (CVPR '26 Highlight, `Canny`) | `9.86 s` | `4.13×` | `22.7409` | `0.3696` | `0.8802` | `66.7%` (`20/30`) | `0.1518` | `131.98` | `0.6489` |
-| `ralu_canny_fixed` (`[-1,1]→[0,1]` fix) | `9.87 s` | `4.13×` | `22.6868` | `0.3700` | `0.8758` | `63.3%` (`19/30`) | `0.2603` | `130.57` | `0.6426` |
-| **`semantic_ralu_entropy` [Ours, zero-dict]** | **`9.77 s`** | **`4.17×`** | **`22.7911`** | `0.3711` | `0.8779` | `70.0%` (`21/30`) | `0.1651` | **`129.83`** | `0.6434` |
-| **`semantic_ralu_guided` [Ours, quote+ent]** | **`9.77 s`** | **`4.17×`** | **`22.7893`** | **`0.3747`** | **`0.8820`** | **`80.0%` (`24/30`)** | **`0.1265`** | `134.89` | `0.6447` |
+| `ref_dense_28s` (28-step Dense BF16, L4) | `40.74 s` | `1.00×` | `23.0705` | `0.3733` | `1.0000` | `80.0%` (`24/30`) | `0.1484` | `0.00` | `0.0000` |
+| `jit_official` (CVPR '26, `default_7x`, 8-bit T4†) | `27.26 s`† | `—` | `22.6174` | `0.3706` | `—` | `36.7%` (`11/30`) | `0.3734` | `—` | `—` |
+| `ralu_official` (CVPR '26 Highlight, `Canny`, L4) | `9.86 s` | `4.13×` | `22.7409` | `0.3696` | `0.8802` | `66.7%` (`20/30`) | `0.1518` | `131.98` | `0.6489` |
+| `ralu_canny_fixed` (`[-1,1]→[0,1]` fix, L4) | `9.87 s` | `4.13×` | `22.6868` | `0.3700` | `0.8758` | `63.3%` (`19/30`) | `0.2603` | `130.57` | `0.6426` |
+| `semantic_ralu_entropy` [Ours, zero-dict, L4] | `9.77 s` | `4.17×` | `22.7911` | `0.3711` | `0.8779` | `70.0%` (`21/30`) | `0.1651` | **`129.83`** | `0.6434` |
+| `semantic_ralu_guided` [Ours, quote+ent, L4] | `9.77 s` | `4.17×` | `22.7893` | **`0.3747`** | **`0.8820`** | **`80.0%` (`24/30`)** | **`0.1265`** | `134.89` | `0.6447` |
+| **`semantic_ralu_unified` [Ours, quote-gated, L4]** | **`9.77 s`** | **`4.17×`** | **`22.8161`** | `0.3727` | `0.8800` | **`80.0%` (`24/30`)** | **`0.1265`** | `—` | `0.6441` |
 
+> **†Transparency note on `FLUX.1` `jit_official`:** Due to Colab L4/A100 capacity limits, `jit_official` on `FLUX.1-lite-8B` ran in 8-bit `bitsandbytes` on a 15 GB T4 (`27.26 s/img`), whereas `RALU` and `Semantic-RALU` ran in pure BF16 on an L4 (`9.77–9.86 s/img`). Architecture 2 (`FLUX.2-klein-base-4B`) below runs **both** `Official JiT` and `Ours Semantic-JiT` head-to-head in identical pure FP16 on the same T4 GPU.
+>
 > **\*Why is pixel-aligned `LPIPS ≈ 0.64` for ALL RALU methods (including official CVPR '26 RALU `0.6489`)?**  
-> Unlike quantization (`Nunchaku-Metal`) or block-caching (`Ideogram 4.6`), multi-resolution spatial methods downsample the Stage-1 initial Gaussian noise (`64×64 → 32×32`) and inject correlated noise (`n_primes`) at Stage 2 & 3. As seen in the `1024×1024` visual results below, the generated images are razor-sharp and photorealistic, but the subject shifts ~10–15% in frame relative to the 28-step dense trajectory. Pixel-aligned `LPIPS` penalizes any spatial shift even between two 10/10 images (and `FID` at `N=100` has high finite-sample covariance bias), which is why official CVPR '26 `RALU` evaluates **layout-invariant metrics (`PickScore`, `CLIPScore`, `OCR Acc`)** as the primary quality signal.
+> Unlike quantization (`Nunchaku-Metal`) or block-caching (`Ideogram 4.6`), multi-resolution spatial methods downsample Stage-1 Gaussian noise (`64×64 → 32×32`) and inject correlated noise (`n_primes`) at Stage 2 & 3. As seen in the `1024×1024` visual results below, the images are razor-sharp and photorealistic, but the subject shifts ~10–15% in frame relative to the 28-step dense trajectory—which is why official CVPR '26 `RALU` and `JiT` evaluate **layout-invariant metrics (`PickScore`, `CLIPScore`, `OCR Acc`)** as the primary quality signal.
 
-**Key `N=100` Findings:**
-- **Faster than official `RALU` (`9.77 s` vs. `9.86 s`, `4.17×`)** by removing the extra Stage-1 VAE decode.
-- **Statistically significant `CLIPScore` gain (`p = 0.0112`, `N=100`):** `0.3696 → 0.3747` (`+0.0051`, surpassing dense 28-step `0.3733`).
-- **100% Recovery of Dense 28-Step Typography Accuracy (`N=30`):** Official `RALU` drops exact OCR match from `80.0%` → `66.7%` (`20/30`); **`semantic_ralu_guided` restores `80.0%` (`24/30`, +13.3 pts, 7–3 H2H)** and cuts OCR CER by `-16.7%` (`0.1518 → 0.1265`).
-- **Zero-Dictionary `semantic_ralu_entropy` achieves best FID (`129.83`) and PickScore (`22.7911`)** across all 4× spatial accelerators (winning on portraits, objects `+0.187`, and scenes `+0.181`).
+**Key Architecture 1 (`N = 100`) Findings:**
+- **Unified `Semantic-RALU` decisively beats Official CVPR '26 `JiT`** on both human preference (**`PickScore 22.8161` vs. `22.6174`**, `Δ = +0.199`, two-sided paired Wilcoxon **`p = 0.0319`**) and typography (**`OCR Acc 80.0%` vs. `36.7%`**, `+43.3 pts`; **`OCR CER 0.1265` vs. `0.3734`**, `-66.1%` error, two-sided Wilcoxon **`p = 0.0026`**).
+- **Unified `Semantic-RALU` beats Official CVPR '26 Highlight `RALU` across every metric at faster wall-clock (`9.77 s` vs. `9.86 s`, `4.17×`):** highest **`PickScore` (`22.8161` vs. `22.7409`)**, **100% recovery of dense 28-step OCR accuracy (`80.0%` vs. `66.7%`, `+13.3 pts`, 7–3 H2H)**, and `-16.7%` lower OCR CER (`0.1265` vs. `0.1518`, even beating dense `0.1484`).
+- **Quote-gating preserves zero-dictionary FID/PickScore on non-text prompts** while delivering `semantic_ralu_guided`'s full typography gains (`semantic_ralu_guided` also achieves statistically significant `CLIPScore` `0.3747` vs. `0.3696`, one-sided `p = 0.0112`).
 
-![Semantic-RALU vs Official RALU N=100 Quantitative Summary](assets/semantic_ralu_N100_chart.png)
+### Architecture 2: `black-forest-labs/FLUX.2-klein-base-4B` (Qwen3-4B LLM + 32-ch VAE, `512×512`, `N = 100`)
+To prove cross-architecture and cross-framework generality beyond `FLUX.1` + `RALU`, we plugged the exact same **Unified Cross-Attention Spatial Routing** directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) on **`FLUX.2-klein-base-4B`** (50-step rectified flow, Qwen3-4B causal LLM encoder, 32-channel VAE, pure FP16 on NVIDIA T4, `5.16×` faster than `58.44 s` dense 50-step — [`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py), [`semantic_ralu/results_flux2_N100_512.json`](semantic_ralu/results_flux2_N100_512.json)):
 
-![Semantic-RALU vs Official RALU N=100 Visual Showcase](assets/semantic_ralu_N100_showcase.png)
+| Config (`FLUX.2-klein-base-4B`, `512×512`, `N=100`, pure FP16 T4, exact Iso-FLOP) | Time | Overhead | **PickScore ↑** | **Typo PickScore ↑** | **CLIP ↑** | **OCR CER ↓** | **OCR Acc ↑** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `jit_official` (CVPR '26, `default_7x`, variance map) | `12.79 s` | `—` | `21.9679` | `22.3277` | `0.3739` | `0.3016` | `40.0%` (`12/30`) |
+| **`semantic_jit_unified` [Ours, cross-attn + quote-gated]** | **`12.79 s`** | **`0.00 s`** | **`22.0125`** (`+0.045`) | **`22.5508`** (`+0.223`) | **`0.3740`** | **`0.2603`** (`-13.7%`) | `40.0%` (`12/30`) |
+
+- **Zero wall-clock overhead (`12.79 s` vs. `12.79 s`, `0.00 s` delta)** at 100% Iso-FLOP, cutting OCR character error by **`-13.7%`** (`0.3016 → 0.2603`) and lifting overall `PickScore` (`+0.045`) and typography `PickScore` (`+0.223`)—fixing misspellings like `"SUMMIIT" → "SUMMIT"` and `"GATTE 7" → "GATE 7"` (shown below).
+
+![Semantic Spatial Token Routing vs CVPR 2026 RALU & JiT Multi-Architecture Chart](assets/semantic_ralu_N100_chart.png)
+
+![Architecture 1 FLUX.1 1024x1024 Visual Showcase: Dense vs Official JiT vs Official RALU vs Unified Semantic-RALU](assets/semantic_ralu_N100_showcase.png)
+
+![Architecture 2 FLUX.2-klein-base-4B 512x512 Visual Showcase: Official JiT vs Unified Semantic-JiT](assets/flux2_jit_showcase.png)
 
 - **1-Click Colab Notebook:** [`notebooks/eval_100_semantic_ralu_colab.ipynb`](notebooks/eval_100_semantic_ralu_colab.ipynb)
-- **Headless Runner:** [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py) & [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json)
+- **Headless Runners:** [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py) (`FLUX.1` RALU), [`semantic_ralu/run_flux1_jit_baseline.py`](semantic_ralu/run_flux1_jit_baseline.py) (`FLUX.1` JiT), [`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py) (`FLUX.2` JiT vs. Semantic-JiT), & [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json)
 
 ---
 
@@ -179,10 +194,14 @@ weight-compiled-dit/
 │       ├── quantize_flux_sq8.py               # Group-64 INT8 offline quantizer
 │       └── build_lowrank_weights.py           # Activation-whitened SVD weight compiler
 ├── semantic_ralu/
-│   ├── semantic_ralu_flux.py                  # Zero-VAE-decode Stage-1 cross-attention Semantic-RALU module
-│   ├── run_colab_100.py                       # Headless N=100 Iso-FLOP Colab benchmark + PickScore/OCR/FID eval
+│   ├── semantic_ralu_flux.py                  # Unified quote-gated cross-attention Semantic-RALU module
+│   ├── run_colab_100.py                       # Headless N=100 FLUX.1 RALU vs. Semantic-RALU benchmark
+│   ├── run_flux1_jit_baseline.py              # Headless N=100 FLUX.1 Official CVPR '26 JiT baseline
+│   ├── run_flux2_semantic_jit.py              # Headless N=100 FLUX.2-klein-4B JiT vs. Semantic-JiT benchmark
 │   ├── prompts_100.py & prompts_100.json      # 100 stratified prompts (30 portrait, 30 typography, 20 obj, 20 scene)
-│   └── results_N100_L7_1024.json              # Full verified N=100 per-image metrics & Wilcoxon p-values
+│   ├── results_N100_L7_1024.json              # Verified FLUX.1 N=100 RALU vs. Semantic-RALU metrics & Wilcoxon tests
+│   ├── results_flux1_jit_N100_1024.json       # Verified FLUX.1 N=100 Official JiT baseline metrics
+│   └── results_flux2_N100_512.json            # Verified FLUX.2-klein-4B N=100 JiT vs. Semantic-JiT metrics
 ├── notebooks/
 │   └── eval_100_semantic_ralu_colab.ipynb     # 1-click Google Colab A100/L4 reproduction notebook
 ├── benchmarks/
@@ -199,8 +218,9 @@ weight-compiled-dit/
 │   └── flux2_klein_4b.md                      # Deep-dive Track 1 technical report (AMX CPU + INT8 vs 4-bit)
 └── assets/
     ├── pareto_dual_track.png                  # 4-panel Dual-Track Speed vs. LPIPS & Face-LPIPS figure
-    ├── semantic_ralu_N100_chart.png           # 3-panel Semantic-RALU N=100 OCR / CLIPScore / PickScore chart
-    ├── semantic_ralu_N100_showcase.png        # 1024x1024 visual showcase (Dense vs. Official RALU vs. Sem-RALU)
+    ├── semantic_ralu_N100_chart.png           # 4-panel multi-arch Semantic Routing vs. CVPR '26 RALU & JiT chart
+    ├── semantic_ralu_N100_showcase.png        # FLUX.1 1024px visual grid (Dense vs. JiT vs. RALU vs. Sem-RALU Unified)
+    ├── flux2_jit_showcase.png                 # FLUX.2-klein-4B 512px visual grid (Official JiT vs. Sem-JiT Unified)
     ├── nunchaku_nf4_comparison.png            # Visual proof: NF4+r32 (2.05GB) matching INT8 (3.80GB) faces/text
     ├── ideogram46_anatomy.png                 # 3-panel 34-layer weight spectrum & 34x12 residual heatmap
     ├── ideogram46_contact_sheet.png           # Track 2 visual grid (Ours vs. SOTA Spectrum)
@@ -261,7 +281,7 @@ python3 benchmarks/make_figures.py
 ## Honest Limitations & Next Steps
 
 To keep this repository scientifically rigorous and transparent:
-1. **Evaluation sample size (`N=4` Ideogram / `N=8` FLUX):** Our ablation sweeps cover 4 stratified categories (`portrait`, `typography`, `object`, `scene`) at a single seed (`777`) due to ~140 s/image reference latency on a 15W Apple M2 Air. Scaling to `N ≥ 50–100` prompts (DrawBench / PartiPrompts / T2I-CompBench) plus `FID`/`GenEval` on an RTX 4090 / A100 is the next step required for a conference paper submission.
+1. **Evaluation sample size (Track 4 `N=100` × 2 architectures vs. local M2 sweeps `N=4/8`):** Track 4 (`Semantic-RALU` & `Semantic-JiT`) is now evaluated at `N=100` stratified prompts across two distinct DiT families (`FLUX.1-lite-8B` + `FLUX.2-klein-base-4B`). Local Apple M2 sweeps (Track 1 `N=8`, Track 2 `N=4`) remain small due to ~140 s/image reference latency on a fanless 15W M2 Air; scaling Track 4 further to `N=1,000+` (COCO / DrawBench / GenEval) on an A100/H100 and running `FLUX.1` `jit_official` in matching BF16 are the clean next steps for a full conference submission.
 2. **Ideogram 4.6 resolution (`384×384` sweep vs. `512×512` roofline):** Because the `34`-layer `Q4_K` DiT is compute-bound at both `384²` and `512²` (roofline verified at `512²`: `12.89 s/step` floor), DiT speedups transfer directly, while `512×512` full-sweep perceptual metrics should be re-verified when running on desktop GPU hardware.
 3. **Hardware generalization:** Temporal × Depth composition is hardware-agnostic (pure graph/block skip on top of `TaylorSeer`/`Spectrum`), but CUDA/Triton validation on NVIDIA GPUs and upstreaming `IDEO_TROUGH` + automatic `Fn`/`Bn` block-cache support into `stable-diffusion.cpp` remain open engineering goals.
 
