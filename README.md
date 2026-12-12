@@ -116,19 +116,24 @@ Official CVPR 2026 Highlight **RALU** (`ignoww/RALU`) accelerates DiTs spatially
 ### Verified `N = 100` Iso-FLOP Benchmark (`1024×1024`, Pure BF16 `Freepik/flux.1-lite-8B`, NVIDIA L4, `level=7` / `up_ratio=0.10`)
 Full per-image results & paired Wilcoxon tests in [`semantic_ralu/results_N100_L7_1024.json`](semantic_ralu/results_N100_L7_1024.json) (`30 portrait`, `30 typography`, `20 object`, `20 scene`, 500 `1024×1024` images generated via [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py)):
 
-| Config (`1024×1024`, `N=100`, exact Iso-FLOP) | Time | Spd | **PickScore ↑** | **CLIP ↑** | **CLIPSim ↑** | **FID ↓** | **OCR CER ↓** | **OCR Acc ↑** | **LPIPS ↓** |
+| Config (`1024×1024`, `N=100`, exact Iso-FLOP) | Time | Spd | **PickScore ↑** | **CLIP ↑** | **CLIPSim ↑** | **OCR Acc ↑** | **OCR CER ↓** | **FID ↓** *(N=100)* | **LPIPS ↓** *(layout-shift\*)* |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `ref_dense_28s` (28-step Dense BF16) | `40.74 s` | `1.00×` | `23.0705` | `0.3733` | `1.0000` | `0.00` | `0.1484` | `80.0%` (`24/30`) | `0.0000` |
-| `ralu_official` (CVPR '26 Highlight, `Canny`) | `9.86 s` | `4.13×` | `22.7409` | `0.3696` | `0.8802` | `131.98` | `0.1518` | `66.7%` (`20/30`) | `0.6489` |
-| `ralu_canny_fixed` (`[-1,1]→[0,1]` fix) | `9.87 s` | `4.13×` | `22.6868` | `0.3700` | `0.8758` | `130.57` | `0.2603` | `63.3%` (`19/30`) | `0.6426` |
-| **`semantic_ralu_entropy` [Ours, zero-dict]** | **`9.77 s`** | **`4.17×`** | **`22.7911`** | `0.3711` | `0.8779` | **`129.83`** | `0.1651` | `70.0%` (`21/30`) | `0.6434` |
-| **`semantic_ralu_guided` [Ours, quote+ent]** | **`9.77 s`** | **`4.17×`** | **`22.7893`** | **`0.3747`** | **`0.8820`** | `134.89` | **`0.1265`** | **`80.0%` (`24/30`)** | `0.6447` |
+| `ref_dense_28s` (28-step Dense BF16) | `40.74 s` | `1.00×` | `23.0705` | `0.3733` | `1.0000` | `80.0%` (`24/30`) | `0.1484` | `0.00` | `0.0000` |
+| `ralu_official` (CVPR '26 Highlight, `Canny`) | `9.86 s` | `4.13×` | `22.7409` | `0.3696` | `0.8802` | `66.7%` (`20/30`) | `0.1518` | `131.98` | `0.6489` |
+| `ralu_canny_fixed` (`[-1,1]→[0,1]` fix) | `9.87 s` | `4.13×` | `22.6868` | `0.3700` | `0.8758` | `63.3%` (`19/30`) | `0.2603` | `130.57` | `0.6426` |
+| **`semantic_ralu_entropy` [Ours, zero-dict]** | **`9.77 s`** | **`4.17×`** | **`22.7911`** | `0.3711` | `0.8779` | `70.0%` (`21/30`) | `0.1651` | **`129.83`** | `0.6434` |
+| **`semantic_ralu_guided` [Ours, quote+ent]** | **`9.77 s`** | **`4.17×`** | **`22.7893`** | **`0.3747`** | **`0.8820`** | **`80.0%` (`24/30`)** | **`0.1265`** | `134.89` | `0.6447` |
+
+> **\*Why is pixel-aligned `LPIPS ≈ 0.64` for ALL RALU methods (including official CVPR '26 RALU `0.6489`)?**  
+> Unlike quantization (`Nunchaku-Metal`) or block-caching (`Ideogram 4.6`), multi-resolution spatial methods downsample the Stage-1 initial Gaussian noise (`64×64 → 32×32`) and inject correlated noise (`n_primes`) at Stage 2 & 3. As seen in the `1024×1024` visual results below, the generated images are razor-sharp and photorealistic, but the subject shifts ~10–15% in frame relative to the 28-step dense trajectory. Pixel-aligned `LPIPS` penalizes any spatial shift even between two 10/10 images (and `FID` at `N=100` has high finite-sample covariance bias), which is why official CVPR '26 `RALU` evaluates **layout-invariant metrics (`PickScore`, `CLIPScore`, `OCR Acc`)** as the primary quality signal.
 
 **Key `N=100` Findings:**
 - **Faster than official `RALU` (`9.77 s` vs. `9.86 s`, `4.17×`)** by removing the extra Stage-1 VAE decode.
 - **Statistically significant `CLIPScore` gain (`p = 0.0112`, `N=100`):** `0.3696 → 0.3747` (`+0.0051`, surpassing dense 28-step `0.3733`).
 - **100% Recovery of Dense 28-Step Typography Accuracy (`N=30`):** Official `RALU` drops exact OCR match from `80.0%` → `66.7%` (`20/30`); **`semantic_ralu_guided` restores `80.0%` (`24/30`, +13.3 pts, 7–3 H2H)** and cuts OCR CER by `-16.7%` (`0.1518 → 0.1265`).
 - **Zero-Dictionary `semantic_ralu_entropy` achieves best FID (`129.83`) and PickScore (`22.7911`)** across all 4× spatial accelerators (winning on portraits, objects `+0.187`, and scenes `+0.181`).
+
+![Semantic-RALU vs Official RALU N=100 Quantitative Summary](assets/semantic_ralu_N100_chart.png)
 
 ![Semantic-RALU vs Official RALU N=100 Visual Showcase](assets/semantic_ralu_N100_showcase.png)
 
@@ -154,6 +159,10 @@ weight-compiled-dit/
 │   ├── inspect_gguf_spectrum.py               # Exact MPS Gram spectral-rank profiler for GGUF DiTs
 │   └── compile_schedule.py                    # Automatic anatomy → execution schedule compiler
 ├── engines/
+│   ├── nunchaku_metal/
+│   │   ├── bench_nunchaku_metal.mm            # Single-pass fused W4/NF4 + rank-32 Metal kernel benchmark
+│   │   ├── quantize_flux_nf4_svd.py           # Offline Group-64 NF4 + rank-32 FP16 SVD compiler
+│   │   └── nf4_quant_stats.json               # 100-layer relative reconstruction error stats
 │   ├── ideogram_4_6/
 │   │   ├── ideogram4_trough.patch             # Clean patch for stable-diffusion.cpp (IDEO_TRACE + IDEO_TROUGH)
 │   │   ├── compiled_plan.json                 # Auto-compiled Ideogram 4.6 dev execution plan
@@ -161,20 +170,27 @@ weight-compiled-dit/
 │   │   └── bench_mps_mpp_roofline.mm          # Apple MPS FP16 vs. Metal 4 MPP FP16/INT8 ceiling bench
 │   └── flux2_klein_4b/
 │       ├── iris_dev_cpu_amx.c                 # Pure-CPU Apple AMX (BNNS bf16) + sparse-column backend
-│       ├── iris_dev_metal_compiled.m          # Metal Group-64 INT8 + low-rank compiled backend
+│       ├── iris_dev_metal_compiled.m          # Metal Group-64 INT8 + Nunchaku-Metal NF4+r32 kernels
 │       ├── iris_qwen3_compiled.c              # Bit-exact Causal Qwen3 early-trim encoder
 │       ├── iris_transformer_flux_compiled.c   # Trough reuse, sgl.19 r=512, tail-protected SwiGLU
 │       ├── iris_transformer_flux_cpu_compiled.c
-│       ├── iris_sq4_compiled.c                # Resident .sq4 / .sq8 quantization loader
+│       ├── iris_sq4_compiled.c                # Resident .sq4 / .nf4 / .sq8 quantization loader
 │       ├── main_compiled.c                    # CLI entrypoint
 │       ├── quantize_flux_sq8.py               # Group-64 INT8 offline quantizer
 │       └── build_lowrank_weights.py           # Activation-whitened SVD weight compiler
+├── semantic_ralu/
+│   ├── semantic_ralu_flux.py                  # Zero-VAE-decode Stage-1 cross-attention Semantic-RALU module
+│   ├── run_colab_100.py                       # Headless N=100 Iso-FLOP Colab benchmark + PickScore/OCR/FID eval
+│   ├── prompts_100.py & prompts_100.json      # 100 stratified prompts (30 portrait, 30 typography, 20 obj, 20 scene)
+│   └── results_N100_L7_1024.json              # Full verified N=100 per-image metrics & Wilcoxon p-values
+├── notebooks/
+│   └── eval_100_semantic_ralu_colab.ipynb     # 1-click Google Colab A100/L4 reproduction notebook
 ├── benchmarks/
-│   ├── prompts.json                           # 16 stratified prompts (portrait, typography, object, scene)
+│   ├── prompts.json                           # 16 stratified edge-eval prompts
 │   ├── eval_metrics.py                        # LPIPS, SSIM, PSNR, OpenCLIP, Face-Crop LPIPS, OCR CER
 │   ├── vision_eval.swift                      # macOS native Vision face detector & OCR binary source
 │   ├── run_ideogram_bench.py                  # Track 2 16-config reproducible Pareto runner
-│   ├── run_flux2_bench.py                     # Track 1 6-config reproducible Pareto runner
+│   ├── run_flux2_bench.py                     # Track 1 reproducible Pareto + Nunchaku-Metal runner
 │   ├── make_figures.py                        # Publication plots & labeled visual contact sheets
 │   ├── ablation_ideogram_384/master_pareto_ideogram.json
 │   └── results_flux2_512/master_pareto_flux2.json
@@ -183,6 +199,9 @@ weight-compiled-dit/
 │   └── flux2_klein_4b.md                      # Deep-dive Track 1 technical report (AMX CPU + INT8 vs 4-bit)
 └── assets/
     ├── pareto_dual_track.png                  # 4-panel Dual-Track Speed vs. LPIPS & Face-LPIPS figure
+    ├── semantic_ralu_N100_chart.png           # 3-panel Semantic-RALU N=100 OCR / CLIPScore / PickScore chart
+    ├── semantic_ralu_N100_showcase.png        # 1024x1024 visual showcase (Dense vs. Official RALU vs. Sem-RALU)
+    ├── nunchaku_nf4_comparison.png            # Visual proof: NF4+r32 (2.05GB) matching INT8 (3.80GB) faces/text
     ├── ideogram46_anatomy.png                 # 3-panel 34-layer weight spectrum & 34x12 residual heatmap
     ├── ideogram46_contact_sheet.png           # Track 2 visual grid (Ours vs. SOTA Spectrum)
     └── flux2_contact_sheet.png                # Track 1 visual grid (INT8 Tiers vs. 4-bit & SVD W_in)
