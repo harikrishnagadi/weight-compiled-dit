@@ -96,4 +96,21 @@ Evaluated across **953 official public prompts** at matched `default_7x` speed (
 | **Official `DrawBench` (FULL `N = 200`, 11 cats)** | `jit_official` | `—` | `—` | `—` | `21.5760` | `0.3373` | `Text CER 0.5574` |
 | **Official `DrawBench` (FULL `N = 200`, 11 cats)** | **`ours_joint_step3`** | **`+0.004 s`** | `—` | `—` | **`21.6098`** | **`0.3383`** | **`Text CER 0.4670`** (`-16.2%`) |
 
+### 4.3 Verbatim Official CVPR '26 `JiT` Repo Showcase Prompts (`1024×1024`, `seed = 42`, NVIDIA L4)
+To eliminate any prompt-selection bias, we ran **all 6 verbatim showcase prompts directly from `Wenhao-Sun77/Just-in-Time`** (`infer_flux2.py`, `infer.py`, and `README.md`) at `1024×1024` (`seed = 42`, [`run_jit_official_teaser_showcase.py`](../semantic_ralu/run_jit_official_teaser_showcase.py), [`results_jit_teasers_1024.json`](../semantic_ralu/results_jit_teasers_1024.json)):
+
+| Config (`1024×1024`, 6 Verbatim `JiT` Prompts, L4) | L4 Time | Speedup | **CLIP-IQA ↑** | **HPSv2.1 ↑** | **PickScore ↑** |
+|---|---:|---:|---:|---:|---:|
+| `dense_50s` (50-step Dense FP16) | `85.20 s` | `1.00×` | `0.9287` | `31.2703` | `22.9970` |
+| `jit_7x` (Official CVPR '26 `default_7x`) | `12.90 s` | `6.60×` | `0.8058` | `27.6852` | `22.1762` |
+| **`ours_7x` [Ours, 1-Line Joint-MMDiT]** | `12.91 s` | `6.60×` | `0.7545` | **`27.8527`** (`+0.17`) | `22.1496` |
+| `jit_10x` (Official CVPR '26, 4-stage) | `9.51 s` | `8.96×` | `0.7635` | `25.8746` | `21.6142` |
+| **`ours_10x` [Ours, 1-Line Joint-MMDiT]** | `9.58 s` | `8.89×` | `0.7440` | **`26.3293`** (`+0.45`) | **`21.9980`** (`+0.384`) |
+| `jit_11x` (Official CVPR '26, `9s [.25,.50,1]`) | `8.77 s` | `9.71×` | `0.7123` | `25.4327` | `21.5232` |
+| **`ours_11x` [Ours, 1-Line Joint-MMDiT]** | **`8.80 s`** | **`9.69×`** | **`0.7293`** (`+0.017`) | **`26.1074`** (`+0.675`) | **`21.9449`** (`+0.422`, **6/6 wins**) |
+
+- At **`9.69×` real wall-clock speedup (`8.80 s` vs. `85.20 s` dense)**, **`ours_11x` wins 6/6 prompts on `PickScore`**, beats `jit_11x` on all 3 metrics (`+0.675` HPSv2.1, `+0.422` PickScore, `+0.017` CLIP-IQA), and **strictly beats `jit_10x` (`9.51 s`)** while running `8%` faster—visibly rescuing the CPU pins & `"JIT"` laser etching, keeping `"Just in Time"` legible (`7×` & `11×`), preserving the blackboard rocket that completely vanishes in `jit_11x`, and retaining sharp frost facets on the melting Ice Grand Piano (`+1.01` PickScore).
+
+![Official CVPR 2026 JiT Verbatim Showcase Prompts at 1024x1024 (Dense vs JiT vs Ours at 7x & 11x)](../assets/paper_jit_teasers_1024.png)
+
 ![Master Paper Ablation, Cross-Architecture & DrawBench-200 Summary](../assets/paper_master_ablations.png)

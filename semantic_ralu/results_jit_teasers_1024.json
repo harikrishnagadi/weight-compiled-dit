@@ -1,0 +1,317 @@
+{
+  "dense_50s": {
+    "avg_s": 85.204,
+    "speedup": 1.0,
+    "clip_iqa": 0.9287,
+    "hpsv21": 31.2703,
+    "pick": 22.997,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.8688,
+        "hpsv21": 28.0653,
+        "pick": 23.501
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.9321,
+        "hpsv21": 30.9147,
+        "pick": 22.4414
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.9431,
+        "hpsv21": 31.0107,
+        "pick": 21.9723
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.9697,
+        "hpsv21": 34.9055,
+        "pick": 25.478
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.9168,
+        "hpsv21": 30.3177,
+        "pick": 22.163
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.9419,
+        "hpsv21": 32.4077,
+        "pick": 22.4263
+      }
+    ]
+  },
+  "jit_7x": {
+    "avg_s": 12.904,
+    "speedup": 6.6,
+    "clip_iqa": 0.8058,
+    "hpsv21": 27.6852,
+    "pick": 22.1762,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.7107,
+        "hpsv21": 25.1878,
+        "pick": 22.7331
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.7414,
+        "hpsv21": 22.5423,
+        "pick": 21.6741
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.7879,
+        "hpsv21": 24.5364,
+        "pick": 20.8413
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.9263,
+        "hpsv21": 31.4617,
+        "pick": 24.1693
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.7839,
+        "hpsv21": 31.5114,
+        "pick": 22.0782
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.8844,
+        "hpsv21": 30.8715,
+        "pick": 21.5614
+      }
+    ]
+  },
+  "ours_7x": {
+    "avg_s": 12.912,
+    "speedup": 6.6,
+    "clip_iqa": 0.7545,
+    "hpsv21": 27.8527,
+    "pick": 22.1496,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.649,
+        "hpsv21": 24.8455,
+        "pick": 22.3085
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.6206,
+        "hpsv21": 24.4537,
+        "pick": 21.7244
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.7274,
+        "hpsv21": 24.4144,
+        "pick": 20.6353
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.884,
+        "hpsv21": 31.1388,
+        "pick": 24.0951
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.7807,
+        "hpsv21": 31.5423,
+        "pick": 22.302
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.8655,
+        "hpsv21": 30.7216,
+        "pick": 21.8322
+      }
+    ]
+  },
+  "jit_10x": {
+    "avg_s": 9.506,
+    "speedup": 8.96,
+    "clip_iqa": 0.7635,
+    "hpsv21": 25.8746,
+    "pick": 21.6142,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.6346,
+        "hpsv21": 24.3554,
+        "pick": 22.6333
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.6105,
+        "hpsv21": 18.3551,
+        "pick": 20.4077
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.8418,
+        "hpsv21": 25.3928,
+        "pick": 20.3705
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.9085,
+        "hpsv21": 29.0697,
+        "pick": 23.0317
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.7742,
+        "hpsv21": 30.2983,
+        "pick": 21.9032
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.8114,
+        "hpsv21": 27.7763,
+        "pick": 21.3389
+      }
+    ]
+  },
+  "ours_10x": {
+    "avg_s": 9.58,
+    "speedup": 8.89,
+    "clip_iqa": 0.744,
+    "hpsv21": 26.3293,
+    "pick": 21.998,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.6609,
+        "hpsv21": 24.4306,
+        "pick": 22.4202
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.6166,
+        "hpsv21": 19.302,
+        "pick": 20.8446
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.7737,
+        "hpsv21": 26.8577,
+        "pick": 21.3002
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.8962,
+        "hpsv21": 28.5243,
+        "pick": 24.1905
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.713,
+        "hpsv21": 30.5418,
+        "pick": 22.0011
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.8037,
+        "hpsv21": 28.3196,
+        "pick": 21.2317
+      }
+    ]
+  },
+  "jit_11x": {
+    "avg_s": 8.771,
+    "speedup": 9.71,
+    "clip_iqa": 0.7123,
+    "hpsv21": 25.4327,
+    "pick": 21.5232,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.5685,
+        "hpsv21": 22.6306,
+        "pick": 21.4841
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.5461,
+        "hpsv21": 17.5805,
+        "pick": 20.6181
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.7696,
+        "hpsv21": 25.6266,
+        "pick": 20.6933
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.8672,
+        "hpsv21": 28.5978,
+        "pick": 23.2429
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.789,
+        "hpsv21": 30.8262,
+        "pick": 21.897
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.7337,
+        "hpsv21": 27.3343,
+        "pick": 21.2036
+      }
+    ]
+  },
+  "ours_11x": {
+    "avg_s": 8.796,
+    "speedup": 9.69,
+    "clip_iqa": 0.7293,
+    "hpsv21": 26.1074,
+    "pick": 21.9449,
+    "per_image": [
+      {
+        "id": "jit01_cpu",
+        "clip_iqa": 0.6785,
+        "hpsv21": 21.4706,
+        "pick": 21.6614
+      },
+      {
+        "id": "jit02_book",
+        "clip_iqa": 0.5823,
+        "hpsv21": 19.8047,
+        "pick": 21.0245
+      },
+      {
+        "id": "jit03_panda",
+        "clip_iqa": 0.6946,
+        "hpsv21": 26.6889,
+        "pick": 21.2102
+      },
+      {
+        "id": "jit04_piano",
+        "clip_iqa": 0.875,
+        "hpsv21": 29.4003,
+        "pick": 24.2541
+      },
+      {
+        "id": "jit05_woman",
+        "clip_iqa": 0.7478,
+        "hpsv21": 30.6376,
+        "pick": 22.0133
+      },
+      {
+        "id": "jit06_espresso",
+        "clip_iqa": 0.7976,
+        "hpsv21": 28.6424,
+        "pick": 21.5056
+      }
+    ]
+  }
+}

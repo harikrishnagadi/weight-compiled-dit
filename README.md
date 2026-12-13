@@ -161,6 +161,8 @@ Plugged directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) o
 
 ![High-Sparsity 10x Visual Showcase: Official GenEval FAIL->PASS Flips & Typography Rescues](assets/paper_10x_showcase.png)
 
+![Official CVPR 2026 JiT Verbatim Teaser Prompts at 1024x1024 (Dense 50s vs Official JiT vs Ours 1-Line Joint-MMDiT at 7x & 11x)](assets/paper_jit_teasers_1024.png)
+
 ![Paper Figure 2: Stage 2->1 Saliency Heatmaps — Official JiT Variance vs Text-Only vs Ours Joint-MMDiT](assets/paper_fig2_saliency_heatmaps.png)
 
 ![Paper Master Ablation Ladder, Cross-Architecture Generalization & Official DrawBench-200](assets/paper_master_ablations.png)
