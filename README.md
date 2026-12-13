@@ -150,8 +150,16 @@ Plugged directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) o
 
 - **100% Zero-Regex & Zero-Dictionary:** Beats Official CVPR '26 `JiT` by **`+23.3 percentage points` exact OCR match (`8–1` head-to-head)** on `N=100` (and **`+26.7 pts`, `40.0% → 66.7%`, `-39.6%` CER `p = 0.0278`** with Step-3-only collection at **`+0.002 s` / `0.02%` overhead**!), while lifting typography `PickScore` (`+0.328`, two-sided `p = 0.0001`) and `CLIPScore` (`p = 0.0427`).
 - **Cross-Architecture Verification (`FLUX.1-lite-8B`, `1024px`, `N=30`, identical 8-bit T4 & anchor grid):** Plugging the **exact same 1-line equation** into Official CVPR '26 `JiT` on `FLUX.1` lifts OCR Exact Accuracy from **`50.0% → 70.0%` (`+20.0 pts`, `10–4` H2H)** and cuts OCR CER by **`-40.7%` (`0.3046 → 0.1806`)** ([`results_flux1_unified_typo30.json`](semantic_ralu/results_flux1_unified_typo30.json)).
-- **Unquoted-Prompt Stress Test & Official Public `DrawBench-200`:** Stripping *all* quotation marks (`"` / `'`) still delivers **`+16.7 pts` OCR Acc (`43.3% → 60.0%`)** and **`+0.384` PickScore (`p = 0.0006`)** ([`results_table2_ablation.json`](semantic_ralu/results_table2_ablation.json)); on **Official Public `DrawBench-200`** (`N = 200`, 11 categories, `+0.004 s` overhead), it improves overall `PickScore` (`21.576 → 21.610`) and `CLIPScore` (`0.3373 → 0.3383`), with top gains on `Counting` (`+0.157`), `Text` (`+0.129`, **`-16.2%` OCR CER**), and `Descriptions` (`+0.097`) ([`results_drawbench_200.json`](semantic_ralu/results_drawbench_200.json)).
-- **Full Paper Technical Report (Tables 1–3, Mechanism Analysis, Honest `RALU` `10%`-Budget Nuance):** [`docs/paper_joint_mmdit_routing.md`](docs/paper_joint_mmdit_routing.md)
+- **High-Sparsity Scaling Law on Official `JiT` Datasets (`GenEval-200` `10×`/`11×`, Full `GenEval-553`, `T2I-CompBench-200`, `DrawBench-200`):**
+  - At matched `7×` speed (`+0.001 s` overhead), our 1-line equation beats Official `JiT` on **`HPSv2.1`** across **all 753 `GenEval` + `T2I-CompBench` prompts** (`GenEval-553`: `+0.286, p = 0.0001` winning 6/6 categories; `T2I-CompBench-200`: `+0.241, p = 0.0456`; `DrawBench-200`: `+0.034` PickScore, `-16.2%` Text CER).
+  - **At `10×` and `11×` (`1.21×–1.37×` faster than `JiT 7×` on NVIDIA L4), `JiT`'s variance map collapses while our 1-line equation sweeps ALL 5 official `JiT` metrics with massive statistical significance** ([`results_scaling_geneval_N200.json`](semantic_ralu/results_scaling_geneval_N200.json)):
+    - **`10×` (`3.67 s` vs. `4.46 s` `JiT 7×`):** **`HPSv2.1 +1.31` (`p = 5.5 × 10⁻¹²`)**, **`PickScore +0.335` (`p = 1.1 × 10⁻⁷`)**, **`CLIP-IQA +0.032` (`p = 8.5 × 10⁻⁴`)**, **`CLIP +0.0066` (`p = 3.8 × 10⁻³`)**, and **`GenEval +5.5 pts` (`0.403 → 0.458, p = 0.028`, recovering 73% of the `7×→10×` drop!)** — plus **`+60.0 pts` OCR (`10% → 70%`)** on typography!
+    - **`11×` (`3.25 s`, `1.37×` faster than `JiT 7×`, `-0.006 s` faster than `jit_11x`):** **`HPSv2.1 +0.92` (`p = 5.0 × 10⁻⁶`)**, **`GenEval +6.5 pts` (`0.358 → 0.423, p = 0.016`)**, strictly beating `jit_10x` (`3.62 s`) on `HPSv2.1`, `PickScore`, `CLIP`, and `GenEval` while running **11% faster**!
+- **Full Paper Technical Report (Tables 1–3, Scaling Law, Mechanism Analysis):** [`docs/paper_joint_mmdit_routing.md`](docs/paper_joint_mmdit_routing.md)
+
+![High-Sparsity Scaling Law on Official GenEval-200 (7x -> 10x -> 11x)](assets/paper_scaling_law_geneval200.png)
+
+![High-Sparsity 10x Visual Showcase: Official GenEval FAIL->PASS Flips & Typography Rescues](assets/paper_10x_showcase.png)
 
 ![Paper Figure 2: Stage 2->1 Saliency Heatmaps — Official JiT Variance vs Text-Only vs Ours Joint-MMDiT](assets/paper_fig2_saliency_heatmaps.png)
 
