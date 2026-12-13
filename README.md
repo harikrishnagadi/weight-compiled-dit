@@ -148,16 +148,25 @@ Plugged directly into Official CVPR 2026 **`JiT`** (`_compute_importance_map`) o
 | `jit_official` (CVPR '26, `default_7x`, variance map) | `13.91 s` | `21.8782` | `22.2341` | `0.3728` | `0.4005` | `0.2556` | `40.0%` (`12/30`) | `1` |
 | **`sem_jit_raw_max` [Ours, 1-line Zero-Regex Joint-MMDiT]** | `14.20 s` | **`21.9613`** (`+0.083`) | **`22.5623`** (`+0.328`, `p=0.0001`) | **`0.3742`** | **`0.4051`** (`p=0.043`) | **`0.1761`** (`-31.1%`) | **`63.3%` (`19/30`, `+23.3 pts`)** | **`8–1`** |
 
-- **100% Zero-Regex & Zero-Dictionary:** Beats Official CVPR '26 `JiT` by **`+23.3 percentage points` exact OCR match (`8–1` head-to-head)**, cuts OCR CER by **`-31.1%`**, and delivers highly significant typography gains (**`PickScore +0.328`, two-sided paired Wilcoxon `p = 0.0001`**; **`CLIPScore +0.0047`, `p = 0.0427`**) while preserving non-text portraits/objects/scenes—fixing misspellings like `"CINFMA" → "CINEMA"`, `"VISIOII" → "VISION"`, and `"ALPMNE" → "ALPINE"` on the exact same Stage-2 anchor grid.
+- **100% Zero-Regex & Zero-Dictionary:** Beats Official CVPR '26 `JiT` by **`+23.3 percentage points` exact OCR match (`8–1` head-to-head)** on `N=100` (and **`+26.7 pts`, `40.0% → 66.7%`, `-39.6%` CER `p = 0.0278`** with Step-3-only collection at **`+0.002 s` / `0.02%` overhead**!), while lifting typography `PickScore` (`+0.328`, two-sided `p = 0.0001`) and `CLIPScore` (`p = 0.0427`).
+- **Cross-Architecture Verification (`FLUX.1-lite-8B`, `1024px`, `N=30`, identical 8-bit T4 & anchor grid):** Plugging the **exact same 1-line equation** into Official CVPR '26 `JiT` on `FLUX.1` lifts OCR Exact Accuracy from **`50.0% → 70.0%` (`+20.0 pts`, `10–4` H2H)** and cuts OCR CER by **`-40.7%` (`0.3046 → 0.1806`)** ([`results_flux1_unified_typo30.json`](semantic_ralu/results_flux1_unified_typo30.json)).
+- **Unquoted-Prompt Stress Test & Official Public `DrawBench-200`:** Stripping *all* quotation marks (`"` / `'`) still delivers **`+16.7 pts` OCR Acc (`43.3% → 60.0%`)** and **`+0.384` PickScore (`p = 0.0006`)** ([`results_table2_ablation.json`](semantic_ralu/results_table2_ablation.json)); on **Official Public `DrawBench-200`** (`N = 200`, 11 categories, `+0.004 s` overhead), it improves overall `PickScore` (`21.576 → 21.610`) and `CLIPScore` (`0.3373 → 0.3383`), with top gains on `Counting` (`+0.157`), `Text` (`+0.129`, **`-16.2%` OCR CER**), and `Descriptions` (`+0.097`) ([`results_drawbench_200.json`](semantic_ralu/results_drawbench_200.json)).
+- **Full Paper Technical Report (Tables 1–3, Mechanism Analysis, Honest `RALU` `10%`-Budget Nuance):** [`docs/paper_joint_mmdit_routing.md`](docs/paper_joint_mmdit_routing.md)
+
+![Paper Figure 2: Stage 2->1 Saliency Heatmaps — Official JiT Variance vs Text-Only vs Ours Joint-MMDiT](assets/paper_fig2_saliency_heatmaps.png)
+
+![Paper Master Ablation Ladder, Cross-Architecture Generalization & Official DrawBench-200](assets/paper_master_ablations.png)
 
 ![Semantic Spatial Token Routing vs CVPR 2026 RALU & JiT Multi-Architecture Chart](assets/semantic_ralu_N100_chart.png)
 
 ![Architecture 1 FLUX.1 1024x1024 Visual Showcase: Dense vs Official JiT vs Official RALU vs Unified Semantic-RALU](assets/semantic_ralu_N100_showcase.png)
 
+![Architecture 1 FLUX.1 1024x1024 Official JiT vs Ours 1-Line Zero-Regex Joint-MMDiT](assets/flux1_joint_jit_showcase.png)
+
 ![Architecture 2 FLUX.2-klein-base-4B 512x512 Visual Showcase: Official JiT vs Unified Semantic-JiT](assets/flux2_jit_showcase.png)
 
 - **1-Click Colab Notebook:** [`notebooks/eval_100_semantic_ralu_colab.ipynb`](notebooks/eval_100_semantic_ralu_colab.ipynb)
-- **Headless Runners:** [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py) (`FLUX.1` RALU), [`semantic_ralu/run_flux1_jit_baseline.py`](semantic_ralu/run_flux1_jit_baseline.py) (`FLUX.1` JiT), [`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py) (`FLUX.2` JiT vs. Semantic-JiT), & [`semantic_ralu/prompts_100.json`](semantic_ralu/prompts_100.json)
+- **Headless Paper Runners:** [`semantic_ralu/run_paper_ablations_flux2.py`](semantic_ralu/run_paper_ablations_flux2.py) (Table 2 + Unquoted + Fig 2 Heatmaps), [`semantic_ralu/run_paper_drawbench_flux2.py`](semantic_ralu/run_paper_drawbench_flux2.py) (`DrawBench-200`), [`semantic_ralu/run_paper_flux1_unified_joint.py`](semantic_ralu/run_paper_flux1_unified_joint.py) (`FLUX.1` `RALU` + `JiT`), [`semantic_ralu/run_flux2_semantic_jit.py`](semantic_ralu/run_flux2_semantic_jit.py) (`FLUX.2` `N=100`), & [`semantic_ralu/run_colab_100.py`](semantic_ralu/run_colab_100.py) (`FLUX.1` `RALU` `N=100`)
 
 ---
 
