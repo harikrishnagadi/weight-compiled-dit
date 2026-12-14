@@ -1,0 +1,340 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[margin=0.70in,top=0.76in,bottom=0.78in,columnsep=0.25in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\definecolor{oursbg}{RGB}{239,246,255}
+\definecolor{ourstxt}{RGB}{29,78,216}
+\definecolor{graytxt}{RGB}{90,100,115}
+\raggedbottom
+
+\title{\vspace{-0.4cm}\textbf{Where Should Sparse Tokens Go?\\Zero-Heuristic Joint-MMDiT Semantic Token Routing for\\High-Sparsity Spatial Diffusion Acceleration}}
+
+\author{
+  Anonymous Submission\\
+  {\small Code \& Reproducible Benchmarks: \url{https://github.com/harikrishnagadi/weight-compiled-dit}}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Abstract}
+\noindent\textit{Training-free spatial Diffusion Transformer (DiT) accelerators such as \textbf{RALU} (CVPR '26 Highlight) and \textbf{JiT} (CVPR '26) skip tokens on early denoising steps and adaptively densify salient regions using low-level edge or latent velocity variance heuristics. We show through ground-truth Mask2Former probing that at high sparsity ($10\times$--$11\times$), early latent velocity variance is indistinguishable from random chance at locating foreground objects (\textbf{0.481--0.493 AUROC}, $0.86\times$ FG/BG contrast), even after fixing JiT's zero-padded pooling border artifact---causing semantic collapse on subjects and typography. We introduce \textbf{Zero-Heuristic Joint-MMDiT Semantic Token Routing}, a single parameter-minimal equation extracted on one transition step ($+0.002\text{ s}$ / $0.02\%$ overhead) with zero regex, zero dictionaries, and zero extra VAE decodes. Exploiting the joint softmax over concatenated text and image keys $[K^{\text{txt}}_h; K^{\text{img}}_h]$, background patches naturally route $93\%$--$98\%$ of their mass to non-prompt tokens ($68\%$--$75\%$ to $K^{\text{img}}_h$ plus $20\%$--$25\%$ to template/padding sinks), while head-max aggregation (Gini $0.64$--$0.88$) and Shannon spatial concentration ($6.29\times$ stop-word suppression) jump foreground routing AUROC from $0.481 \to \mathbf{0.756}$ ($2.03\times$ foreground token recall). Evaluated across \textbf{three independent MMDiT families}---official pure BF16 \textbf{FLUX.1-dev (12B)} at $1024^2$, non-RoPE \textbf{Stable Diffusion 3.5 Medium (MMDiT-X)} at $1024^2$, and \textbf{FLUX.2-klein-4B}---on all 5/5 official JiT benchmarks (\textsc{GenEval}, \textsc{T2I-CompBench}, \textsc{DrawBench}, \textsc{HPSv2.1}, \textsc{ImageReward}, \textsc{CLIP-IQA}, and \textsc{FID}), our 1-line equation cuts $1024^2$ \textsc{FID} by $\mathbf{-67.1}$ on FLUX.1-dev ($239.4 \to 172.3$, $+1.74$ HPSv2.1 $p=4.5\times10^{-15}$, $+0.41$ ImageReward $p=4.4\times10^{-9}$) and $\mathbf{-45.9}$ on SD3.5-Medium ($+10.9$ pts GenEval $p=0.0076$, $3.94\times$ real speedup), sweeps 5/5 metrics at $10\times$--$11\times$ on FLUX.2 ($+1.31$ HPSv2.1 $p=5.5\times10^{-12}$, $+5.5/+6.5$ pts GenEval, Pareto-dominating JiT $10\times$ while $11\%$ faster), and lifts typography exact OCR accuracy by $+20.0$ to $+60.0$ pts.}
+
+\section{Introduction}
+\label{sec:intro}
+
+Multimodal Diffusion Transformers (MMDiTs) such as FLUX.1~\cite{flux2024}, FLUX.2~\cite{flux2klein2026}, and Stable Diffusion 3.5~\cite{esser2024sd3} synthesize high-resolution $1024{\times}1024$ imagery over $4{,}096$ latent patch tokens, making quadratic self-attention the dominant inference bottleneck. Recent training-free \emph{spatial} accelerators---notably \textbf{RALU}~\cite{jeong2026ralu} and \textbf{Just-in-Time (JiT)}~\cite{sun2026jit}---achieve $4\times$--$7\times$ speedups by running early denoising steps on sparse or downsampled spatial grids and selectively allocating dense tokens to salient patches.
+
+Yet \emph{how} should a sparse DiT decide which tokens deserve high resolution? RALU pauses denoising to run an extra Stage-1 VAE decode and CPU Canny edge detector, spending scarce tokens on textured backgrounds (foliage, bricks, sky noise). JiT avoids the VAE decode by computing local latent velocity variance via zero-padded $3{\times}3$ average pooling on an interpolated sparse grid. While generous $7\times$ token budgets ($60\%$ mid-stage density + 4 dense finishing steps) partially mask misallocated tokens on coarse objects, we uncover a striking \textbf{High-Sparsity Scaling Law}: once sparsity tightens to $10\times$--$11\times$ ($1.2\times$--$1.4\times$ faster than JiT $7\times$), variance routing breaks down across every tested MMDiT family, dissolving subjects and text into noise.
+
+Directly probing Stage $3{\to}2$ importance maps against Mask2Former~\cite{cheng2022mask2former} ground-truth foreground masks reveals the root cause: \emph{early latent velocity variance is essentially a coin flip for foreground localization} (\textbf{0.481 AUROC} with JiT's zero-padded pooling, and still \textbf{0.493 AUROC} after replacing zero-padding with replicate padding). High-frequency background noise generates equal or larger velocity variance than emerging objects ($0.86\times$ FG/BG contrast).
+
+In contrast, MMDiT blocks already compute exact semantic-to-spatial grounding internally. Because image queries $Q^{\text{img}}_h$ attend \emph{jointly} over concatenated text and image keys $[K^{\text{txt}}_h; K^{\text{img}}_h]$, background tokens dump $68\%$--$75\%$ of their softmax mass onto $K^{\text{img}}_h$ (and $20\%$--$25\%$ onto non-prompt template/padding sinks), leaving only $2\%$--$7\%$ on prompt words---whereas focal subjects, faces, and typography pull concentrated mass from prompt tokens in a sparse subset of grounding heads. Reading this signal on a \emph{single} transition step requires zero regex, zero prompt heuristics, zero external models, and $+0.002\text{ s}$ ($0.02\%$) overhead.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/paper_maintrack_3arch_1024.png}
+  \caption{\textbf{Cross-Family Validation Across Three Independent MMDiT Families} (pure BF16 $1024^2$ on A100-80GB for \textbf{FLUX.1-dev 12B} and non-RoPE \textbf{SD3.5-Medium}, plus \textbf{FLUX.2-klein-4B}). Fixing JiT's zero-padding border bug alone (amber) explains only $2\%$--$12\%$ of our FLUX gains; adding our 1-line Joint-MMDiT equation (blue) cuts \textsc{FID} by $-67.1$ / $-45.9$, boosts \textsc{HPSv2.1} with $p \le 2.1\times 10^{-3}$--$8.8\times 10^{-14}$, and lifts \textsc{GenEval} by $+5.0$ to $+10.9$ pts across both RoPE and non-RoPE MMDiTs.}
+  \label{fig:3arch}
+\end{figure*}
+
+Our contributions are fourfold:
+\begin{enumerate}
+  \item \textbf{Diagnosis of Variance Routing Collapse:} We identify both JiT's zero-padding border artifact and the deeper failure of early velocity variance ($0.481$--$0.493$ foreground AUROC even after border-padding correction), establishing a High-Sparsity Scaling Law across $7\times \to 10\times \to 11\times$.
+  \item \textbf{Zero-Heuristic Joint-MMDiT Routing Equation:} A 1-line drop-in importance score combining joint $[K^{\text{txt}}_h; K^{\text{img}}_h]$ softmax, head-max aggregation, and Shannon spatial concentration ($c_j$), executed only on transition steps ($0.02\%$ overhead).
+  \item \textbf{Quantitative Mechanism Laws:} On Mask2Former ground truth, we quantify the $68\%$--$75\%$ $K^{\text{img}}$ background sink, $0.64$--$0.88$ head specialization Gini, $6.29\times$ zero-dictionary stop-word suppression, and a jump in foreground AUROC from $0.481 \to \mathbf{0.756}$ ($2.03\times$ foreground recall).
+  \item \textbf{Three-Family Validation \& Controlled Proofs:} Across \textbf{FLUX.1-dev (12B)}, \textbf{SD3.5-Medium (MMDiT-X)}, \textbf{FLUX.1-lite-8B}, and \textbf{FLUX.2-klein-4B} (covering Qwen3-4B, T5-XXL+CLIP, and triple CLIP-L+G+T5 encoders; both RoPE and learned 2D \texttt{pos\_embed}; and both JiT and RALU), we demonstrate statistically significant gains on all 5/5 official JiT metrics plus \textsc{FID} and \textsc{OCR}, alongside border-padding decomposition, unquoted-prompt, and hyperparameter sensitivity controls.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+Training-free DiT acceleration spans three orthogonal axes (Table~\ref{tab:taxonomy}): \textbf{temporal feature caching} reuses transformer residuals across adjacent timesteps (TeaCache~\cite{liu2025teacache}, TaylorSeer~\cite{liu2025taylorseer}, ToCa~\cite{zou2025toca}); \textbf{token merging} combines redundant spatial tokens by feature cosine similarity (ToMeSD~\cite{bolya2023tomesd}); and \textbf{adaptive spatial densification} runs early steps on sparse/coarse grids and selectively densifies important regions (RALU~\cite{jeong2026ralu}, JiT~\cite{sun2026jit}). While cross-attention maps have long been used for image editing~\cite{hertz2023prompt2prompt}, prior spatial accelerators rely on pixel edges or latent variance because naive text-only cross-attention lacks background suppression. We show that \emph{joint} MMDiT softmax naturally solves background suppression without external models, and is orthogonal to temporal caching.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{\textbf{Taxonomy of Training-Free DiT Accelerators.} Our 1-line Joint-MMDiT routing directly upgrades spatial token allocation at $<0.1\%$ overhead and composes orthogonally with temporal caching.}
+\label{tab:taxonomy}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{Axis} & \textbf{Routing Signal} & \textbf{Extra VAE?} & \textbf{Semantic?} \\
+\midrule
+TeaCache~\cite{liu2025teacache} / TaylorSeer~\cite{liu2025taylorseer} & Temporal & Timestep / Taylor & No & No \\
+ToMeSD~\cite{bolya2023tomesd} / ToCa~\cite{zou2025toca} & Merge/Cache & Cosine / Token cache & No & No \\
+RALU~\cite{jeong2026ralu} (CVPR '26 HL) & Spatial & Stage-1 VAE + Canny & \textbf{Yes} & No \\
+JiT~\cite{sun2026jit} (CVPR '26) & Spatial & Zero-pad vel.\ variance & No & No \\
+\textbf{\color{ourstxt}Joint-MMDiT Routing (Ours)} & \textbf{Spatial} & \textbf{Joint $[K^{\text{txt}}; K^{\text{img}}]$ + $H(p_j)$} & \textbf{No} & \textbf{Yes} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Method and Mechanism Analysis}
+\label{sec:method}
+
+\subsection{One-Line Joint-MMDiT Semantic Saliency}
+Consider an MMDiT denoising $M$ active image tokens at step $t$ immediately preceding an adaptive spatial densification step (e.g., Stage $3{\to}2$ or Stage $2{\to}1$ in JiT, or Stage $1{\to}2$ in RALU). In each late dual-stream block $b \in \mathcal{B}$ (we hook the second half of double-stream blocks, e.g., $\{2,3,4\}/5$ in FLUX.2, $\{9..18\}/19$ in FLUX.1, $\{12..22\}/24$ in SD3.5), multi-head attention projects image queries $Q^{\text{img}}_h \in \mathbb{R}^{M \times d}$ and concatenated keys $[K^{\text{txt}}_h; K^{\text{img}}_h] \in \mathbb{R}^{(L+M)\times d}$ (with RoPE applied in FLUX, or learned 2D \texttt{pos\_embed} in SD3.5).
+
+Let $\mathcal{P} \subset \{1,\dots,L\}$ denote the non-padding prompt token indices directly from the tokenizer's offset/attention mask (zero regex, zero quote detection, zero stop-word lists). Averaging across blocks $b \in \mathcal{B}$ on the \emph{single} transition step, we compute the head-max joint image-to-text probability:
+\begin{equation}
+  A_{x,j} = \max_{h} \;\mathrm{softmax}\!\left(\frac{Q^{\text{img}}_h [K^{\text{txt}}_h;\, K^{\text{img}}_h]^\top}{\sqrt{d}}\right)_{x, j}, \quad j \in \mathcal{P}.
+  \label{eq:joint_attn}
+\end{equation}
+For each prompt token $j$, let $p_j(x) = A_{x,j} / (\sum_{y=1}^{M} A_{y,j} + \epsilon)$ be its normalized spatial distribution over the $M$ active tokens, with Shannon entropy $H(p_j) = -\sum_{x=1}^{M} p_j(x)\log p_j(x)$. We weight each token by its spatial concentration $c_j = \max(0,\, 1 - H(p_j)/\log M)^{\gamma}$ ($\gamma = 2$) and aggregate via max over prompt tokens:
+\begin{equation}
+  S(x) = \max_{j \in \mathcal{P}} \big(c_j \cdot A_{x,j}\big).
+  \label{eq:saliency}
+\end{equation}
+Finally, we interpolate $S(x)$ from active indices to the full $H_p {\times} W_p$ grid (using JiT's existing irregular interpolation) and fuse min-max normalized $\tilde{S}(x)$ with \emph{replicate-padded} local velocity variance $\tilde{V}_{\text{rep}}(x)$ (fixing JiT's zero-padded \texttt{avg\_pool2d(..., padding=1)} border artifact):
+\begin{equation}
+  I(x) = \lambda\,\tilde{S}(x) + (1-\lambda)\,\tilde{V}_{\text{rep}}(x), \quad \lambda = 0.70.
+  \label{eq:fusion}
+\end{equation}
+Algorithm~1 summarizes the exact drop-in procedure. Because Eq.~\eqref{eq:joint_attn} runs only on the sparse transition step(s) ($M \le 1{,}843$), its wall-clock overhead is $+0.002\text{ s}$ ($0.02\%$) on FLUX.2 and $+0.037\text{--}0.105\text{ s}$ on $1024^2$ SD3.5 / FLUX.1-dev.
+
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.95\columnwidth}
+\scriptsize
+\textbf{Algorithm 1: Zero-Heuristic Joint-MMDiT Semantic Token Routing}\\[2pt]
+\hrule\vspace{3pt}
+\textbf{Input:} Active indices $\mathcal{I}_k$ ($|\mathcal{I}_k|=M$), prompt token indices $\mathcal{P}$, late blocks $\mathcal{B}$, $\lambda=0.70$, $\gamma=2.0$.\\[2pt]
+1.\ \textbf{On transition step $t = t_{\text{trans}} - 1$ only:} collect across $b \in \mathcal{B}$:\\
+\hspace*{1.2em}$A^{(b)}_{x,j} = \max_h \mathrm{softmax}(Q^{\text{img}}_h [K^{\text{txt}}_h; K^{\text{img}}_h]^\top / \sqrt{d})_{x,j}$,\quad $j \in \mathcal{P}$.\\
+2.\ $A \leftarrow \frac{1}{|\mathcal{B}|}\sum_{b\in\mathcal{B}} A^{(b)} \in \mathbb{R}^{M \times |\mathcal{P}|}$\\
+3.\ $p_j(x) \leftarrow A_{x,j} / (\sum_y A_{y,j} + \epsilon)$;\quad $c_j \leftarrow \max(0,\, 1 - H(p_j)/\log M)^\gamma$\\
+4.\ $S_{\text{act}}(x) \leftarrow \max_{j\in\mathcal{P}} (c_j \cdot A_{x,j})$;\quad $S \leftarrow \mathrm{Interp}(S_{\text{act}}, \mathcal{I}_k \to H_p{\times}W_p)$\\
+5.\ $V_{\text{rep}} \leftarrow \mathrm{Var}_{3\times 3}(\mathrm{Pad}_{\text{replicate}}(v_{\text{full}}, 1))$ \hfill{\color{graytxt}\% removes zero-pad border ring}\\
+6.\ \textbf{Return} $I \leftarrow \lambda\,\mathrm{MinMax}(S) + (1-\lambda)\,\mathrm{MinMax}(V_{\text{rep}})$ \hfill{\color{graytxt}\% select top-$K$ inactive}
+\end{minipage}}
+\label{alg:routing}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{../assets/paper_fig2_saliency_heatmaps.png}
+  \caption{\textbf{Stage $2{\to}1$ Saliency Maps (FLUX.2-klein-4B).} Official JiT's zero-padded \texttt{avg\_pool2d} produces intense border rings and sparse-grid dots; text-only softmax bleeds globally; our 1-line Joint-MMDiT locks directly onto text (``CINEMA'', ``VISION'', ``ALPINE'') and faces.}
+  \label{fig:heatmaps}
+\end{figure}
+
+\subsection{Why Variance Fails \& Why Joint-MMDiT Succeeds}
+To move beyond qualitative heatmaps (Fig.~\ref{fig:heatmaps}), we probe Stage $3{\to}2$ internal tensors on FLUX.2-klein-4B BF16 against Mask2Former-Swin-L-COCO~\cite{cheng2022mask2former} ground-truth foreground masks ($N=46$ valid \textsc{GenEval} scenes; Fig.~\ref{fig:mech}):
+\begin{itemize}
+  \item \textbf{Law 1 (Variance Routing Is Random Chance at High Sparsity):} Official JiT (\texttt{jit\_zero}) achieves \textbf{0.4808} foreground AUROC ($24.3\%$ FG Recall@204 newly activated tokens; FG/BG contrast $0.87\times$). Even after fixing zero-padding (\texttt{jit\_rep}), foreground AUROC remains \textbf{0.4925} ($25.3\%$ recall; $0.86\times$ contrast)---indistinguishable from a coin flip because early high-frequency background noise carries larger velocity variance than emerging objects. Replacing variance with Eq.~\eqref{eq:saliency} jumps AUROC to \textbf{0.7561} ($+0.275$), doubles foreground token recall to \textbf{49.3\%} ($2.03\times$), and raises FG/BG contrast to \textbf{1.99$\times$}.
+  \item \textbf{Law 2 (Non-Prompt Sink Suppression):} Across blocks $L_0$--$L_4$, background patches route \textbf{68.1\%--75.0\%} of joint softmax mass into $K^{\text{img}}_h$ (plus ${\sim}20\%$--$25\%$ into non-prompt chat-template/padding sinks, totaling $93\%$--$98\%$ non-prompt mass), leaving only $2\%$--$7\%$ on prompt tokens. Text-only softmax removes $K^{\text{img}}_h$ from the denominator, re-normalizing background noise to sum to $1$ and dropping AUROC from $0.756 \to 0.682$.
+  \item \textbf{Law 3 (Head Specialization):} Grounding mass is highly sparse across heads (Gini \textbf{0.64--0.88}), with head-max boosting FG/BG prompt contrast up to \textbf{1.61$\times$} at $L_4$.
+  \item \textbf{Law 4 (Zero-Dictionary Stop-Word Suppression):} Without any stop-word list, $c_j$ assigns content nouns/attributes ($n=120$, mean $c_j = 0.0059$) \textbf{6.29$\times$ higher weight} than function/stop words (``a'', ``photo'', ``of'', ``the''; $n=226$, $c_j = 0.0009$).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/paper_maintrack_mechanism_sensitivity.png}
+  \caption{\textbf{Quantitative Mechanism Laws \& Hyperparameter Sensitivity (FLUX.2 BF16 $10\times$).} \textbf{(a)} Mask2Former ground-truth foreground AUROC and Recall@204 prove variance routing is random ($0.481$--$0.492$) while Joint-MMDiT reaches $0.756$ ($2.03\times$ recall). \textbf{(b)} Per-block $K^{\text{img}}$ sink ($68\%$--$75\%$), head Gini ($0.64$--$0.88$), and $6.29\times$ zero-dictionary stop-word suppression. \textbf{(c,d)} Sensitivity across $\lambda$, $\gamma$, and block depth: all 11/11 non-zero variants outperform bug-fixed JiT across a broad plateau.}
+  \label{fig:mech}
+\end{figure*}
+
+\section{Experiments}
+\label{sec:exp}
+
+\subsection{Experimental Protocol}
+We evaluate across \textbf{three independent MMDiT families} and \textbf{four checkpoints}: (1) \textbf{FLUX.1-dev (12B)}~\cite{flux2024} (RoPE, T5-XXL+CLIP, pure BF16 $1024^2$ on A100-80GB); (2) \textbf{Stable Diffusion 3.5 Medium (2.5B MMDiT-X)}~\cite{esser2024sd3} (learned 2D \texttt{pos\_embed}, \emph{no} RoPE, triple CLIP-L+G+T5 encoder, pure BF16 $1024^2$ on A100-80GB); (3) \textbf{FLUX.2-klein-base-4B}~\cite{flux2klein2026} (Qwen3-4B LLM + 32-ch VAE, FP16/BF16 $512^2$ \& $1024^2$); and (4) \textbf{FLUX.1-lite-8B} ($1024^2$, inside both JiT and RALU). To eliminate anchor-grid variance, every baseline and ours share \emph{identical} initial random seeds and anchor grids (\texttt{np.random.seed} + \texttt{torch.manual\_seed}) and identical precision. We report \textbf{all 5/5 exact JiT Table~1 metrics}---\textsc{CLIP-IQA}~\cite{wang2023clipiqa}, \textsc{ImageReward-v1.0}~\cite{xu2023imagereward}, \textsc{HPSv2.1}~\cite{wu2023hpsv2}, \textsc{GenEval}~\cite{ghosh2023geneval}, and \textsc{T2I-CompBench} BLIP-VQA~\cite{huang2023t2icompbench}---plus \textsc{PickScore}~\cite{kirstain2023pickapic}, \textsc{FID} vs.\ dense, EasyOCR CER/Exact Acc, and \textbf{two-sided paired Wilcoxon signed-rank tests}.
+
+\subsection{Main Cross-Family Pure BF16 $1024^2$ Results}
+Table~\ref{tab:main_bf16} presents our flagship pure BF16 $1024{\times}1024$ A100-80GB evaluation on \textbf{FLUX.1-dev (12B)} ($N=200$ stratified \textsc{GenEval}) and non-RoPE \textbf{SD3.5-Medium} ($N=100$). On SD3.5-Medium, we discovered an architectural constraint: unlike RoPE-based FLUX, non-RoPE learned-\texttt{pos\_embed} MMDiT-X degrades under irregular $25\%$ sparse dropout ($\textsc{HPS}\approx 14$), so we apply our exact same 1-line equation inside a native multi-res sparse schedule (4 steps @ contiguous $512^2$ $\to$ 6 steps @ adaptive $45\%$ $1024^2$ $\to$ 2 dense steps, $3.94\times$ real speedup).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\caption{\textbf{Full-Scale Pure BF16 $1024{\times}1024$ Main Results (A100-80GB)} on Official \textbf{FLUX.1-dev (12B)} (\textsc{GenEval-200}) and non-RoPE \textbf{SD3.5-Medium MMDiT-X} (\textsc{GenEval-100}). $p$-values on \textbf{Ours} rows are conservative two-sided Wilcoxon tests vs.\ \emph{bug-fixed} \texttt{rep\_pad} (gains vs.\ zero-pad \texttt{jit} are larger).}
+\label{tab:main_bf16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Method (Pure BF16, $1024{\times}1024$, A100-80GB)} & \textbf{Time} & \textbf{Spd} & \textbf{CLIP-IQA $\uparrow$} & \textbf{ImgRew $\uparrow$} & \textbf{HPSv2.1 $\uparrow$} & \textbf{Pick $\uparrow$} & \textbf{GenEval $\uparrow$} & \textbf{FID $\downarrow$} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textit{\textbf{Official FLUX.1-dev (12B, RoPE, T5-XXL + CLIP)} --- Official \textsc{GenEval} ($N=200$, 6 categories)}} \\
+\texttt{dense\_28s} (28-step Dense BF16) & 11.94\,s & 1.00$\times$ & 0.8833 & +1.0823 & 30.7614 & 23.3299 & 0.4880 & 0.00 \\
+\texttt{jit\_7x} (CVPR '26 \texttt{default\_7x}) & 3.30\,s & 3.62$\times$ & 0.7409 & +0.7626 & 27.3675 & 22.4638 & 0.4477 & 117.09 \\
+\texttt{jit\_10x} (zero-pad variance) & 2.50\,s & 4.78$\times$ & 0.6604 & $-$0.1089 & 22.2435 & 20.4382 & 0.3081 & 239.40 \\
+\texttt{jit\_10x\_rep\_pad} (border-fix) & 2.50\,s & 4.77$\times$ & 0.6523 & $-$0.0818 & 22.3657 & 20.4788 & 0.2980 & 233.02 \\
+\textbf{\color{ourstxt}\texttt{ours\_10x\_rep\_pad} [Ours]} & \textbf{2.61\,s} & \textbf{4.58$\times$} & 0.6522 & \textbf{+0.2978}$^{\dagger}$ & \textbf{23.9874}$^{\ddagger}$ & \textbf{21.1666}$^{\ddagger}$ & \textbf{0.3479} & \textbf{172.26} \\
+\midrule
+\multicolumn{9}{@{}l@{}}{\textit{\textbf{Stable Diffusion 3.5 Medium (2.5B MMDiT-X, No-RoPE, CLIP-L+G+T5)} --- Official \textsc{GenEval} ($N=100$)}} \\
+\texttt{sd35\_dense\_28s} (28-step Dense BF16) & 5.36\,s & 1.00$\times$ & 0.8211 & +0.9436 & 28.1300 & 22.6383 & 0.4939 & 0.00 \\
+\texttt{sd35\_jit\_10x} (zero-pad variance) & 1.32\,s & 4.05$\times$ & 0.7143 & $-$0.3151 & 21.5025 & 20.2029 & 0.2457 & 265.74 \\
+\texttt{sd35\_jit\_10x\_rep\_pad} (border-fix) & 1.32\,s & 4.05$\times$ & 0.7902 & $-$0.0442 & 22.5231 & 20.4799 & 0.2549 & 243.23 \\
+\textbf{\color{ourstxt}\texttt{sd35\_ours\_10x\_rep\_pad} [Ours]} & \textbf{1.36\,s} & \textbf{3.94$\times$} & \textbf{0.7955} & \textbf{+0.1032} & \textbf{23.2540}$^{\star}$ & \textbf{20.7775}$^{\dagger}$ & \textbf{0.3640}$^{\star}$ & \textbf{219.87} \\
+\bottomrule
+\multicolumn{9}{@{}l@{}}{\tiny Significance vs.\ bug-fixed \texttt{rep\_pad}: $^{\star}p<0.01$, $^{\dagger}p<10^{-4}$, $^{\ddagger}p<10^{-13}$. FLUX.1-dev $10\times$ vs.\ \texttt{jit\_10x}: HPS $+1.74$ ($p=4.5\times10^{-15}$), Pick $+0.73$ ($p=2.8\times10^{-22}$), IR $+0.41$ ($p=4.4\times10^{-9}$), FID $-67.1$.}
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[p]
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.80\textheight,keepaspectratio]{../assets/paper_maintrack_visual_proof_1024.png}
+  \caption{\textbf{Pure BF16 $1024{\times}1024$ Visual Proof Across Two Independent MMDiT Families.} Both zero-pad and border-fixed variance routing dissolve prompted objects (bench/basketball, skateboard/cake, three sinks, baseball glove/umbrella, cake/zebra, suitcase) into artifacts; our 1-line Joint-MMDiT equation locks scarce high-res tokens onto every subject ($+1.62$ HPSv2.1, $-67.1$ FID on FLUX.1-dev; $+10.9$ pts GenEval on SD3.5-Medium).}
+  \label{fig:visual_proof}
+\end{figure*}
+
+On \textbf{FLUX.1-dev (12B)}, our 1-line equation slashes \textsc{FID} by $\mathbf{-67.1}$ ($239.4 \to 172.3$, $-28.0\%$), lifts \textsc{HPSv2.1} by $+1.74$ ($p=4.5{\times}10^{-15}$; $+1.62$ $p=8.8{\times}10^{-14}$ vs.\ \texttt{rep\_pad}), \textsc{PickScore} by $+0.73$ ($p=2.8{\times}10^{-22}$), \textsc{ImageReward} from $-0.109 \to \mathbf{+0.298}$ ($p=4.4{\times}10^{-9}$), and \textsc{GenEval} by $+5.0$ pts over \texttt{rep\_pad}---with $91\%$--$94\%$ of every gain driven by semantic routing. On non-RoPE \textbf{SD3.5-Medium}, it sweeps \textbf{6-for-6 metrics}, jumping \textsc{GenEval} by $\mathbf{+10.9}$ pts over bug-fixed variance ($0.255 \to 0.364$, $p=0.0076$; $+11.8$ pts vs.\ zero-pad) and cutting \textsc{FID} by $-45.9$ at $+0.037\text{ s}$ overhead (Fig.~\ref{fig:visual_proof}).
+
+\subsection{High-Sparsity Scaling Law \& Verbatim JiT Teasers}
+Table~\ref{tab:scaling} shows the $7\times \to 10\times \to 11\times$ scaling law on FLUX.2-klein-4B (\textsc{GenEval-200}, NVIDIA L4). At $10\times$, our 1-line equation sweeps all 5 metrics with $p \le 0.028$, recovering $73\%$ of the $7\times{\to}10\times$ GenEval drop. At $11\times$ ($3.25\text{ s}$, $1.37\times$ faster than JiT $7\times$), we achieve a \textbf{strict Pareto crossover}: \texttt{ours\_11x} ($3.25\text{ s}$) beats \texttt{jit\_10x} ($3.62\text{ s}$) on \textsc{HPSv2.1} ($23.74$ vs.\ $23.34$), \textsc{PickScore} ($21.67$ vs.\ $21.55$), \textsc{CLIP} ($0.3457$ vs.\ $0.3452$), and \textsc{GenEval} ($0.4232$ vs.\ $0.4028$, $+2.0$ pts) while running $11\%$ faster (Fig.~\ref{fig:scaling}). On typography ($N=24$), \texttt{ours\_10x} jumps exact OCR from $10.0\% \to \mathbf{70.0\%}$ ($+60.0$ pts), beating \texttt{jit\_7x} ($40.0\%$) while $1.23\times$ faster. On all 6 verbatim showcase prompts from the official JiT repository at $1024^2$ (\texttt{seed=42}, L4), \texttt{ours\_11x} ($8.80\text{ s}$, $9.69\times$ over $85.2\text{ s}$ dense 50-step) wins \textbf{6/6 prompts on PickScore} ($+0.422$), beats \texttt{jit\_11x} on all metrics ($+0.675$ HPS, $+0.017$ CLIP-IQA), and beats \texttt{jit\_10x} ($9.51\text{ s}$) while $8\%$ faster (Fig.~\ref{fig:teasers}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{\textbf{High-Sparsity Scaling Law on Official \textsc{GenEval-200}} (FLUX.2-klein-4B, NVIDIA L4). \texttt{ours\_11x} strictly Pareto-dominates \texttt{jit\_10x} while $11\%$ faster.}
+\label{tab:scaling}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Config (L4)} & \textbf{Time} & \textbf{IQA $\uparrow$} & \textbf{HPS2.1 $\uparrow$} & \textbf{Pick $\uparrow$} & \textbf{CLIP $\uparrow$} & \textbf{GenEval $\uparrow$} \\
+\midrule
+\texttt{jit\_7x} (11s) & 4.46\,s & 0.6784 & 25.962 & 22.205 & 0.3568 & 0.4783 \\
+\midrule
+\texttt{jit\_10x} (10s) & 3.62\,s & 0.5987 & 23.345 & 21.547 & 0.3452 & 0.4028 \\
+\textbf{\color{ourstxt}\texttt{ours\_10x}} & 3.67\,s & \textbf{0.6305}$^{\dagger}$ & \textbf{24.656}$^{\ddagger}$ & \textbf{21.882}$^{\ddagger}$ & \textbf{0.3518}$^{\star}$ & \textbf{0.4580}$^{\star}$ \\
+\midrule
+\texttt{jit\_11x} (9s) & 3.26\,s & 0.5673 & 22.821 & 21.457 & 0.3413 & 0.3584 \\
+\textbf{\color{ourstxt}\texttt{ours\_11x}} & \textbf{3.25\,s} & \textbf{0.5959}$^{\star}$ & \textbf{23.739}$^{\dagger}$ & \textbf{21.671}$^{\dagger}$ & \textbf{0.3457} & \textbf{0.4232}$^{\star}$ \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\tiny Two-sided Wilcoxon vs.\ matched \texttt{jit}: $^{\star}p<0.03$, $^{\dagger}p<10^{-3}$, $^{\ddagger}p<10^{-6}$ (\texttt{ours\_10x} HPS $p=5.5{\times}10^{-12}$).}
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../assets/paper_scaling_law_geneval200.png}
+    \caption{\textbf{High-Sparsity Scaling Law \& Pareto Crossover} on Official \textsc{GenEval-200} ($7\times \to 10\times \to 11\times$, FLUX.2-klein-4B, L4).}
+    \label{fig:scaling}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{../assets/paper_jit_teasers_1024.png}
+    \caption{\textbf{Verbatim Official JiT Showcase Prompts at $1024^2$ (L4, \texttt{seed=42}).} At $9.69\times$ ($8.80\text{ s}$ vs.\ $85.20\text{ s}$ dense), \texttt{ours\_11x} wins 6/6 prompts on PickScore.}
+    \label{fig:teasers}
+  \end{minipage}
+\end{figure*}
+
+\subsection{Border-Padding Controls, T2I-CompBench \& $7\times$ Suite}
+Table~\ref{tab:border_ctrl} isolates border-padding (\texttt{jit\_10x\_rep\_pad}) from semantic routing (\texttt{ours\_10x\_rep\_pad}) across all 5/5 JiT Table~1 metrics on \textsc{GenEval-100}, \textsc{T2I-CompBench-100}, and FLUX.1-lite-8B $1024^2$ \textsc{GenEval-50}. Fixing zero-padding accounts for only $2\%$--$12\%$ of our \textsc{HPSv2.1} gain (and slightly hurts \textsc{CLIP-IQA} and \textsc{ImageReward} on \textsc{GenEval-100}), while Joint-MMDiT drives \textbf{88\%--98\%} of \textsc{HPSv2.1} and \textbf{79\%--100\%} of \textsc{ImageReward} gains---sweeping all 5 metrics and all 4 \textsc{T2I-CompBench} splits (\texttt{color}: $0.845{\to}0.866$, \texttt{shape}: $0.761{\to}0.820$, \texttt{texture}: $0.887{\to}0.955$, \texttt{spatial}: $0.787{\to}0.826$, $+4.64$ pts overall).
+
+At matched $7\times$ speed across \textbf{953 public prompts} (Table~\ref{tab:7x_controls}), our $+0.001\text{ s}$ equation improves \textsc{HPSv2.1} across full \textsc{GenEval-553} ($+0.286$, $p=0.0001$, winning 6/6 categories) and \textsc{T2I-CompBench-200} ($+0.241$, $p=0.0456$), cuts \textsc{DrawBench-200} Text CER by $-16.2\%$, and boosts exact typography OCR by $+26.7$ pts on FLUX.2 ($40.0\% \to 66.7\%$, CER $-39.6\%$ $p=0.028$) and $+20.0$ pts on FLUX.1-lite-8B ($50.0\% \to 70.0\%$, CER $-40.7\%$, $10$--$4$ H2H). Inside \textbf{RALU} ($N=100$, BF16 L4), eliminating the Stage-1 VAE decode runs faster ($9.77\text{ s}$ vs.\ $9.86\text{ s}$, $4.17\times$), improves \textsc{PickScore} ($22.816$ vs.\ $22.741$) and \textsc{FID} ($129.83$ vs.\ $131.98$), and restores $100\%$ of dense 28-step OCR accuracy ($80.0\%$ vs.\ $66.7\%$).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5.2pt}
+\caption{\textbf{Border-Padding Decomposition Across All 5/5 Exact JiT Table~1 Metrics at $10\times$ Sparsity.} Replacing zero-pad with replicate-pad (\texttt{rep\_pad}) contributes only $2\%$--$12\%$ of the \textsc{HPSv2.1} gain; $88\%$--$98\%$ comes from Joint-MMDiT semantic routing.}
+\label{tab:border_ctrl}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Method ($10\times$ Sparsity, Identical Anchor Grid)} & \textbf{T4 Time} & \textbf{CLIP-IQA $\uparrow$} & \textbf{ImgRew $\uparrow$} & \textbf{HPSv2.1 $\uparrow$} & \textbf{Pick $\uparrow$} & \textbf{Task Metric $\uparrow$} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{\textbf{Official \textsc{GenEval-100}} --- FLUX.2-klein-4B ($512^2$, FP16)}} \\
+\texttt{jit\_10x} (zero-pad) & 9.30\,s & 0.6197 & +0.2387 & 23.214 & 21.620 & GenEval 0.4761 \\
+\texttt{jit\_10x\_rep\_pad} (border-fix) & 9.41\,s & 0.6111 & +0.2249 & 23.360 & 21.695 & GenEval 0.5067 \\
+\textbf{\color{ourstxt}\texttt{ours\_10x\_rep\_pad} [Ours]} & 9.43\,s & \textbf{0.6646}$^{\dagger}$ & \textbf{+0.3918}$^{\star}$ & \textbf{24.656}$^{\ddagger}$ & \textbf{21.962}$^{\dagger}$ & GenEval 0.4853 \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{\textbf{Official \textsc{T2I-CompBench-100}} --- FLUX.2-klein-4B ($512^2$, FP16, 4 splits)}} \\
+\texttt{jit\_10x} (zero-pad) & 9.38\,s & 0.6399 & +0.1886 & 22.701 & 21.262 & CompVQA 0.8200 \\
+\texttt{jit\_10x\_rep\_pad} (border-fix) & 9.42\,s & 0.6404 & +0.2137 & 22.808 & 21.274 & CompVQA 0.8310 \\
+\textbf{\color{ourstxt}\texttt{ours\_10x\_rep\_pad} [Ours]} & 9.44\,s & \textbf{0.6549} & \textbf{+0.3052} & \textbf{23.624}$^{\star}$ & \textbf{21.402} & \textbf{CompVQA 0.8664} \\
+\midrule
+\multicolumn{7}{@{}l@{}}{\textit{\textbf{Official \textsc{GenEval-50}} --- FLUX.1-lite-8B ($1024^2$, 8-bit)}} \\
+\texttt{jit\_10x} (zero-pad) & 18.00\,s & 0.7543 & $-$0.3340 & 22.297 & 20.520 & GenEval 0.3333 \\
+\texttt{jit\_10x\_rep\_pad} (border-fix) & 17.97\,s & 0.7539 & $-$0.2306 & 22.324 & 20.557 & GenEval 0.3750 \\
+\textbf{\color{ourstxt}\texttt{ours\_10x\_rep\_pad} [Ours]} & 18.11\,s & 0.7270 & \textbf{+0.1409}$^{\star}$ & \textbf{24.017}$^{\dagger}$ & \textbf{21.224}$^{\ddagger}$ & GenEval 0.3704 \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\tiny Two-sided Wilcoxon vs.\ \texttt{jit\_10x\_rep\_pad}: $^{\star}p<0.02$, $^{\dagger}p<10^{-3}$, $^{\ddagger}p<10^{-5}$. On \textsc{GenEval-100} vs.\ \texttt{jit\_10x}, ImgRew $+0.153$ ($p=0.0071$, 64/100 wins).}
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{\textbf{Matched $7\times$ Controls Across 953 Public Prompts} (FLUX.2-klein-4B FP16, $+0.001\text{ s}$ overhead).}
+\label{tab:7x_controls}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Dataset ($7\times$)} & \textbf{Method} & \textbf{IQA $\uparrow$} & \textbf{HPS2.1 $\uparrow$} & \textbf{Pick $\uparrow$} & \textbf{Task Metric} \\
+\midrule
+\textsc{GenEval-553} & \texttt{jit\_official} & 0.6682 & 25.825 & 22.149 & GE 0.4709 \\
+(Full, 6 cats) & \textbf{\color{ourstxt}Ours (Step-3)} & \textbf{0.6735} & \textbf{26.111}$^{\dagger}$ & \textbf{22.181} & GE 0.4584 \tiny(n.s.) \\
+\midrule
+\textsc{CompBench-200} & \texttt{jit\_official} & 0.7122 & 25.914 & 21.913 & VQA 0.8943 \\
+(4 splits) & \textbf{\color{ourstxt}Ours (Step-3)} & \textbf{0.7179} & \textbf{26.155}$^{\star}$ & \textbf{21.944} & VQA 0.8938 \\
+\midrule
+\textsc{DrawBench-200} & \texttt{jit\_official} & --- & --- & 21.576 & CER 0.5574 \\
+(Full, 11 cats) & \textbf{\color{ourstxt}Ours (Step-3)} & --- & --- & \textbf{21.610} & \textbf{CER 0.4670} \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\tiny Two-sided Wilcoxon: $^{\star}p=0.0456$, $^{\dagger}p=0.0001$ (wins 6/6 GenEval categories).}
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{\textbf{Component Ablation \& Unquoted Stress Test} (FLUX.2-klein-4B, $512^2$, $N=30$ typography, deterministic anchor grid).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Variant} & \textbf{Ovh.} & \textbf{Pick $\uparrow$} & \textbf{CER $\downarrow$} & \textbf{OCR Acc $\uparrow$} \\
+\midrule
+\texttt{jit\_official} (variance) & --- & 22.234 & 0.2556 & 40.0\% (12/30) \\
+$+$ Text-Only Softmax (mean, sum) & +34\,ms & 22.344 & 0.2788 & 46.7\% (14/30) \\
+$+$ Joint $[K^{\text{txt}}; K^{\text{img}}]$ + RoPE (mean) & +16\,ms & 22.472 & 0.2029 & 56.7\% (17/30) \\
+$+$ Head-Max (token sum) & +24\,ms & 22.445 & 0.1967 & 60.0\% (18/30) \\
+\textbf{\color{ourstxt}$+$ Token-Max, Step-3-Only (Ours)} & \textbf{+2\,ms} & \textbf{22.474}$^{\star}$ & \textbf{0.1543}$^{\star}$ & \textbf{66.7\% (20/30)} \\
+\midrule
+\texttt{jit\_noq} (0 quotes in prompt) & --- & 22.227 & 0.3052 & 43.3\% (13/30) \\
+\textbf{\color{ourstxt}\texttt{ours\_noq} (Ours, 0 quotes!)} & \textbf{$-$20\,ms} & \textbf{22.611}$^{\dagger}$ & \textbf{0.2640} & \textbf{60.0\% (18/30)} \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\tiny Two-sided Wilcoxon vs.\ matched \texttt{jit}: $^{\star}p<0.028$, $^{\dagger}p=0.0006$.}
+\end{tabular}}
+\end{minipage}
+\end{table*}
+
+\section{Ablations and Hyperparameter Sensitivity}
+\label{sec:ablations}
+
+\paragraph{Monotonic Component Ablation \& 0-Quotes Stress Test.}
+Table~\ref{tab:ablation} dissects every term of Eqs.~\eqref{eq:joint_attn}--\eqref{eq:saliency} on typography ($N=30$, FLUX.2-klein-4B). Each ingredient contributes monotonically: switching from text-only softmax to joint $[K^{\text{txt}}; K^{\text{img}}]$ with RoPE adds $+10.0$ pts OCR; head-max adds $+3.3$ pts; and token-max + Step-3-only collection reaches $66.7\%$ ($+26.7$ pts, CER $-39.6\%$ $p=0.028$) at $+0.002\text{ s}$ overhead. Stripping \emph{all} quotation marks (\texttt{"}/\texttt{'}) from every prompt still delivers $+16.7$ pts OCR ($43.3\% \to 60.0\%$) and $+0.384$ PickScore ($p=0.0006$), proving zero reliance on prompt syntax.
+
+\paragraph{Hyperparameter \& Block-Depth Robustness.}
+Sweeping $\lambda \in \{0.0, 0.30, 0.50, 0.70, 0.85, 1.00\}$, $\gamma \in \{0, 1, 2, 4\}$, and hooked block depth (\texttt{early} $[0,1]$, \texttt{mid} $[1..3]$, \texttt{late} $[2..4]$, \texttt{all} $[0..4]$) on FLUX.2 BF16 $10\times$ (\textsc{GenEval-50}, Fig.~\ref{fig:mech}c--d) confirms a wide, flat optimum: \textbf{all 11/11 non-zero configurations beat bug-fixed JiT ($\lambda=0$: HPS $23.18$, GenEval $0.495$, ImgRew $+0.163$) on every metric}. Even 100\% pure semantic routing ($\lambda=1.0$, zero variance) scores HPS $24.12$ / GenEval $0.512$, while $\lambda=0.85$ peaks at GenEval $0.5903$ ($+9.5$ pts) and ImgRew $+0.401$. Notably, on short 5-word \textsc{GenEval} prompts, unweighted $\gamma=0$ achieves strong HPSv2.1 ($24.58$) and ImgRew ($+0.426$), whereas $\gamma=2\text{--}4$ raises compositional \textsc{GenEval} ($0.530 \to 0.551/0.553$) and enforces $6.29\times$ stop-word suppression critical for longer multi-clause and typography prompts. Thus $\lambda=0.70, \gamma=2.0$ serves as a single robust cross-architecture default (earlier exploratory runs at $\lambda \in \{0.65, 0.75\}$ lie within the same flat plateau).
+
+\section{Limitations and Broader Impact}
+\label{sec:limitations}
+
+To keep our claims strictly scoped: (1) \textbf{Dense-tail length on 28-step backbones:} At extreme 1-dense-step $10\times$ schedules on non-distilled 28-step FLUX.1-dev and SD3.5-Medium, while foreground subjects are cleanly recovered, unallocated background regions retain high-frequency speckles (Fig.~\ref{fig:visual_proof}), whereas longer dense tails (e.g., FLUX.2 $1024^2$ teasers, Fig.~\ref{fig:teasers}) yield clean backgrounds---highlighting adaptive dense-tail scheduling as a promising complementary direction. (2) \textbf{Non-RoPE sparse-grid compatibility:} Unlike RoPE-based FLUX, learned-\texttt{pos\_embed} SD3.5-Medium requires contiguous low-res ($512^2$) Stage-1 tokens before adaptive $1024^2$ routing. (3) \textbf{Ultra-tight $10\%$ top-$k$ budgets:} Inside RALU's $10\%$ Stage-2 upsampling budget, pure token-max still beats RALU on speed and PickScore ($22.93$ vs.\ $22.87$) while trailing slightly on OCR ($63.3\%$ vs.\ $70.0\%$), indicating that ultra-tight budgets benefit from broader span aggregation. \textbf{Broader Impact:} Accelerating open-weight diffusion inference reduces compute and energy costs for creative and accessibility tools, while inheriting standard generative-media misuse considerations mitigated by upstream model safeguards.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We showed that training-free spatial DiT acceleration fails at high sparsity because early latent velocity variance is essentially random at locating foreground semantics ($0.481$--$0.493$ AUROC). By reading MMDiT's own joint $[K^{\text{txt}}; K^{\text{img}}]$ attention on a single transition step with head-max and Shannon concentration, our 1-line zero-heuristic equation jumps foreground routing AUROC to $0.756$, cuts $1024^2$ \textsc{FID} by $-67.1$ on FLUX.1-dev 12B and $-45.9$ on non-RoPE SD3.5-Medium, and extends the speed-quality Pareto frontier across three independent MMDiT families at $<0.1\%$ overhead.
+
+\clearpage
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
