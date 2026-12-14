@@ -145,4 +145,41 @@ To rule out the hypothesis that our `10×` gains stem merely from fixing `JiT`'s
 
 ![Cross-Architecture 10x Visual Proof on FLUX.1-lite-8B (1024x1024): Official JiT vs Bug-Fixed JiT vs Ours](../assets/paper_flux1_10x_showcase.png)
 
+---
+
+## 6. Main-Track A100-80GB Suite — Pure BF16 `1024×1024` Across Three Independent MMDiT Families
+
+To close every main-track CVPR / ICLR / NeurIPS reviewer check (full-scale pure BF16 `1024×1024` parity with Official `JiT` Table 1, a **third completely non-FLUX, non-RoPE MMDiT family**, `FID` vs. 28-step dense, quantitative mechanism laws, and hyperparameter robustness), we ran four additional experiments on an **NVIDIA A100-SXM4-80GB** in **100% pure BF16**:
+
+### 6.1 Table 5 — Full-Scale Pure BF16 `1024×1024` on Official `FLUX.1-dev` (12B) & `Stable Diffusion 3.5 Medium` (MMDiT-X)
+- **Architecture A — Official `FLUX.1-dev` (12B, RoPE, T5-XXL + CLIP, `1024×1024`, `GenEval-200`):** Exact CVPR '26 `JiT` Table 1 backbone & resolution in pure BF16 ([`run_maintrack_flux1dev_1024.py`](../semantic_ralu/run_maintrack_flux1dev_1024.py), [`results_maintrack_flux1dev_bf16_1024_N200.json`](../semantic_ralu/results_maintrack_flux1dev_bf16_1024_N200.json)).
+- **Architecture B — `Stable Diffusion 3.5 Medium` (2.5B MMDiT-X, learned 2D `pos_embed`, NO RoPE, triple encoder `CLIP-L + CLIP-G + T5-XXL`, `1024×1024`, `GenEval-100`):** Native multi-resolution adaptive sparse schedule (`4` steps @ `512px` → `6` steps @ adaptive `45%` `1024px` → `2` steps dense `1024px`, `3.94×` real wall-clock speedup over 28-step dense — [`run_maintrack_sd35_1024.py`](../semantic_ralu/run_maintrack_sd35_1024.py), [`results_maintrack_sd35_bf16_1024_N100.json`](../semantic_ralu/results_maintrack_sd35_bf16_1024_N100.json)). *(Architectural finding: unlike RoPE-based FLUX, non-RoPE learned-`pos_embed` `SD3.5-Medium` collapses under irregular `25%` sparse-token dropout (`HPS ≈ 14`) but thrives at `HPS 23–27` when Stage 1 runs on contiguous native `512px` tokens.)*
+
+| Pure BF16 `1024×1024` Backbone (A100-80GB) | Method | A100 Time | Spd | **CLIP-IQA ↑** | **ImageReward ↑** | **HPSv2.1 ↑** | **PickScore ↑** | **GenEval ↑** | **FID ↓** *(vs. dense)* |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`FLUX.1-dev` (12B, `GenEval-200`)** | `dense_28s` (28-step Dense BF16) | `11.94 s` | `1.00×` | `0.8833` | `+1.0823` | `30.7614` | `23.3299` | `0.4880` | `0.00` |
+| **`FLUX.1-dev` (12B, `GenEval-200`)** | `jit_7x` (CVPR '26 `default_7x`) | `3.30 s` | `3.62×` | `0.7409` | `+0.7626` | `27.3675` | `22.4638` | `0.4477` | `117.09` |
+| **`FLUX.1-dev` (12B, `GenEval-200`)** | `jit_10x` (CVPR '26 `10×`, zero-pad) | `2.50 s` | `4.78×` | `0.6604` | `-0.1089` | `22.2435` | `20.4382` | `0.3081` | `239.40` |
+| **`FLUX.1-dev` (12B, `GenEval-200`)** | `jit_10x_rep_pad` (Bug-Fixed `JiT`) | `2.50 s` | `4.77×` | `0.6523` | `-0.0818` | `22.3657` | `20.4788` | `0.2980` | `233.02` |
+| **`FLUX.1-dev` (12B, `GenEval-200`)** | **`ours_10x_rep_pad` [Ours]** | **`2.61 s`** | **`4.58×`** | `0.6522` | **`+0.2978`** (`p=1.1e-7`) | **`23.9874`** (**`+1.62, p=8.8e-14`**) | **`21.1666`** (**`+0.69, p=5.1e-22`**) | **`0.3479`** (`+5.0 pts`) | **`172.26`** (**`-67.1` vs `jit`**) |
+| **`SD3.5-Medium` (MMDiT-X, `GenEval-100`)** | `sd35_dense_28s` (28-step Dense) | `5.36 s` | `1.00×` | `0.8211` | `+0.9436` | `28.1300` | `22.6383` | `0.4939` | `0.00` |
+| **`SD3.5-Medium` (MMDiT-X, `GenEval-100`)** | `sd35_jit_10x` (zero-pad variance) | `1.32 s` | `4.05×` | `0.7143` | `-0.3151` | `21.5025` | `20.2029` | `0.2457` | `265.74` |
+| **`SD3.5-Medium` (MMDiT-X, `GenEval-100`)** | `sd35_jit_10x_rep_pad` (Bug-Fixed) | `1.32 s` | `4.05×` | `0.7902` | `-0.0442` | `22.5231` | `20.4799` | `0.2549` | `243.23` |
+| **`SD3.5-Medium` (MMDiT-X, `GenEval-100`)** | **`sd35_ours_10x_rep_pad` [Ours]** | **`1.36 s`** | **`3.94×`** | **`0.7955`** | **`+0.1032`** (`p=0.052`) | **`23.2540`** (**`+0.73, p=2.1e-3`**) | **`20.7775`** (**`+0.30, p=2.3e-5`**) | **`0.3640`** (**`+10.9 pts, p=0.0076`**) | **`219.87`** (**`-45.9` vs `jit`**) |
+
+*(All `p`-values in the `ours` rows above are conservative two-sided paired Wilcoxon tests against **bug-fixed `rep_pad`**; vs. zero-padded `jit`, gains are even larger: `FLUX.1-dev` `HPSv2.1 +1.74 p=4.5e-15`, `PickScore +0.73 p=2.8e-22`, `ImageReward +0.41 p=4.4e-9`; `SD3.5-Medium` `CLIP-IQA +0.081 p=2.4e-8`, `ImageReward +0.42 p=1.9e-7`, `HPSv2.1 +1.75 p=5.8e-10`, `PickScore +0.57 p=2.0e-10`, `GenEval +11.8 pts p=7.3e-3`.)*
+
+![Cross-Family Validation in Pure BF16 1024x1024: FLUX.1-dev 12B, SD3.5-Medium MMDiT-X & FLUX.2-klein 4B](../assets/paper_maintrack_3arch_1024.png)
+
+![Pure BF16 1024x1024 Cross-Family Visual Proof: FLUX.1-dev 12B & Stable Diffusion 3.5 Medium](../assets/paper_maintrack_visual_proof_1024.png)
+
+### 6.2 Quantitative Mechanism Analysis & Hyperparameter Sensitivity Sweep (`FLUX.2-klein-4B` BF16 `10×`, `N = 50`)
+Directly probing Stage 3→2 internal attention tensors against **Mask2Former-Swin-L-COCO ground-truth foreground masks** (`N = 46` valid `GenEval` scenes, [`run_maintrack_mechanism.py`](../semantic_ralu/run_maintrack_mechanism.py), [`results_maintrack_mechanism.json`](../semantic_ralu/results_maintrack_mechanism.json)) explains *why* variance routing collapses while our 1-line equation succeeds:
+1. **Variance Routing Is Indistinguishable From Random Chance at High Sparsity:** Official `JiT` (`jit_zero`) scores **`0.4808` Foreground AUROC** (`24.3%` FG Recall@204 tokens, `FG/BG contrast = 0.87×`) and bug-fixed `jit_rep` still scores **`0.4925` AUROC** (`25.3%` Recall, `0.86×`)—because early latent velocity variance peaks on high-frequency background noise. Our 1-line Joint-MMDiT equation jumps Foreground AUROC to **`0.7561` (`+0.275`)**, doubles Foreground Token Recall to **`49.3%` (`2.03×`)**, and lifts `FG/BG contrast` to **`1.99×`**.
+2. **`K_img` Background Sink & Head Specialization:** Across double-stream blocks `L0–L4`, background tokens route **`68.1%–75.0%`** of total joint softmax mass into `K_img`, while foreground tokens pull up to **`1.61×` more prompt mass** in specialized grounding heads (head Gini **`0.64–0.88`**).
+3. **Zero-Dictionary Stop-Word Suppression:** Without any stop-word list or regex, Shannon concentration $c_j = (1 - H(p_j)/\log M)^2$ weights content tokens (`n = 120`, $c_j = 0.0059$) **`6.29×` higher** than stop/function words (`n = 226`, $c_j = 0.0009$).
+4. **Wide, Flat Hyperparameter Plateau ([`results_maintrack_sensitivity_N50.json`](../semantic_ralu/results_maintrack_sensitivity_N50.json)):** Across all **11/11 non-zero sweep configs** (`λ ∈ {0.30, 0.50, 0.70, 0.85, 1.00}`, `γ ∈ {0, 1, 2, 4}`, and `early/mid/late/all` blocks), **every single configuration beats Bug-Fixed `JiT` (`λ=0`: `CLIP-IQA 0.627`, `ImageReward +0.163`, `HPSv2.1 23.18`, `PickScore 21.57`, `GenEval 0.495`) on all 4–5 metrics**—peaking at `λ = 0.85` (`GenEval 0.5903, +9.5 pts`, `ImageReward +0.401`, `CLIP-IQA 0.679`) and remaining strong even at **100% pure semantic (`λ = 1.0`, zero variance map: `HPS 24.12`, `ImageReward +0.266`, `GenEval 0.512`)**.
+
+![Quantitative Mechanism Analysis & Hyperparameter Sensitivity Sweep](../assets/paper_maintrack_mechanism_sensitivity.png)
+
 ![Master Paper Ablation, Cross-Architecture & DrawBench-200 Summary](../assets/paper_master_ablations.png)

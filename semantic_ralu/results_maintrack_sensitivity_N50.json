@@ -1,0 +1,5661 @@
+{
+  "dataset": "geneval",
+  "summary": {
+    "lam000_jit_rep": {
+      "n": 50,
+      "avg_s": 1.028,
+      "clip_iqa": 0.627,
+      "imagereward": 0.1629,
+      "hpsv21": 23.1842,
+      "pick": 21.5739,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8591738939285278,
+          "hpsv21": 26.54857039451599,
+          "pick": 21.40369415283203,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4803
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9603144526481628,
+          "hpsv21": 25.872093439102173,
+          "pick": 20.4060115814209,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0391
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.9003440141677856,
+          "hpsv21": 22.772493958473206,
+          "pick": 20.692806243896484,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1196
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.5669993758201599,
+          "hpsv21": 22.250810265541077,
+          "pick": 21.243473052978516,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1398
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7270011901855469,
+          "hpsv21": 28.831273317337036,
+          "pick": 22.475383758544922,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4013
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.3482384979724884,
+          "hpsv21": 22.965207695961,
+          "pick": 20.88138771057129,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1349
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7073997259140015,
+          "hpsv21": 25.136494636535645,
+          "pick": 23.010513305664062,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1947
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7763330936431885,
+          "hpsv21": 17.775897681713104,
+          "pick": 19.66356658935547,
+          "geneval_ok": 0.0,
+          "imagereward": -1.3651
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.35606610774993896,
+          "hpsv21": 23.610493540763855,
+          "pick": 22.172327041625977,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2528
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.9271877408027649,
+          "hpsv21": 22.994719445705414,
+          "pick": 21.955018997192383,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0991
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.10122627019882202,
+          "hpsv21": 18.451054394245148,
+          "pick": 21.687606811523438,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0977
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.10962085425853729,
+          "hpsv21": 14.764566719532013,
+          "pick": 20.219213485717773,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6617
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9304488897323608,
+          "hpsv21": 28.255105018615723,
+          "pick": 21.907503128051758,
+          "geneval_ok": 0.0,
+          "imagereward": 1.3965
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.7658665180206299,
+          "hpsv21": 22.850079834461212,
+          "pick": 21.081214904785156,
+          "geneval_ok": 1.0,
+          "imagereward": 1.334
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.6481010317802429,
+          "hpsv21": 20.54639756679535,
+          "pick": 22.445938110351562,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5641
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.507591187953949,
+          "hpsv21": 14.452147483825684,
+          "pick": 20.414209365844727,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9982
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9673246145248413,
+          "hpsv21": 26.362237334251404,
+          "pick": 21.744125366210938,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6614
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.06094013527035713,
+          "hpsv21": 19.873641431331635,
+          "pick": 21.49808692932129,
+          "geneval_ok": 0.0,
+          "imagereward": 1.6872
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.9246484041213989,
+          "hpsv21": 23.421593010425568,
+          "pick": 21.506505966186523,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5409
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.3057568371295929,
+          "hpsv21": 24.674059450626373,
+          "pick": 23.064491271972656,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6475
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.7907063364982605,
+          "hpsv21": 27.8668612241745,
+          "pick": 22.737041473388672,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2838
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.26775676012039185,
+          "hpsv21": 17.617684602737427,
+          "pick": 20.99179458618164,
+          "geneval_ok": 1.0,
+          "imagereward": -1.7374
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.934194803237915,
+          "hpsv21": 21.39774113893509,
+          "pick": 21.59418296813965,
+          "geneval_ok": 0.0,
+          "imagereward": 0.7163
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9392374753952026,
+          "hpsv21": 28.80515456199646,
+          "pick": 23.40772247314453,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8586
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7252802848815918,
+          "hpsv21": 19.64963525533676,
+          "pick": 20.402206420898438,
+          "geneval_ok": 0.0,
+          "imagereward": -1.3782
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.19293062388896942,
+          "hpsv21": 17.58299320936203,
+          "pick": 20.10897445678711,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5814
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7545384168624878,
+          "hpsv21": 23.86242002248764,
+          "pick": 21.333763122558594,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3971
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.5296777486801147,
+          "hpsv21": 24.40270483493805,
+          "pick": 21.803869247436523,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4222
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.4810962378978729,
+          "hpsv21": 27.144694328308105,
+          "pick": 23.82973289489746,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6328
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9300194382667542,
+          "hpsv21": 29.431313276290894,
+          "pick": 22.5849666595459,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6404
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.9010663628578186,
+          "hpsv21": 28.4140944480896,
+          "pick": 22.79886817932129,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4861
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.5283611416816711,
+          "hpsv21": 24.042844772338867,
+          "pick": 20.83877944946289,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5405
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9861565828323364,
+          "hpsv21": 27.305999398231506,
+          "pick": 22.244321823120117,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0064
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.8053419589996338,
+          "hpsv21": 23.590369522571564,
+          "pick": 21.545124053955078,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3503
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.46927371621131897,
+          "hpsv21": 21.569830179214478,
+          "pick": 20.40848159790039,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2136
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.9236318469047546,
+          "hpsv21": 23.430311679840088,
+          "pick": 20.62247085571289,
+          "geneval_ok": 1.0,
+          "imagereward": 0.642
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.6735998392105103,
+          "hpsv21": 23.389579355716705,
+          "pick": 21.74560546875,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5501
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.8123784065246582,
+          "hpsv21": 28.664997220039368,
+          "pick": 21.839588165283203,
+          "geneval_ok": 1.0,
+          "imagereward": 1.785
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.2915978729724884,
+          "hpsv21": 15.91799110174179,
+          "pick": 20.90617561340332,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2767
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.2503247857093811,
+          "hpsv21": 17.52038449048996,
+          "pick": 20.311080932617188,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6929
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.9106499552726746,
+          "hpsv21": 28.57639789581299,
+          "pick": 21.937698364257812,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1494
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5217947959899902,
+          "hpsv21": 20.261485874652863,
+          "pick": 21.1247615814209,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9292
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.7001455426216125,
+          "hpsv21": 26.725104451179504,
+          "pick": 22.097978591918945,
+          "geneval_ok": 0.0,
+          "imagereward": 1.7668
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.5460039973258972,
+          "hpsv21": 21.518543362617493,
+          "pick": 22.551074981689453,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7107
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.9236227869987488,
+          "hpsv21": 26.08199119567871,
+          "pick": 21.14044189453125,
+          "geneval_ok": 0.0,
+          "imagereward": -1.018
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.12837226688861847,
+          "hpsv21": 25.157442688941956,
+          "pick": 21.855663299560547,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2492
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.7454899549484253,
+          "hpsv21": 25.354528427124023,
+          "pick": 22.686193466186523,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1611
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.5403134822845459,
+          "hpsv21": 22.005818784236908,
+          "pick": 20.539461135864258,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1371
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.412657767534256,
+          "hpsv21": 20.74679732322693,
+          "pick": 22.268457412719727,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7195
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.28098616003990173,
+          "hpsv21": 18.767210841178894,
+          "pick": 20.964574813842773,
+          "geneval_ok": 0.0,
+          "imagereward": -1.8692
+        }
+      ],
+      "geneval_overall": 0.4954
+    },
+    "lam030_g2_late": {
+      "n": 50,
+      "avg_s": 1.064,
+      "clip_iqa": 0.6415,
+      "imagereward": 0.1056,
+      "hpsv21": 23.9278,
+      "pick": 21.7213,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.897898256778717,
+          "hpsv21": 27.957576513290405,
+          "pick": 21.849716186523438,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6528
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9650686979293823,
+          "hpsv21": 26.127547025680542,
+          "pick": 20.69772720336914,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0112
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8901141285896301,
+          "hpsv21": 22.31592684984207,
+          "pick": 20.937463760375977,
+          "geneval_ok": 1.0,
+          "imagereward": -0.034
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.5893773436546326,
+          "hpsv21": 23.196543753147125,
+          "pick": 21.272260665893555,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1366
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.681934654712677,
+          "hpsv21": 28.88387441635132,
+          "pick": 22.54294204711914,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3231
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.3361416161060333,
+          "hpsv21": 22.813411056995392,
+          "pick": 21.647733688354492,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1989
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7204408645629883,
+          "hpsv21": 26.729285717010498,
+          "pick": 23.54184913635254,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6075
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.8361780047416687,
+          "hpsv21": 18.675024807453156,
+          "pick": 19.940752029418945,
+          "geneval_ok": 1.0,
+          "imagereward": -1.95
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.3945699632167816,
+          "hpsv21": 22.962507605552673,
+          "pick": 22.354473114013672,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2282
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8609349727630615,
+          "hpsv21": 23.97857904434204,
+          "pick": 21.344436645507812,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2377
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.47571688890457153,
+          "hpsv21": 17.46489107608795,
+          "pick": 20.23466682434082,
+          "geneval_ok": 0.0,
+          "imagereward": -2.0297
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.15840725600719452,
+          "hpsv21": 15.603862702846527,
+          "pick": 20.303485870361328,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6575
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9183201789855957,
+          "hpsv21": 27.529004216194153,
+          "pick": 22.341768264770508,
+          "geneval_ok": 0.0,
+          "imagereward": 0.5027
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8756521940231323,
+          "hpsv21": 25.692588090896606,
+          "pick": 21.40616798400879,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7667
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.7814239263534546,
+          "hpsv21": 22.316637635231018,
+          "pick": 22.947399139404297,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6927
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.6406009793281555,
+          "hpsv21": 16.856734454631805,
+          "pick": 20.66896629333496,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3728
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9708188772201538,
+          "hpsv21": 27.5071918964386,
+          "pick": 21.482473373413086,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6342
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.15960602462291718,
+          "hpsv21": 20.110204815864563,
+          "pick": 20.004777908325195,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6067
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8825893998146057,
+          "hpsv21": 24.82377588748932,
+          "pick": 21.640642166137695,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9055
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.22091704607009888,
+          "hpsv21": 23.283934593200684,
+          "pick": 22.521446228027344,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2271
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.6352020502090454,
+          "hpsv21": 26.840052008628845,
+          "pick": 22.07597541809082,
+          "geneval_ok": 0.0,
+          "imagereward": 0.7217
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.16963142156600952,
+          "hpsv21": 17.61709451675415,
+          "pick": 20.909944534301758,
+          "geneval_ok": 0.0,
+          "imagereward": -2.2554
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9404000043869019,
+          "hpsv21": 24.998246133327484,
+          "pick": 22.76669692993164,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1189
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9476003050804138,
+          "hpsv21": 29.763376712799072,
+          "pick": 23.847627639770508,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5648
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.5553544759750366,
+          "hpsv21": 22.764085233211517,
+          "pick": 22.42414093017578,
+          "geneval_ok": 0.0,
+          "imagereward": 0.4349
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.3159703016281128,
+          "hpsv21": 18.097330629825592,
+          "pick": 20.12929344177246,
+          "geneval_ok": 0.0,
+          "imagereward": -2.2809
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7329193949699402,
+          "hpsv21": 24.615435302257538,
+          "pick": 21.234224319458008,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2929
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.3396470546722412,
+          "hpsv21": 23.817555606365204,
+          "pick": 21.816282272338867,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4484
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.453476220369339,
+          "hpsv21": 27.46758460998535,
+          "pick": 23.6298828125,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6241
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9178646206855774,
+          "hpsv21": 29.89843487739563,
+          "pick": 23.34816551208496,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8156
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.9061242341995239,
+          "hpsv21": 28.59499752521515,
+          "pick": 23.044403076171875,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3565
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.5268420577049255,
+          "hpsv21": 23.394539952278137,
+          "pick": 20.987239837646484,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2404
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9581212401390076,
+          "hpsv21": 28.06428074836731,
+          "pick": 22.197891235351562,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3918
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.8624283075332642,
+          "hpsv21": 27.949190139770508,
+          "pick": 21.959266662597656,
+          "geneval_ok": 1.0,
+          "imagereward": 0.07
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.5590695142745972,
+          "hpsv21": 23.35870862007141,
+          "pick": 20.88976287841797,
+          "geneval_ok": 1.0,
+          "imagereward": 0.528
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8972981572151184,
+          "hpsv21": 25.240355730056763,
+          "pick": 21.22865104675293,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0335
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.6355500817298889,
+          "hpsv21": 23.250941932201385,
+          "pick": 21.821271896362305,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0294
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.851534366607666,
+          "hpsv21": 28.96425426006317,
+          "pick": 21.44256019592285,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5581
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.2597588896751404,
+          "hpsv21": 13.452081382274628,
+          "pick": 20.087032318115234,
+          "geneval_ok": 0.0,
+          "imagereward": -2.1678
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.3189610540866852,
+          "hpsv21": 19.072546064853668,
+          "pick": 20.78294563293457,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5726
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.8741316795349121,
+          "hpsv21": 27.67651379108429,
+          "pick": 21.771760940551758,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1994
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.6508290767669678,
+          "hpsv21": 20.887233316898346,
+          "pick": 21.102691650390625,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3982
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.6837558746337891,
+          "hpsv21": 28.81914973258972,
+          "pick": 22.306493759155273,
+          "geneval_ok": 0.0,
+          "imagereward": 1.8431
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.5970495343208313,
+          "hpsv21": 25.457999110221863,
+          "pick": 23.5509090423584,
+          "geneval_ok": 0.0,
+          "imagereward": 1.4578
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8445928692817688,
+          "hpsv21": 25.673776865005493,
+          "pick": 21.14737319946289,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2971
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.09087295830249786,
+          "hpsv21": 22.74932712316513,
+          "pick": 21.290531158447266,
+          "geneval_ok": 0.0,
+          "imagereward": -1.165
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.90044105052948,
+          "hpsv21": 29.96309995651245,
+          "pick": 24.113468170166016,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6687
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.563004732131958,
+          "hpsv21": 22.529679536819458,
+          "pick": 21.00388526916504,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1078
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.42469948530197144,
+          "hpsv21": 20.089156925678253,
+          "pick": 22.17770004272461,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6165
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.4066751301288605,
+          "hpsv21": 20.493604242801666,
+          "pick": 21.294475555419922,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6947
+        }
+      ],
+      "geneval_overall": 0.5139
+    },
+    "lam050_g2_late": {
+      "n": 50,
+      "avg_s": 1.043,
+      "clip_iqa": 0.6373,
+      "imagereward": 0.2443,
+      "hpsv21": 24.0621,
+      "pick": 21.7649,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8291684985160828,
+          "hpsv21": 26.830145716667175,
+          "pick": 21.55689811706543,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4353
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9682811498641968,
+          "hpsv21": 27.85501480102539,
+          "pick": 21.006710052490234,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1733
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.9025439620018005,
+          "hpsv21": 23.42330366373062,
+          "pick": 21.4678897857666,
+          "geneval_ok": 1.0,
+          "imagereward": 0.093
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.6732581853866577,
+          "hpsv21": 24.464643001556396,
+          "pick": 21.581798553466797,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1316
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.709913969039917,
+          "hpsv21": 29.154545068740845,
+          "pick": 22.540267944335938,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3111
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.11878591030836105,
+          "hpsv21": 24.81316775083542,
+          "pick": 21.65147590637207,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5337
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7562587261199951,
+          "hpsv21": 25.81743896007538,
+          "pick": 23.663585662841797,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4023
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.8601311445236206,
+          "hpsv21": 19.044411182403564,
+          "pick": 20.097536087036133,
+          "geneval_ok": 1.0,
+          "imagereward": -0.4145
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.36436644196510315,
+          "hpsv21": 22.6499542593956,
+          "pick": 22.378314971923828,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2059
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.9217433929443359,
+          "hpsv21": 24.439100921154022,
+          "pick": 21.753467559814453,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4061
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.15176428854465485,
+          "hpsv21": 15.908394753932953,
+          "pick": 20.942420959472656,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5364
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.19342190027236938,
+          "hpsv21": 17.048488557338715,
+          "pick": 20.00554656982422,
+          "geneval_ok": 1.0,
+          "imagereward": -1.6809
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9523547291755676,
+          "hpsv21": 26.1795312166214,
+          "pick": 21.677026748657227,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0872
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8439643383026123,
+          "hpsv21": 26.317977905273438,
+          "pick": 22.07310676574707,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7577
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.8268822431564331,
+          "hpsv21": 22.973033785820007,
+          "pick": 22.971261978149414,
+          "geneval_ok": 1.0,
+          "imagereward": -0.175
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.680176317691803,
+          "hpsv21": 18.664659559726715,
+          "pick": 21.11701011657715,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0618
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9792786836624146,
+          "hpsv21": 28.42056453227997,
+          "pick": 21.408374786376953,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7791
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.18101142346858978,
+          "hpsv21": 22.72322177886963,
+          "pick": 20.985971450805664,
+          "geneval_ok": 0.0,
+          "imagereward": 0.9567
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8981647491455078,
+          "hpsv21": 24.711069464683533,
+          "pick": 21.746702194213867,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7868
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.14139264822006226,
+          "hpsv21": 23.47966581583023,
+          "pick": 22.855667114257812,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1847
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.5048152208328247,
+          "hpsv21": 26.727735996246338,
+          "pick": 22.247209548950195,
+          "geneval_ok": 1.0,
+          "imagereward": 0.768
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.3035981059074402,
+          "hpsv21": 19.583439826965332,
+          "pick": 21.523204803466797,
+          "geneval_ok": 0.0,
+          "imagereward": -2.2444
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9253879189491272,
+          "hpsv21": 24.516552686691284,
+          "pick": 22.556726455688477,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1871
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9446141123771667,
+          "hpsv21": 29.389452934265137,
+          "pick": 23.501203536987305,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9001
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7846547365188599,
+          "hpsv21": 22.965073585510254,
+          "pick": 22.012845993041992,
+          "geneval_ok": 0.0,
+          "imagereward": -0.4633
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.3429775834083557,
+          "hpsv21": 21.938763558864594,
+          "pick": 21.109159469604492,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2622
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.8726089596748352,
+          "hpsv21": 23.206380009651184,
+          "pick": 20.668855667114258,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7981
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.43537911772727966,
+          "hpsv21": 24.828708171844482,
+          "pick": 22.204505920410156,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4831
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.4150840640068054,
+          "hpsv21": 26.829054951667786,
+          "pick": 23.630334854125977,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5833
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9483046531677246,
+          "hpsv21": 30.305033922195435,
+          "pick": 22.84589385986328,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6776
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.9152722954750061,
+          "hpsv21": 27.529430389404297,
+          "pick": 23.140033721923828,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4006
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.47617313265800476,
+          "hpsv21": 23.706671595573425,
+          "pick": 21.57245635986328,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6638
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9610579609870911,
+          "hpsv21": 27.9354065656662,
+          "pick": 22.359556198120117,
+          "geneval_ok": 1.0,
+          "imagereward": 1.398
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9429402947425842,
+          "hpsv21": 31.319281458854675,
+          "pick": 23.175657272338867,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5097
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.5073270201683044,
+          "hpsv21": 21.64027839899063,
+          "pick": 20.170352935791016,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1457
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8288615942001343,
+          "hpsv21": 23.11885803937912,
+          "pick": 20.351524353027344,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0392
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.472257524728775,
+          "hpsv21": 23.309051990509033,
+          "pick": 21.731035232543945,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6571
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9244635105133057,
+          "hpsv21": 27.208998799324036,
+          "pick": 21.21773338317871,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6744
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.30688759684562683,
+          "hpsv21": 12.831544876098633,
+          "pick": 19.63111114501953,
+          "geneval_ok": 0.0,
+          "imagereward": -1.9412
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.46823400259017944,
+          "hpsv21": 18.62795501947403,
+          "pick": 20.1750431060791,
+          "geneval_ok": 0.0,
+          "imagereward": -2.0999
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7682926058769226,
+          "hpsv21": 23.420333862304688,
+          "pick": 20.378889083862305,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2104
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.3842814862728119,
+          "hpsv21": 18.471205234527588,
+          "pick": 20.880800247192383,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1659
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.7418850064277649,
+          "hpsv21": 28.19734215736389,
+          "pick": 22.204383850097656,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8339
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.6150099635124207,
+          "hpsv21": 24.696995317935944,
+          "pick": 23.751178741455078,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5796
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8726485371589661,
+          "hpsv21": 26.50085985660553,
+          "pick": 21.60039710998535,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0491
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.15584413707256317,
+          "hpsv21": 24.494577944278717,
+          "pick": 21.940444946289062,
+          "geneval_ok": 0.0,
+          "imagereward": 0.306
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8371245861053467,
+          "hpsv21": 30.09507954120636,
+          "pick": 24.23624038696289,
+          "geneval_ok": 0.0,
+          "imagereward": 1.5193
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.47183138132095337,
+          "hpsv21": 21.678392589092255,
+          "pick": 20.964542388916016,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0119
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.40335613489151,
+          "hpsv21": 21.55415415763855,
+          "pick": 22.018856048583984,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6159
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.3807069957256317,
+          "hpsv21": 21.55979722738266,
+          "pick": 20.966238021850586,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9877
+        }
+      ],
+      "geneval_overall": 0.5509
+    },
+    "lam070_g2_late": {
+      "n": 50,
+      "avg_s": 1.044,
+      "clip_iqa": 0.6677,
+      "imagereward": 0.3554,
+      "hpsv21": 24.2762,
+      "pick": 21.894,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.7071743011474609,
+          "hpsv21": 26.723045110702515,
+          "pick": 22.10696792602539,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5361
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9757212996482849,
+          "hpsv21": 27.313292026519775,
+          "pick": 20.735454559326172,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4736
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8725709915161133,
+          "hpsv21": 21.961992979049683,
+          "pick": 20.78844451904297,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0462
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7280756831169128,
+          "hpsv21": 25.32460391521454,
+          "pick": 21.39555549621582,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0951
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7137898206710815,
+          "hpsv21": 29.271936416625977,
+          "pick": 22.68230438232422,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3619
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.12493687868118286,
+          "hpsv21": 23.497767746448517,
+          "pick": 21.07975959777832,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4543
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.8074795007705688,
+          "hpsv21": 26.911059021949768,
+          "pick": 24.09406089782715,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4665
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.8024229407310486,
+          "hpsv21": 19.729098677635193,
+          "pick": 21.078369140625,
+          "geneval_ok": 1.0,
+          "imagereward": -0.7577
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.4299086928367615,
+          "hpsv21": 23.405355215072632,
+          "pick": 22.57587432861328,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1244
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8827970027923584,
+          "hpsv21": 23.300640285015106,
+          "pick": 21.750919342041016,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2534
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.516806960105896,
+          "hpsv21": 20.413924753665924,
+          "pick": 21.938549041748047,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6421
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.15573613345623016,
+          "hpsv21": 15.155740082263947,
+          "pick": 20.36175537109375,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6631
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9092851877212524,
+          "hpsv21": 26.421397924423218,
+          "pick": 21.57357406616211,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5958
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8918308019638062,
+          "hpsv21": 28.703102469444275,
+          "pick": 23.318891525268555,
+          "geneval_ok": 1.0,
+          "imagereward": 1.773
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.8137378692626953,
+          "hpsv21": 22.099697589874268,
+          "pick": 23.24665641784668,
+          "geneval_ok": 1.0,
+          "imagereward": -0.5224
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.6850394606590271,
+          "hpsv21": 20.177508890628815,
+          "pick": 20.95056915283203,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0136
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9812822341918945,
+          "hpsv21": 28.177252411842346,
+          "pick": 21.505172729492188,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8456
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.2115873098373413,
+          "hpsv21": 20.699527859687805,
+          "pick": 21.038856506347656,
+          "geneval_ok": 0.0,
+          "imagereward": 1.7121
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8971827030181885,
+          "hpsv21": 22.520078718662262,
+          "pick": 21.07282829284668,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7537
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.2256791591644287,
+          "hpsv21": 22.914621233940125,
+          "pick": 22.687034606933594,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0242
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.5420651435852051,
+          "hpsv21": 28.392133116722107,
+          "pick": 23.244325637817383,
+          "geneval_ok": 0.0,
+          "imagereward": 0.9016
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.4272921681404114,
+          "hpsv21": 21.295951306819916,
+          "pick": 22.095211029052734,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2421
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9046902060508728,
+          "hpsv21": 24.950018525123596,
+          "pick": 22.758508682250977,
+          "geneval_ok": 1.0,
+          "imagereward": 1.058
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9411893486976624,
+          "hpsv21": 29.232564568519592,
+          "pick": 23.702402114868164,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9492
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7355296015739441,
+          "hpsv21": 21.504920721054077,
+          "pick": 21.436948776245117,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9993
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.12570711970329285,
+          "hpsv21": 19.919319450855255,
+          "pick": 20.37492561340332,
+          "geneval_ok": 0.0,
+          "imagereward": 0.3161
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7777922749519348,
+          "hpsv21": 23.432016372680664,
+          "pick": 20.64103889465332,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0418
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.5384234189987183,
+          "hpsv21": 24.517685174942017,
+          "pick": 21.557802200317383,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9368
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.525375247001648,
+          "hpsv21": 26.97959840297699,
+          "pick": 23.91509246826172,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5683
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9469233155250549,
+          "hpsv21": 29.147207736968994,
+          "pick": 22.7451171875,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6654
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8873562216758728,
+          "hpsv21": 26.823362708091736,
+          "pick": 23.191917419433594,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1988
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.7868337035179138,
+          "hpsv21": 25.582081079483032,
+          "pick": 21.73767852783203,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9894
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9756927490234375,
+          "hpsv21": 29.66582179069519,
+          "pick": 22.462617874145508,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3193
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9439018964767456,
+          "hpsv21": 29.952362179756165,
+          "pick": 22.74782943725586,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4556
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.7854462265968323,
+          "hpsv21": 26.10345184803009,
+          "pick": 21.224712371826172,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3863
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.9152978658676147,
+          "hpsv21": 24.992020428180695,
+          "pick": 20.92555046081543,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5009
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.44550833106040955,
+          "hpsv21": 23.54336678981781,
+          "pick": 21.331636428833008,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2217
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9109991788864136,
+          "hpsv21": 28.562742471694946,
+          "pick": 21.345001220703125,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7523
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.21561932563781738,
+          "hpsv21": 18.211480975151062,
+          "pick": 21.749523162841797,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1064
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.478765606880188,
+          "hpsv21": 20.00332623720169,
+          "pick": 20.819976806640625,
+          "geneval_ok": 0.0,
+          "imagereward": -2.245
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7403823137283325,
+          "hpsv21": 22.95057624578476,
+          "pick": 20.275753021240234,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5942
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5662785172462463,
+          "hpsv21": 22.244377434253693,
+          "pick": 21.510311126708984,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2837
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.7237215638160706,
+          "hpsv21": 28.06200087070465,
+          "pick": 22.106122970581055,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8288
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.6261830925941467,
+          "hpsv21": 24.97652769088745,
+          "pick": 23.528024673461914,
+          "geneval_ok": 0.0,
+          "imagereward": 1.0008
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.9186962246894836,
+          "hpsv21": 24.410828948020935,
+          "pick": 20.917274475097656,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0732
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.2831396758556366,
+          "hpsv21": 25.626420974731445,
+          "pick": 22.555124282836914,
+          "geneval_ok": 0.0,
+          "imagereward": 0.8504
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.9231379628181458,
+          "hpsv21": 27.311208844184875,
+          "pick": 23.73052978515625,
+          "geneval_ok": 0.0,
+          "imagereward": 0.7125
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.45906856656074524,
+          "hpsv21": 21.181242167949677,
+          "pick": 20.338733673095703,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0729
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.5357332229614258,
+          "hpsv21": 17.601028084754944,
+          "pick": 22.384553909301758,
+          "geneval_ok": 0.0,
+          "imagereward": 1.3268
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.4668111801147461,
+          "hpsv21": 21.912716329097748,
+          "pick": 21.363231658935547,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0317
+        }
+      ],
+      "geneval_overall": 0.5509
+    },
+    "lam085_g2_late": {
+      "n": 50,
+      "avg_s": 1.042,
+      "clip_iqa": 0.6785,
+      "imagereward": 0.4014,
+      "hpsv21": 24.267,
+      "pick": 21.933,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8774644136428833,
+          "hpsv21": 27.383872866630554,
+          "pick": 22.16727638244629,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6966
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9718878269195557,
+          "hpsv21": 27.817684412002563,
+          "pick": 21.09064292907715,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5122
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8974351286888123,
+          "hpsv21": 23.633921146392822,
+          "pick": 21.19535255432129,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1171
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.718654990196228,
+          "hpsv21": 25.30701756477356,
+          "pick": 21.551776885986328,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1245
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.726548969745636,
+          "hpsv21": 29.341205954551697,
+          "pick": 22.697172164916992,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5101
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.17846010625362396,
+          "hpsv21": 23.91447126865387,
+          "pick": 21.140830993652344,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4932
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7693978548049927,
+          "hpsv21": 26.212850213050842,
+          "pick": 23.71929359436035,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4795
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.8175497055053711,
+          "hpsv21": 23.40998649597168,
+          "pick": 21.207881927490234,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0862
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.608466625213623,
+          "hpsv21": 23.672400414943695,
+          "pick": 22.68585777282715,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2968
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.830053448677063,
+          "hpsv21": 23.985984921455383,
+          "pick": 21.625141143798828,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4373
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.3098423182964325,
+          "hpsv21": 14.609509706497192,
+          "pick": 20.26992416381836,
+          "geneval_ok": 0.0,
+          "imagereward": -1.3287
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.35070058703422546,
+          "hpsv21": 16.540519893169403,
+          "pick": 20.87026596069336,
+          "geneval_ok": 0.0,
+          "imagereward": -1.7733
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9030303359031677,
+          "hpsv21": 27.65474021434784,
+          "pick": 21.981664657592773,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6466
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8183996081352234,
+          "hpsv21": 28.015312552452087,
+          "pick": 23.171422958374023,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7365
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.7536318898200989,
+          "hpsv21": 20.601652562618256,
+          "pick": 22.212987899780273,
+          "geneval_ok": 1.0,
+          "imagereward": -0.8922
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.49945688247680664,
+          "hpsv21": 17.309221625328064,
+          "pick": 20.89678192138672,
+          "geneval_ok": 1.0,
+          "imagereward": -0.537
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9602533578872681,
+          "hpsv21": 27.71943211555481,
+          "pick": 21.29120445251465,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6586
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.22450874745845795,
+          "hpsv21": 23.110271990299225,
+          "pick": 21.62761116027832,
+          "geneval_ok": 0.0,
+          "imagereward": 1.7844
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8860040307044983,
+          "hpsv21": 23.856227099895477,
+          "pick": 21.302621841430664,
+          "geneval_ok": 0.0,
+          "imagereward": -0.8389
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.25413745641708374,
+          "hpsv21": 22.130070626735687,
+          "pick": 22.469974517822266,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3957
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.5568500757217407,
+          "hpsv21": 27.602416276931763,
+          "pick": 22.995882034301758,
+          "geneval_ok": 0.0,
+          "imagereward": 0.8362
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.5634687542915344,
+          "hpsv21": 21.75479233264923,
+          "pick": 22.036483764648438,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6406
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9104213714599609,
+          "hpsv21": 26.091542840003967,
+          "pick": 23.01070213317871,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4498
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9149570465087891,
+          "hpsv21": 29.321587085723877,
+          "pick": 23.919944763183594,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7239218950271606,
+          "hpsv21": 21.922481060028076,
+          "pick": 21.743837356567383,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2421
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.2011033445596695,
+          "hpsv21": 19.834481179714203,
+          "pick": 20.50026512145996,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2644
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7994681000709534,
+          "hpsv21": 24.788227677345276,
+          "pick": 21.11639404296875,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1781
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.3946501612663269,
+          "hpsv21": 23.076611757278442,
+          "pick": 21.522737503051758,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7758
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.43570476770401,
+          "hpsv21": 26.504957675933838,
+          "pick": 23.3995304107666,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5841
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9482877850532532,
+          "hpsv21": 31.394243240356445,
+          "pick": 23.027841567993164,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8574
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.931816816329956,
+          "hpsv21": 27.335861325263977,
+          "pick": 23.541141510009766,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3477
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.8623797297477722,
+          "hpsv21": 26.168149709701538,
+          "pick": 21.95307731628418,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9966
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9616098999977112,
+          "hpsv21": 30.034250020980835,
+          "pick": 22.96267318725586,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4987
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9309712648391724,
+          "hpsv21": 32.56682753562927,
+          "pick": 23.11836814880371,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7695
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.9358812570571899,
+          "hpsv21": 26.1421799659729,
+          "pick": 21.006650924682617,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0233
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8459063768386841,
+          "hpsv21": 24.182020127773285,
+          "pick": 21.34035873413086,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6634
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.42834946513175964,
+          "hpsv21": 23.159797489643097,
+          "pick": 21.368255615234375,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2976
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9361128211021423,
+          "hpsv21": 26.109063625335693,
+          "pick": 21.285398483276367,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6821
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.3127386271953583,
+          "hpsv21": 14.978143572807312,
+          "pick": 20.834457397460938,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1997
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.4948429465293884,
+          "hpsv21": 16.917097568511963,
+          "pick": 20.698854446411133,
+          "geneval_ok": 0.0,
+          "imagereward": -1.8952
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7123569250106812,
+          "hpsv21": 20.517544448375702,
+          "pick": 19.94036865234375,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0543
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5833268761634827,
+          "hpsv21": 22.12185710668564,
+          "pick": 21.644689559936523,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7617
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.8061845898628235,
+          "hpsv21": 28.07263731956482,
+          "pick": 22.558698654174805,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8299
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.7669824361801147,
+          "hpsv21": 24.770551919937134,
+          "pick": 23.39833641052246,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1547
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8687522411346436,
+          "hpsv21": 24.501658976078033,
+          "pick": 21.21525764465332,
+          "geneval_ok": 0.0,
+          "imagereward": 0.3516
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.22234836220741272,
+          "hpsv21": 25.08261203765869,
+          "pick": 22.606624603271484,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6399
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8997625112533569,
+          "hpsv21": 27.946075797080994,
+          "pick": 23.648380279541016,
+          "geneval_ok": 0.0,
+          "imagereward": 1.4547
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.4422718286514282,
+          "hpsv21": 20.104336738586426,
+          "pick": 20.75737762451172,
+          "geneval_ok": 0.0,
+          "imagereward": -0.08
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.5336936712265015,
+          "hpsv21": 21.633443236351013,
+          "pick": 22.790203094482422,
+          "geneval_ok": 0.0,
+          "imagereward": 1.0748
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.643356204032898,
+          "hpsv21": 22.4870502948761,
+          "pick": 21.53094482421875,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2481
+        }
+      ],
+      "geneval_overall": 0.5903
+    },
+    "lam100_pure_sem": {
+      "n": 50,
+      "avg_s": 1.042,
+      "clip_iqa": 0.6678,
+      "imagereward": 0.2655,
+      "hpsv21": 24.1244,
+      "pick": 21.8738,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.7131792306900024,
+          "hpsv21": 27.222105860710144,
+          "pick": 22.069063186645508,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5979
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9781588315963745,
+          "hpsv21": 25.435256958007812,
+          "pick": 20.0588321685791,
+          "geneval_ok": 1.0,
+          "imagereward": -0.5614
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8202773332595825,
+          "hpsv21": 23.315522074699402,
+          "pick": 21.068050384521484,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1041
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7465236186981201,
+          "hpsv21": 25.938451290130615,
+          "pick": 21.47275161743164,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1205
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7339927554130554,
+          "hpsv21": 29.45428192615509,
+          "pick": 22.796066284179688,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4241
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.1933976411819458,
+          "hpsv21": 23.473097383975983,
+          "pick": 21.23993492126465,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5354
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7792765498161316,
+          "hpsv21": 25.98382532596588,
+          "pick": 23.765289306640625,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4778
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.757432222366333,
+          "hpsv21": 22.11350053548813,
+          "pick": 21.36837387084961,
+          "geneval_ok": 1.0,
+          "imagereward": -0.4319
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.46396270394325256,
+          "hpsv21": 22.777017951011658,
+          "pick": 22.803892135620117,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1907
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8642560839653015,
+          "hpsv21": 24.612969160079956,
+          "pick": 21.49098777770996,
+          "geneval_ok": 1.0,
+          "imagereward": 1.355
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.3836187422275543,
+          "hpsv21": 20.103207230567932,
+          "pick": 21.8205509185791,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5948
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.18340373039245605,
+          "hpsv21": 16.639535129070282,
+          "pick": 21.117984771728516,
+          "geneval_ok": 0.0,
+          "imagereward": -1.9325
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.8920202255249023,
+          "hpsv21": 27.035421133041382,
+          "pick": 22.12217903137207,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0815
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8250972628593445,
+          "hpsv21": 26.886752247810364,
+          "pick": 22.462961196899414,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7735
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.7341519594192505,
+          "hpsv21": 21.158213913440704,
+          "pick": 22.166364669799805,
+          "geneval_ok": 1.0,
+          "imagereward": -1.085
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.5951284170150757,
+          "hpsv21": 15.448811650276184,
+          "pick": 20.49341583251953,
+          "geneval_ok": 0.0,
+          "imagereward": -0.507
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9723419547080994,
+          "hpsv21": 27.38989293575287,
+          "pick": 21.599058151245117,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8067
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.20861881971359253,
+          "hpsv21": 23.27686995267868,
+          "pick": 21.32964515686035,
+          "geneval_ok": 0.0,
+          "imagereward": 1.8198
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8802785277366638,
+          "hpsv21": 25.563257932662964,
+          "pick": 22.207775115966797,
+          "geneval_ok": 0.0,
+          "imagereward": -0.4822
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.3248962461948395,
+          "hpsv21": 21.801812946796417,
+          "pick": 22.683006286621094,
+          "geneval_ok": 0.0,
+          "imagereward": -0.4171
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.35759228467941284,
+          "hpsv21": 23.552626371383667,
+          "pick": 22.028827667236328,
+          "geneval_ok": 0.0,
+          "imagereward": 0.568
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.6526248455047607,
+          "hpsv21": 21.142584085464478,
+          "pick": 21.992338180541992,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7986
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9481657147407532,
+          "hpsv21": 25.952932238578796,
+          "pick": 22.973777770996094,
+          "geneval_ok": 0.0,
+          "imagereward": 1.2717
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9492397308349609,
+          "hpsv21": 29.64114248752594,
+          "pick": 23.926769256591797,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5544
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7067617774009705,
+          "hpsv21": 22.673356533050537,
+          "pick": 21.37663459777832,
+          "geneval_ok": 0.0,
+          "imagereward": 0.3087
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.16463683545589447,
+          "hpsv21": 20.35650908946991,
+          "pick": 20.30646514892578,
+          "geneval_ok": 0.0,
+          "imagereward": 0.023
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.722018301486969,
+          "hpsv21": 23.139317333698273,
+          "pick": 20.798181533813477,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9733
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.5175166130065918,
+          "hpsv21": 25.317534804344177,
+          "pick": 21.98309898376465,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9879
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.40812376141548157,
+          "hpsv21": 26.978978514671326,
+          "pick": 23.77859115600586,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6612
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.94867342710495,
+          "hpsv21": 31.54601752758026,
+          "pick": 23.230173110961914,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8501
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8976764678955078,
+          "hpsv21": 25.917094945907593,
+          "pick": 23.180526733398438,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6018
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.7740030884742737,
+          "hpsv21": 24.159106612205505,
+          "pick": 21.538084030151367,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9411
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9470489025115967,
+          "hpsv21": 29.97647523880005,
+          "pick": 22.696001052856445,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3526
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9528082013130188,
+          "hpsv21": 32.306283712387085,
+          "pick": 23.283382415771484,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5885
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.9341936707496643,
+          "hpsv21": 24.0236297249794,
+          "pick": 20.625364303588867,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0499
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8379017114639282,
+          "hpsv21": 23.92686903476715,
+          "pick": 21.17689323425293,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3402
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.4919450283050537,
+          "hpsv21": 22.846664488315582,
+          "pick": 21.553722381591797,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1039
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9226758480072021,
+          "hpsv21": 27.372169494628906,
+          "pick": 21.37407684326172,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7249
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.2554963529109955,
+          "hpsv21": 15.321195125579834,
+          "pick": 20.760822296142578,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6305
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.4407922327518463,
+          "hpsv21": 18.30192059278488,
+          "pick": 20.74544334411621,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6031
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.6158983111381531,
+          "hpsv21": 20.87448537349701,
+          "pick": 20.062538146972656,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9459
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.618023157119751,
+          "hpsv21": 22.438572347164154,
+          "pick": 21.830398559570312,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1961
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.6912975311279297,
+          "hpsv21": 28.151005506515503,
+          "pick": 22.47315788269043,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8021
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.7140525579452515,
+          "hpsv21": 23.624378442764282,
+          "pick": 22.824193954467773,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6464
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8388429284095764,
+          "hpsv21": 24.98645931482315,
+          "pick": 20.834138870239258,
+          "geneval_ok": 0.0,
+          "imagereward": -0.1229
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.4005570113658905,
+          "hpsv21": 26.214003562927246,
+          "pick": 22.074771881103516,
+          "geneval_ok": 0.0,
+          "imagereward": 0.4646
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.9317326545715332,
+          "hpsv21": 27.35958993434906,
+          "pick": 23.799829483032227,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6338
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.47796154022216797,
+          "hpsv21": 19.306419789791107,
+          "pick": 20.179441452026367,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6442
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.5940102338790894,
+          "hpsv21": 21.583199501037598,
+          "pick": 22.734294891357422,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1402
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.628580629825592,
+          "hpsv21": 21.59781903028488,
+          "pick": 21.411373138427734,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2752
+        }
+      ],
+      "geneval_overall": 0.5116
+    },
+    "lam070_g0_late": {
+      "n": 50,
+      "avg_s": 1.043,
+      "clip_iqa": 0.6654,
+      "imagereward": 0.4264,
+      "hpsv21": 24.5768,
+      "pick": 21.9255,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.7410998940467834,
+          "hpsv21": 27.498650550842285,
+          "pick": 22.18325424194336,
+          "geneval_ok": 1.0,
+          "imagereward": 0.555
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9750775694847107,
+          "hpsv21": 27.704820036888123,
+          "pick": 21.00533676147461,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4956
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8754967451095581,
+          "hpsv21": 23.31821769475937,
+          "pick": 21.291378021240234,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1162
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7197430729866028,
+          "hpsv21": 25.087067484855652,
+          "pick": 21.37895393371582,
+          "geneval_ok": 1.0,
+          "imagereward": -0.075
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7211529016494751,
+          "hpsv21": 29.56368923187256,
+          "pick": 22.843008041381836,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3691
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.22132207453250885,
+          "hpsv21": 23.333989083766937,
+          "pick": 20.998876571655273,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1911
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.8048742413520813,
+          "hpsv21": 27.479124069213867,
+          "pick": 24.008283615112305,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5868
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7828779816627502,
+          "hpsv21": 22.73271679878235,
+          "pick": 21.460357666015625,
+          "geneval_ok": 1.0,
+          "imagereward": -0.3212
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.38208019733428955,
+          "hpsv21": 22.354330122470856,
+          "pick": 22.184799194335938,
+          "geneval_ok": 1.0,
+          "imagereward": 0.144
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.9338843822479248,
+          "hpsv21": 24.57614243030548,
+          "pick": 21.784624099731445,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5831
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.09811762720346451,
+          "hpsv21": 18.013572692871094,
+          "pick": 20.93406867980957,
+          "geneval_ok": 0.0,
+          "imagereward": -1.9949
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.2097322642803192,
+          "hpsv21": 16.421273350715637,
+          "pick": 20.347017288208008,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5396
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9109981060028076,
+          "hpsv21": 29.705718159675598,
+          "pick": 22.94242286682129,
+          "geneval_ok": 0.0,
+          "imagereward": 1.3071
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8822975158691406,
+          "hpsv21": 28.237277269363403,
+          "pick": 23.087430953979492,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7545
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.8165438175201416,
+          "hpsv21": 23.888328671455383,
+          "pick": 22.904582977294922,
+          "geneval_ok": 1.0,
+          "imagereward": 0.195
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.6339953541755676,
+          "hpsv21": 18.01953911781311,
+          "pick": 21.330354690551758,
+          "geneval_ok": 1.0,
+          "imagereward": -0.8054
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9733473062515259,
+          "hpsv21": 27.68552303314209,
+          "pick": 21.424230575561523,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6989
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.27570828795433044,
+          "hpsv21": 23.415905237197876,
+          "pick": 21.56216049194336,
+          "geneval_ok": 0.0,
+          "imagereward": 1.7539
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8928136825561523,
+          "hpsv21": 25.647076964378357,
+          "pick": 21.964641571044922,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7138
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.2139693945646286,
+          "hpsv21": 24.88202005624771,
+          "pick": 23.145244598388672,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2427
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.4402267038822174,
+          "hpsv21": 26.22602880001068,
+          "pick": 22.04306411743164,
+          "geneval_ok": 0.0,
+          "imagereward": 0.8073
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.25071781873703003,
+          "hpsv21": 19.699986279010773,
+          "pick": 21.338237762451172,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7875
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9453664422035217,
+          "hpsv21": 24.78942573070526,
+          "pick": 22.925344467163086,
+          "geneval_ok": 0.0,
+          "imagereward": 1.3076
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9391059279441833,
+          "hpsv21": 29.476705193519592,
+          "pick": 24.044008255004883,
+          "geneval_ok": 1.0,
+          "imagereward": 0.822
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.6981152296066284,
+          "hpsv21": 20.285476744174957,
+          "pick": 21.007516860961914,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3274
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.3547722399234772,
+          "hpsv21": 20.494362711906433,
+          "pick": 20.49225425720215,
+          "geneval_ok": 0.0,
+          "imagereward": 0.3273
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7985260486602783,
+          "hpsv21": 25.248414278030396,
+          "pick": 21.186559677124023,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4296
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.5736721158027649,
+          "hpsv21": 24.2835134267807,
+          "pick": 21.796844482421875,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0334
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.5490643382072449,
+          "hpsv21": 29.079070687294006,
+          "pick": 24.058238983154297,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5756
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9145906567573547,
+          "hpsv21": 31.344768404960632,
+          "pick": 22.880720138549805,
+          "geneval_ok": 1.0,
+          "imagereward": 1.9149
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8913080096244812,
+          "hpsv21": 26.1805921792984,
+          "pick": 23.0535945892334,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3689
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.8126418590545654,
+          "hpsv21": 25.230836868286133,
+          "pick": 21.42336082458496,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1137
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.970201849937439,
+          "hpsv21": 28.707194328308105,
+          "pick": 22.29213523864746,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2266
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9355469346046448,
+          "hpsv21": 31.76146149635315,
+          "pick": 23.251495361328125,
+          "geneval_ok": 1.0,
+          "imagereward": 0.721
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.6928096413612366,
+          "hpsv21": 26.882275938987732,
+          "pick": 21.30108642578125,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2903
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8657451272010803,
+          "hpsv21": 21.653109788894653,
+          "pick": 19.999797821044922,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2283
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.33876702189445496,
+          "hpsv21": 22.501105070114136,
+          "pick": 21.235380172729492,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1136
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.8858914375305176,
+          "hpsv21": 29.542598128318787,
+          "pick": 21.88712501525879,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8533
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.2971011698246002,
+          "hpsv21": 18.18232536315918,
+          "pick": 21.60198402404785,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0958
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.7191044092178345,
+          "hpsv21": 16.721166670322418,
+          "pick": 19.78141212463379,
+          "geneval_ok": 0.0,
+          "imagereward": -1.7233
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.5322017073631287,
+          "hpsv21": 25.017446279525757,
+          "pick": 22.583593368530273,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9924
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.6302014589309692,
+          "hpsv21": 20.953072607517242,
+          "pick": 20.900577545166016,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6198
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.7249066233634949,
+          "hpsv21": 29.418838024139404,
+          "pick": 22.740690231323242,
+          "geneval_ok": 0.0,
+          "imagereward": 1.8304
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.834786057472229,
+          "hpsv21": 26.452532410621643,
+          "pick": 24.077320098876953,
+          "geneval_ok": 0.0,
+          "imagereward": 1.4342
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.9139494299888611,
+          "hpsv21": 28.465157747268677,
+          "pick": 21.753568649291992,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5016
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.24863643944263458,
+          "hpsv21": 19.918446242809296,
+          "pick": 20.69843292236328,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7379
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8481562733650208,
+          "hpsv21": 26.90141499042511,
+          "pick": 23.3999080657959,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6861
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.4523143172264099,
+          "hpsv21": 22.468706965446472,
+          "pick": 20.66332244873047,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2687
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.49398094415664673,
+          "hpsv21": 19.74896937608719,
+          "pick": 21.807485580444336,
+          "geneval_ok": 0.0,
+          "imagereward": 0.9494
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.654783308506012,
+          "hpsv21": 21.638573706150055,
+          "pick": 21.26815414428711,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2805
+        }
+      ],
+      "geneval_overall": 0.5301
+    },
+    "lam070_g1_late": {
+      "n": 50,
+      "avg_s": 1.043,
+      "clip_iqa": 0.6619,
+      "imagereward": 0.1829,
+      "hpsv21": 24.2651,
+      "pick": 21.8403,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.7960388660430908,
+          "hpsv21": 26.981154084205627,
+          "pick": 22.23408317565918,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5491
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9821785092353821,
+          "hpsv21": 27.489319443702698,
+          "pick": 20.715805053710938,
+          "geneval_ok": 1.0,
+          "imagereward": 0.515
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8746557235717773,
+          "hpsv21": 22.065725922584534,
+          "pick": 20.837966918945312,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1552
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7207300662994385,
+          "hpsv21": 25.362884998321533,
+          "pick": 21.328824996948242,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1096
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.6883127689361572,
+          "hpsv21": 29.294046759605408,
+          "pick": 22.696739196777344,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3593
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.22628934681415558,
+          "hpsv21": 23.120053112506866,
+          "pick": 20.998559951782227,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1276
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7830169200897217,
+          "hpsv21": 26.743534207344055,
+          "pick": 24.036531448364258,
+          "geneval_ok": 1.0,
+          "imagereward": 0.418
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7400364279747009,
+          "hpsv21": 22.646017372608185,
+          "pick": 21.306026458740234,
+          "geneval_ok": 1.0,
+          "imagereward": -0.8408
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.38327154517173767,
+          "hpsv21": 22.318103909492493,
+          "pick": 22.146974563598633,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1895
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8634113073348999,
+          "hpsv21": 25.378477573394775,
+          "pick": 22.3774471282959,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4108
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.14104290306568146,
+          "hpsv21": 17.570975422859192,
+          "pick": 21.45284652709961,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5124
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.263419508934021,
+          "hpsv21": 16.004444658756256,
+          "pick": 20.362396240234375,
+          "geneval_ok": 1.0,
+          "imagereward": -0.4058
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.8559783697128296,
+          "hpsv21": 26.66429877281189,
+          "pick": 22.36338233947754,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6953
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8933775424957275,
+          "hpsv21": 26.62077248096466,
+          "pick": 22.412256240844727,
+          "geneval_ok": 1.0,
+          "imagereward": 1.761
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.772961437702179,
+          "hpsv21": 21.930891275405884,
+          "pick": 22.974763870239258,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1237
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.7644632458686829,
+          "hpsv21": 13.956712186336517,
+          "pick": 19.477258682250977,
+          "geneval_ok": 0.0,
+          "imagereward": -1.9016
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9766747951507568,
+          "hpsv21": 27.638307213783264,
+          "pick": 21.448837280273438,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7248
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.4914623200893402,
+          "hpsv21": 24.952994287014008,
+          "pick": 21.957735061645508,
+          "geneval_ok": 0.0,
+          "imagereward": 1.8225
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8789281249046326,
+          "hpsv21": 26.069581508636475,
+          "pick": 21.9095458984375,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7131
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.1806572526693344,
+          "hpsv21": 22.4744975566864,
+          "pick": 22.462738037109375,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3895
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.3992563784122467,
+          "hpsv21": 25.69400668144226,
+          "pick": 22.071380615234375,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6558
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.26929426193237305,
+          "hpsv21": 18.621227145195007,
+          "pick": 20.86365509033203,
+          "geneval_ok": 0.0,
+          "imagereward": -2.277
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9278424978256226,
+          "hpsv21": 24.615857005119324,
+          "pick": 22.378820419311523,
+          "geneval_ok": 0.0,
+          "imagereward": 1.0989
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.948419451713562,
+          "hpsv21": 29.11868989467621,
+          "pick": 23.782197952270508,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8476
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.686347484588623,
+          "hpsv21": 18.797114491462708,
+          "pick": 21.201183319091797,
+          "geneval_ok": 0.0,
+          "imagereward": -2.0876
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.13111324608325958,
+          "hpsv21": 19.798219203948975,
+          "pick": 20.63520622253418,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2678
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7649209499359131,
+          "hpsv21": 23.656542599201202,
+          "pick": 20.70098304748535,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0633
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.4756084084510803,
+          "hpsv21": 24.788710474967957,
+          "pick": 21.97125244140625,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4181
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.4805341362953186,
+          "hpsv21": 27.703475952148438,
+          "pick": 23.775827407836914,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5719
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9144944548606873,
+          "hpsv21": 29.020193219184875,
+          "pick": 22.491500854492188,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6123
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8773508071899414,
+          "hpsv21": 26.45353674888611,
+          "pick": 23.149633407592773,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1955
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.7368675470352173,
+          "hpsv21": 26.462039351463318,
+          "pick": 21.696645736694336,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1817
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9766513705253601,
+          "hpsv21": 30.428895354270935,
+          "pick": 22.733829498291016,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2786
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9478654265403748,
+          "hpsv21": 32.6441615819931,
+          "pick": 23.27743911743164,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2534
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.6421307325363159,
+          "hpsv21": 24.332234263420105,
+          "pick": 20.644289016723633,
+          "geneval_ok": 1.0,
+          "imagereward": -0.396
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8539372086524963,
+          "hpsv21": 23.547330498695374,
+          "pick": 20.931489944458008,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1885
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.4419857859611511,
+          "hpsv21": 24.12707358598709,
+          "pick": 21.283859252929688,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2029
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9284781813621521,
+          "hpsv21": 26.649674773216248,
+          "pick": 21.192733764648438,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6426
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.28261712193489075,
+          "hpsv21": 17.0337975025177,
+          "pick": 21.304109573364258,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2119
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.2796613276004791,
+          "hpsv21": 19.114841520786285,
+          "pick": 20.331584930419922,
+          "geneval_ok": 0.0,
+          "imagereward": -1.042
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.9358038902282715,
+          "hpsv21": 22.547751665115356,
+          "pick": 19.98833656311035,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1677
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.6100413203239441,
+          "hpsv21": 22.208581864833832,
+          "pick": 21.11836814880371,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4543
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.7597142457962036,
+          "hpsv21": 29.51580584049225,
+          "pick": 22.499778747558594,
+          "geneval_ok": 0.0,
+          "imagereward": 1.8632
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.8341174125671387,
+          "hpsv21": 26.74006223678589,
+          "pick": 23.905303955078125,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6985
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8433974385261536,
+          "hpsv21": 24.47161376476288,
+          "pick": 20.979772567749023,
+          "geneval_ok": 0.0,
+          "imagereward": -0.772
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.21336053311824799,
+          "hpsv21": 24.143360555171967,
+          "pick": 22.773088455200195,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2902
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8551387786865234,
+          "hpsv21": 27.15466022491455,
+          "pick": 23.556812286376953,
+          "geneval_ok": 0.0,
+          "imagereward": 0.725
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.5515791773796082,
+          "hpsv21": 25.502130389213562,
+          "pick": 22.079547882080078,
+          "geneval_ok": 0.0,
+          "imagereward": -0.4621
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.6859463453292847,
+          "hpsv21": 19.1547691822052,
+          "pick": 21.752803802490234,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7828
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.5659967660903931,
+          "hpsv21": 23.925404250621796,
+          "pick": 21.444719314575195,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2235
+        }
+      ],
+      "geneval_overall": 0.5278
+    },
+    "lam070_g4_late": {
+      "n": 50,
+      "avg_s": 1.042,
+      "clip_iqa": 0.6649,
+      "imagereward": 0.4153,
+      "hpsv21": 24.2631,
+      "pick": 21.8365,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8957892656326294,
+          "hpsv21": 26.15632712841034,
+          "pick": 21.614501953125,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5579
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9719641804695129,
+          "hpsv21": 27.893313765525818,
+          "pick": 20.965017318725586,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5252
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8718655109405518,
+          "hpsv21": 22.160103917121887,
+          "pick": 20.82942771911621,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1928
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7084476351737976,
+          "hpsv21": 25.83632469177246,
+          "pick": 21.64963722229004,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0738
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7024048566818237,
+          "hpsv21": 29.042205214500427,
+          "pick": 22.638654708862305,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3559
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.31596821546554565,
+          "hpsv21": 22.43626117706299,
+          "pick": 21.313976287841797,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4523
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7601392865180969,
+          "hpsv21": 26.84035301208496,
+          "pick": 24.102678298950195,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4867
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.8168174028396606,
+          "hpsv21": 18.672776222229004,
+          "pick": 20.776296615600586,
+          "geneval_ok": 1.0,
+          "imagereward": -1.1467
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.47924306988716125,
+          "hpsv21": 22.34480082988739,
+          "pick": 22.428945541381836,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2189
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8802179098129272,
+          "hpsv21": 23.585514724254608,
+          "pick": 21.635887145996094,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3941
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.34664884209632874,
+          "hpsv21": 22.117967903614044,
+          "pick": 21.980987548828125,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1679
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.25779080390930176,
+          "hpsv21": 16.672950983047485,
+          "pick": 20.542451858520508,
+          "geneval_ok": 0.0,
+          "imagereward": -1.8958
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9178322553634644,
+          "hpsv21": 26.71853005886078,
+          "pick": 21.792757034301758,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8177
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8738929629325867,
+          "hpsv21": 26.021522283554077,
+          "pick": 21.888784408569336,
+          "geneval_ok": 0.0,
+          "imagereward": 1.6213
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.7493355870246887,
+          "hpsv21": 20.372147858142853,
+          "pick": 22.125320434570312,
+          "geneval_ok": 1.0,
+          "imagereward": -0.7712
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.6158266067504883,
+          "hpsv21": 19.933949410915375,
+          "pick": 20.772994995117188,
+          "geneval_ok": 0.0,
+          "imagereward": 1.3248
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9731142520904541,
+          "hpsv21": 28.79224717617035,
+          "pick": 21.565475463867188,
+          "geneval_ok": 1.0,
+          "imagereward": 1.103
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.17779846489429474,
+          "hpsv21": 21.55381739139557,
+          "pick": 20.837766647338867,
+          "geneval_ok": 0.0,
+          "imagereward": 1.5635
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8862971067428589,
+          "hpsv21": 23.696473240852356,
+          "pick": 21.11603546142578,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5368
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.26661044359207153,
+          "hpsv21": 24.461907148361206,
+          "pick": 23.2542667388916,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0588
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.46706923842430115,
+          "hpsv21": 27.248477935791016,
+          "pick": 23.41094970703125,
+          "geneval_ok": 0.0,
+          "imagereward": 0.8172
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.32200902700424194,
+          "hpsv21": 19.9123814702034,
+          "pick": 21.85729217529297,
+          "geneval_ok": 1.0,
+          "imagereward": -0.7163
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9358706474304199,
+          "hpsv21": 24.854809045791626,
+          "pick": 22.5484676361084,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1384
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9407543540000916,
+          "hpsv21": 29.306113719940186,
+          "pick": 23.742279052734375,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9436
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.794313907623291,
+          "hpsv21": 21.074320375919342,
+          "pick": 21.574844360351562,
+          "geneval_ok": 0.0,
+          "imagereward": -0.234
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.1502845138311386,
+          "hpsv21": 19.56733614206314,
+          "pick": 20.47804069519043,
+          "geneval_ok": 0.0,
+          "imagereward": 0.279
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.775496244430542,
+          "hpsv21": 23.122979700565338,
+          "pick": 20.554941177368164,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0624
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.5868937969207764,
+          "hpsv21": 24.503417313098907,
+          "pick": 21.55392074584961,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9908
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.4028664827346802,
+          "hpsv21": 26.286864280700684,
+          "pick": 23.730201721191406,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6276
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9557421207427979,
+          "hpsv21": 29.59434688091278,
+          "pick": 22.613544464111328,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6073
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.9082736372947693,
+          "hpsv21": 29.047182202339172,
+          "pick": 23.602684020996094,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4253
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.7144224047660828,
+          "hpsv21": 24.94014799594879,
+          "pick": 21.591127395629883,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0264
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9744113683700562,
+          "hpsv21": 29.874354600906372,
+          "pick": 22.514238357543945,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3129
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9296479821205139,
+          "hpsv21": 30.770015716552734,
+          "pick": 22.70499038696289,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5984
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.689879834651947,
+          "hpsv21": 21.697360277175903,
+          "pick": 19.53958511352539,
+          "geneval_ok": 1.0,
+          "imagereward": -1.2231
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.9043537378311157,
+          "hpsv21": 25.271159410476685,
+          "pick": 21.11179542541504,
+          "geneval_ok": 0.0,
+          "imagereward": -0.1342
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.44550833106040955,
+          "hpsv21": 23.54336678981781,
+          "pick": 21.331636428833008,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2217
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.8596816062927246,
+          "hpsv21": 25.676381587982178,
+          "pick": 21.30409812927246,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3106
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.6482693552970886,
+          "hpsv21": 17.85421520471573,
+          "pick": 21.237442016601562,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0537
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.5106807351112366,
+          "hpsv21": 19.818854331970215,
+          "pick": 20.70089340209961,
+          "geneval_ok": 0.0,
+          "imagereward": -1.6479
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.8149849772453308,
+          "hpsv21": 27.59678065776825,
+          "pick": 22.059497833251953,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0762
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5335310697555542,
+          "hpsv21": 22.347578406333923,
+          "pick": 21.580291748046875,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2743
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.6045414209365845,
+          "hpsv21": 28.160762786865234,
+          "pick": 21.98626708984375,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7847
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.623516321182251,
+          "hpsv21": 26.040008664131165,
+          "pick": 23.63994598388672,
+          "geneval_ok": 0.0,
+          "imagereward": 1.2627
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8861954212188721,
+          "hpsv21": 25.644445419311523,
+          "pick": 21.364715576171875,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0347
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.15147748589515686,
+          "hpsv21": 24.49759542942047,
+          "pick": 22.060972213745117,
+          "geneval_ok": 0.0,
+          "imagereward": 0.201
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8816912174224854,
+          "hpsv21": 28.00125479698181,
+          "pick": 23.818981170654297,
+          "geneval_ok": 0.0,
+          "imagereward": 0.8378
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.28796684741973877,
+          "hpsv21": 21.402177214622498,
+          "pick": 21.226526260375977,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1208
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.5172777771949768,
+          "hpsv21": 18.798989057540894,
+          "pick": 21.608901977539062,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0473
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.56095951795578,
+          "hpsv21": 21.39270156621933,
+          "pick": 20.942432403564453,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6018
+        }
+      ],
+      "geneval_overall": 0.5532
+    },
+    "lam070_g2_early": {
+      "n": 50,
+      "avg_s": 1.042,
+      "clip_iqa": 0.6331,
+      "imagereward": 0.2146,
+      "hpsv21": 24.0983,
+      "pick": 21.8756,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8181447386741638,
+          "hpsv21": 27.197420597076416,
+          "pick": 22.307140350341797,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5638
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9744953513145447,
+          "hpsv21": 26.51064395904541,
+          "pick": 20.527755737304688,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2769
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8718649744987488,
+          "hpsv21": 24.814222753047943,
+          "pick": 21.433374404907227,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1067
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.6587342619895935,
+          "hpsv21": 24.581311643123627,
+          "pick": 21.38461685180664,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0878
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7052322030067444,
+          "hpsv21": 29.223260283470154,
+          "pick": 22.620256423950195,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3889
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.28055131435394287,
+          "hpsv21": 25.17431080341339,
+          "pick": 21.95256996154785,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6362
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.7431010007858276,
+          "hpsv21": 25.94333291053772,
+          "pick": 23.547880172729492,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4068
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7351086139678955,
+          "hpsv21": 22.121813893318176,
+          "pick": 21.257328033447266,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0301
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.2221624255180359,
+          "hpsv21": 23.161253333091736,
+          "pick": 22.122041702270508,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3135
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.6628188490867615,
+          "hpsv21": 21.03840708732605,
+          "pick": 21.83660316467285,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1363
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.26597654819488525,
+          "hpsv21": 18.375229835510254,
+          "pick": 21.80171012878418,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7825
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.2831330895423889,
+          "hpsv21": 18.05451661348343,
+          "pick": 20.885391235351562,
+          "geneval_ok": 0.0,
+          "imagereward": -1.621
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9249693155288696,
+          "hpsv21": 27.798175811767578,
+          "pick": 21.78080177307129,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9878
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.7071454524993896,
+          "hpsv21": 24.80016052722931,
+          "pick": 21.74713706970215,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7065
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.6257745027542114,
+          "hpsv21": 19.39147263765335,
+          "pick": 21.768312454223633,
+          "geneval_ok": 1.0,
+          "imagereward": -0.3533
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.6873501539230347,
+          "hpsv21": 16.564728319644928,
+          "pick": 19.825767517089844,
+          "geneval_ok": 0.0,
+          "imagereward": -1.653
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9623830318450928,
+          "hpsv21": 28.242182731628418,
+          "pick": 21.67237091064453,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7663
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.19005267322063446,
+          "hpsv21": 21.12162709236145,
+          "pick": 20.64149284362793,
+          "geneval_ok": 0.0,
+          "imagereward": -0.339
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8646082878112793,
+          "hpsv21": 25.86606740951538,
+          "pick": 22.094768524169922,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2512
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.2105027735233307,
+          "hpsv21": 24.82823133468628,
+          "pick": 23.245393753051758,
+          "geneval_ok": 1.0,
+          "imagereward": 0.278
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.4654200077056885,
+          "hpsv21": 24.954953789711,
+          "pick": 22.11689567565918,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6847
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.3947613537311554,
+          "hpsv21": 18.016354739665985,
+          "pick": 21.439273834228516,
+          "geneval_ok": 0.0,
+          "imagereward": -2.2663
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9380894899368286,
+          "hpsv21": 25.898614525794983,
+          "pick": 23.218088150024414,
+          "geneval_ok": 0.0,
+          "imagereward": 1.2518
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9441518783569336,
+          "hpsv21": 30.004429817199707,
+          "pick": 23.788047790527344,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5859
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.668856143951416,
+          "hpsv21": 20.650167763233185,
+          "pick": 21.307748794555664,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5655
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.3101242184638977,
+          "hpsv21": 20.349669456481934,
+          "pick": 21.301280975341797,
+          "geneval_ok": 0.0,
+          "imagereward": -0.6642
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.7466156482696533,
+          "hpsv21": 23.429982364177704,
+          "pick": 20.68492889404297,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9332
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.3171151876449585,
+          "hpsv21": 22.998328506946564,
+          "pick": 21.4470157623291,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9694
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.449290007352829,
+          "hpsv21": 26.12132430076599,
+          "pick": 23.424646377563477,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4912
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9419054388999939,
+          "hpsv21": 30.122092366218567,
+          "pick": 22.604110717773438,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7833
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8716771602630615,
+          "hpsv21": 28.796669840812683,
+          "pick": 23.701416015625,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3419
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.768844723701477,
+          "hpsv21": 24.54790323972702,
+          "pick": 21.569856643676758,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7476
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9699217677116394,
+          "hpsv21": 28.155845403671265,
+          "pick": 21.72425651550293,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4518
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9434240460395813,
+          "hpsv21": 31.454941630363464,
+          "pick": 23.01167869567871,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8451
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.6626144051551819,
+          "hpsv21": 23.0797678232193,
+          "pick": 20.872188568115234,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1097
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.9473459124565125,
+          "hpsv21": 25.605854392051697,
+          "pick": 21.790115356445312,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6282
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.4048798680305481,
+          "hpsv21": 23.82292151451111,
+          "pick": 21.77364730834961,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1567
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9300497770309448,
+          "hpsv21": 27.77082622051239,
+          "pick": 21.502714157104492,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6701
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.30645039677619934,
+          "hpsv21": 16.728143393993378,
+          "pick": 21.291372299194336,
+          "geneval_ok": 0.0,
+          "imagereward": -0.7988
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.3889087736606598,
+          "hpsv21": 20.419590175151825,
+          "pick": 20.780546188354492,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1404
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7721060514450073,
+          "hpsv21": 21.528074145317078,
+          "pick": 20.87705421447754,
+          "geneval_ok": 0.0,
+          "imagereward": -1.5483
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5542117357254028,
+          "hpsv21": 18.83695125579834,
+          "pick": 20.64151954650879,
+          "geneval_ok": 1.0,
+          "imagereward": 0.1555
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.5675724148750305,
+          "hpsv21": 27.968081831932068,
+          "pick": 22.128395080566406,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8418
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.7914827466011047,
+          "hpsv21": 25.95403790473938,
+          "pick": 23.609107971191406,
+          "geneval_ok": 0.0,
+          "imagereward": 0.4731
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8860281705856323,
+          "hpsv21": 27.608513832092285,
+          "pick": 22.187885284423828,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0149
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.09185131639242172,
+          "hpsv21": 22.016195952892303,
+          "pick": 20.8411865234375,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3902
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.753658652305603,
+          "hpsv21": 27.974829077720642,
+          "pick": 23.769567489624023,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5425
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.27305519580841064,
+          "hpsv21": 21.59731835126877,
+          "pick": 20.819204330444336,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5855
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.5181406736373901,
+          "hpsv21": 19.861212372779846,
+          "pick": 22.7143611907959,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0073
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.68258136510849,
+          "hpsv21": 23.83255362510681,
+          "pick": 22.388530731201172,
+          "geneval_ok": 0.0,
+          "imagereward": -0.5992
+        }
+      ],
+      "geneval_overall": 0.5718
+    },
+    "lam070_g2_mid": {
+      "n": 50,
+      "avg_s": 1.041,
+      "clip_iqa": 0.6365,
+      "imagereward": 0.2609,
+      "hpsv21": 24.1421,
+      "pick": 21.8526,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8304226994514465,
+          "hpsv21": 26.183634996414185,
+          "pick": 21.620952606201172,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5788
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9670944213867188,
+          "hpsv21": 25.122234225273132,
+          "pick": 20.231250762939453,
+          "geneval_ok": 1.0,
+          "imagereward": -0.0353
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8488240242004395,
+          "hpsv21": 22.86699265241623,
+          "pick": 21.044897079467773,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0136
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.6839444041252136,
+          "hpsv21": 25.175008177757263,
+          "pick": 21.528968811035156,
+          "geneval_ok": 1.0,
+          "imagereward": -0.038
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7281270623207092,
+          "hpsv21": 28.762441873550415,
+          "pick": 22.505889892578125,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4387
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.2620904743671417,
+          "hpsv21": 22.904467582702637,
+          "pick": 21.135103225708008,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5323
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.74315345287323,
+          "hpsv21": 27.28368639945984,
+          "pick": 24.14726448059082,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5468
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7977083325386047,
+          "hpsv21": 18.48323792219162,
+          "pick": 20.61390495300293,
+          "geneval_ok": 1.0,
+          "imagereward": -0.6389
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.3742038309574127,
+          "hpsv21": 22.64830321073532,
+          "pick": 22.570648193359375,
+          "geneval_ok": 1.0,
+          "imagereward": 0.2122
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.7289141416549683,
+          "hpsv21": 23.40044528245926,
+          "pick": 22.12604331970215,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2177
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.3160117268562317,
+          "hpsv21": 21.352167427539825,
+          "pick": 22.857290267944336,
+          "geneval_ok": 1.0,
+          "imagereward": 0.591
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.23487626016139984,
+          "hpsv21": 15.914404392242432,
+          "pick": 20.19179916381836,
+          "geneval_ok": 0.0,
+          "imagereward": -1.8322
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.961193323135376,
+          "hpsv21": 28.85015308856964,
+          "pick": 21.978343963623047,
+          "geneval_ok": 1.0,
+          "imagereward": 0.8334
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.8690593242645264,
+          "hpsv21": 27.223435044288635,
+          "pick": 22.993541717529297,
+          "geneval_ok": 1.0,
+          "imagereward": 1.733
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.7773939967155457,
+          "hpsv21": 20.715340971946716,
+          "pick": 21.97757339477539,
+          "geneval_ok": 1.0,
+          "imagereward": -0.7003
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.5423802137374878,
+          "hpsv21": 18.36434304714203,
+          "pick": 20.636428833007812,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1978
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.9782378673553467,
+          "hpsv21": 28.603994846343994,
+          "pick": 21.577598571777344,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9225
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.1891878992319107,
+          "hpsv21": 22.849875688552856,
+          "pick": 20.94907569885254,
+          "geneval_ok": 0.0,
+          "imagereward": 1.2719
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.8620103597640991,
+          "hpsv21": 25.835594534873962,
+          "pick": 21.936119079589844,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2568
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.26528504490852356,
+          "hpsv21": 23.249273002147675,
+          "pick": 22.908613204956055,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0521
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.4684429466724396,
+          "hpsv21": 25.669679045677185,
+          "pick": 23.196386337280273,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9948
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.3539498746395111,
+          "hpsv21": 18.05189847946167,
+          "pick": 20.927799224853516,
+          "geneval_ok": 0.0,
+          "imagereward": -2.2817
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9241771101951599,
+          "hpsv21": 25.2471923828125,
+          "pick": 22.495376586914062,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1415
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9507285356521606,
+          "hpsv21": 29.57260012626648,
+          "pick": 23.861482620239258,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0336
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.6139336824417114,
+          "hpsv21": 21.99167013168335,
+          "pick": 21.665958404541016,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0163
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.1582689881324768,
+          "hpsv21": 18.042683601379395,
+          "pick": 20.24203109741211,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0572
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.751146137714386,
+          "hpsv21": 24.466368556022644,
+          "pick": 21.23003387451172,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3061
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.27424734830856323,
+          "hpsv21": 24.7505784034729,
+          "pick": 21.65203285217285,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1346
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.5663260817527771,
+          "hpsv21": 28.996405005455017,
+          "pick": 24.149669647216797,
+          "geneval_ok": 1.0,
+          "imagereward": 1.5834
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9376341700553894,
+          "hpsv21": 28.868651390075684,
+          "pick": 22.27978515625,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4516
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.9464090466499329,
+          "hpsv21": 28.762799501419067,
+          "pick": 23.738231658935547,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4163
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.5821347236633301,
+          "hpsv21": 23.507694900035858,
+          "pick": 21.24525260925293,
+          "geneval_ok": 1.0,
+          "imagereward": 0.7278
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9606992602348328,
+          "hpsv21": 29.238849878311157,
+          "pick": 22.397462844848633,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4527
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.9543173313140869,
+          "hpsv21": 32.81980752944946,
+          "pick": 23.383007049560547,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9646
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.7347539663314819,
+          "hpsv21": 24.8063325881958,
+          "pick": 20.42098045349121,
+          "geneval_ok": 1.0,
+          "imagereward": -0.4535
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8849373459815979,
+          "hpsv21": 24.031364917755127,
+          "pick": 20.7066650390625,
+          "geneval_ok": 0.0,
+          "imagereward": 0.351
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.4306619465351105,
+          "hpsv21": 23.07766079902649,
+          "pick": 21.85759925842285,
+          "geneval_ok": 0.0,
+          "imagereward": -0.1153
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.9275833368301392,
+          "hpsv21": 26.432111859321594,
+          "pick": 20.9346866607666,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3608
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.26027563214302063,
+          "hpsv21": 15.930013358592987,
+          "pick": 21.21276092529297,
+          "geneval_ok": 0.0,
+          "imagereward": -0.9985
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.3293624520301819,
+          "hpsv21": 19.44243162870407,
+          "pick": 20.318164825439453,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1616
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7194169163703918,
+          "hpsv21": 24.47773814201355,
+          "pick": 21.41616439819336,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0121
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.42328503727912903,
+          "hpsv21": 17.823973298072815,
+          "pick": 20.179779052734375,
+          "geneval_ok": 0.0,
+          "imagereward": -1.83
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.6517861485481262,
+          "hpsv21": 27.918267250061035,
+          "pick": 22.463573455810547,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8029
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.6594917178153992,
+          "hpsv21": 23.714923858642578,
+          "pick": 22.684873580932617,
+          "geneval_ok": 0.0,
+          "imagereward": -0.3857
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.8306694030761719,
+          "hpsv21": 27.659472823143005,
+          "pick": 21.959062576293945,
+          "geneval_ok": 0.0,
+          "imagereward": -0.1394
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.10052642226219177,
+          "hpsv21": 20.07516771554947,
+          "pick": 20.92043685913086,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2468
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.9075446724891663,
+          "hpsv21": 28.725874423980713,
+          "pick": 23.658672332763672,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0482
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.6598289012908936,
+          "hpsv21": 24.818114936351776,
+          "pick": 21.55645179748535,
+          "geneval_ok": 0.0,
+          "imagereward": 0.5814
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.4941234886646271,
+          "hpsv21": 21.752797067165375,
+          "pick": 22.74390411376953,
+          "geneval_ok": 0.0,
+          "imagereward": 0.714
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.40774717926979065,
+          "hpsv21": 20.644892752170563,
+          "pick": 21.602195739746094,
+          "geneval_ok": 0.0,
+          "imagereward": -2.0054
+        }
+      ],
+      "geneval_overall": 0.5903
+    },
+    "lam070_g2_all": {
+      "n": 50,
+      "avg_s": 1.046,
+      "clip_iqa": 0.6652,
+      "imagereward": 0.3343,
+      "hpsv21": 24.3256,
+      "pick": 21.8137,
+      "per_image": [
+        {
+          "id": "ge0000",
+          "cat": "single_object",
+          "clip_iqa": 0.8290788531303406,
+          "hpsv21": 26.99863612651825,
+          "pick": 22.418853759765625,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5295
+        },
+        {
+          "id": "ge0001",
+          "cat": "single_object",
+          "clip_iqa": 0.9657535552978516,
+          "hpsv21": 26.526710391044617,
+          "pick": 20.54001235961914,
+          "geneval_ok": 1.0,
+          "imagereward": 0.5528
+        },
+        {
+          "id": "ge0002",
+          "cat": "single_object",
+          "clip_iqa": 0.8288586139678955,
+          "hpsv21": 23.69934618473053,
+          "pick": 20.882633209228516,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0333
+        },
+        {
+          "id": "ge0003",
+          "cat": "single_object",
+          "clip_iqa": 0.7384549379348755,
+          "hpsv21": 24.513959884643555,
+          "pick": 21.13312339782715,
+          "geneval_ok": 1.0,
+          "imagereward": -0.212
+        },
+        {
+          "id": "ge0004",
+          "cat": "single_object",
+          "clip_iqa": 0.7021015882492065,
+          "hpsv21": 29.064089059829712,
+          "pick": 22.49311065673828,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3867
+        },
+        {
+          "id": "ge0005",
+          "cat": "single_object",
+          "clip_iqa": 0.17747609317302704,
+          "hpsv21": 23.59141707420349,
+          "pick": 20.971708297729492,
+          "geneval_ok": 1.0,
+          "imagereward": 0.4598
+        },
+        {
+          "id": "ge0006",
+          "cat": "single_object",
+          "clip_iqa": 0.8208164572715759,
+          "hpsv21": 27.572888135910034,
+          "pick": 24.005056381225586,
+          "geneval_ok": 1.0,
+          "imagereward": 0.6107
+        },
+        {
+          "id": "ge0007",
+          "cat": "single_object",
+          "clip_iqa": 0.7756818532943726,
+          "hpsv21": 22.09721803665161,
+          "pick": 21.220069885253906,
+          "geneval_ok": 1.0,
+          "imagereward": -0.245
+        },
+        {
+          "id": "ge0008",
+          "cat": "single_object",
+          "clip_iqa": 0.34246009588241577,
+          "hpsv21": 22.64055907726288,
+          "pick": 22.01576805114746,
+          "geneval_ok": 1.0,
+          "imagereward": 0.0841
+        },
+        {
+          "id": "ge0080",
+          "cat": "two_object",
+          "clip_iqa": 0.8546962738037109,
+          "hpsv21": 25.749924778938293,
+          "pick": 22.564990997314453,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2904
+        },
+        {
+          "id": "ge0081",
+          "cat": "two_object",
+          "clip_iqa": 0.5104321837425232,
+          "hpsv21": 20.767933130264282,
+          "pick": 22.003854751586914,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0899
+        },
+        {
+          "id": "ge0082",
+          "cat": "two_object",
+          "clip_iqa": 0.21180757880210876,
+          "hpsv21": 17.954738438129425,
+          "pick": 20.25652313232422,
+          "geneval_ok": 1.0,
+          "imagereward": -0.8102
+        },
+        {
+          "id": "ge0083",
+          "cat": "two_object",
+          "clip_iqa": 0.9073079228401184,
+          "hpsv21": 27.43382453918457,
+          "pick": 22.131732940673828,
+          "geneval_ok": 1.0,
+          "imagereward": -0.1061
+        },
+        {
+          "id": "ge0084",
+          "cat": "two_object",
+          "clip_iqa": 0.9028550982475281,
+          "hpsv21": 27.603524923324585,
+          "pick": 23.1557674407959,
+          "geneval_ok": 1.0,
+          "imagereward": 1.7762
+        },
+        {
+          "id": "ge0085",
+          "cat": "two_object",
+          "clip_iqa": 0.8377783894538879,
+          "hpsv21": 21.259556710720062,
+          "pick": 22.172714233398438,
+          "geneval_ok": 1.0,
+          "imagereward": -1.0705
+        },
+        {
+          "id": "ge0086",
+          "cat": "two_object",
+          "clip_iqa": 0.7662803530693054,
+          "hpsv21": 19.330185651779175,
+          "pick": 20.940628051757812,
+          "geneval_ok": 0.0,
+          "imagereward": 0.2937
+        },
+        {
+          "id": "ge0087",
+          "cat": "two_object",
+          "clip_iqa": 0.982212245464325,
+          "hpsv21": 28.27354073524475,
+          "pick": 21.488189697265625,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0805
+        },
+        {
+          "id": "ge0088",
+          "cat": "two_object",
+          "clip_iqa": 0.1498107761144638,
+          "hpsv21": 21.721455454826355,
+          "pick": 20.430828094482422,
+          "geneval_ok": 0.0,
+          "imagereward": 0.6607
+        },
+        {
+          "id": "ge0179",
+          "cat": "counting",
+          "clip_iqa": 0.9093153476715088,
+          "hpsv21": 27.030742168426514,
+          "pick": 22.925159454345703,
+          "geneval_ok": 0.0,
+          "imagereward": -0.2219
+        },
+        {
+          "id": "ge0180",
+          "cat": "counting",
+          "clip_iqa": 0.34532859921455383,
+          "hpsv21": 24.467070400714874,
+          "pick": 23.311233520507812,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0622
+        },
+        {
+          "id": "ge0181",
+          "cat": "counting",
+          "clip_iqa": 0.44410112500190735,
+          "hpsv21": 25.396475195884705,
+          "pick": 21.5208797454834,
+          "geneval_ok": 0.0,
+          "imagereward": 0.5904
+        },
+        {
+          "id": "ge0182",
+          "cat": "counting",
+          "clip_iqa": 0.3695145845413208,
+          "hpsv21": 19.601057469844818,
+          "pick": 21.82761001586914,
+          "geneval_ok": 0.0,
+          "imagereward": -2.0531
+        },
+        {
+          "id": "ge0183",
+          "cat": "counting",
+          "clip_iqa": 0.9601436257362366,
+          "hpsv21": 24.617063999176025,
+          "pick": 21.88218879699707,
+          "geneval_ok": 0.0,
+          "imagereward": 0.4795
+        },
+        {
+          "id": "ge0184",
+          "cat": "counting",
+          "clip_iqa": 0.9451304078102112,
+          "hpsv21": 29.12873923778534,
+          "pick": 23.53372573852539,
+          "geneval_ok": 1.0,
+          "imagereward": 0.9798
+        },
+        {
+          "id": "ge0185",
+          "cat": "counting",
+          "clip_iqa": 0.7304674983024597,
+          "hpsv21": 19.782453775405884,
+          "pick": 21.402297973632812,
+          "geneval_ok": 0.0,
+          "imagereward": -1.0188
+        },
+        {
+          "id": "ge0186",
+          "cat": "counting",
+          "clip_iqa": 0.2497219294309616,
+          "hpsv21": 19.49627250432968,
+          "pick": 20.10151481628418,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0027
+        },
+        {
+          "id": "ge0259",
+          "cat": "colors",
+          "clip_iqa": 0.8308712840080261,
+          "hpsv21": 23.76917600631714,
+          "pick": 20.772119522094727,
+          "geneval_ok": 1.0,
+          "imagereward": 1.2945
+        },
+        {
+          "id": "ge0260",
+          "cat": "colors",
+          "clip_iqa": 0.2906370759010315,
+          "hpsv21": 25.489896535873413,
+          "pick": 22.203052520751953,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4021
+        },
+        {
+          "id": "ge0261",
+          "cat": "colors",
+          "clip_iqa": 0.46516162157058716,
+          "hpsv21": 27.178138494491577,
+          "pick": 23.89560890197754,
+          "geneval_ok": 1.0,
+          "imagereward": 1.6116
+        },
+        {
+          "id": "ge0262",
+          "cat": "colors",
+          "clip_iqa": 0.9538034796714783,
+          "hpsv21": 30.959200859069824,
+          "pick": 22.853483200073242,
+          "geneval_ok": 1.0,
+          "imagereward": 1.8466
+        },
+        {
+          "id": "ge0263",
+          "cat": "colors",
+          "clip_iqa": 0.8695067167282104,
+          "hpsv21": 26.875999569892883,
+          "pick": 23.487329483032227,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3135
+        },
+        {
+          "id": "ge0264",
+          "cat": "colors",
+          "clip_iqa": 0.7720985412597656,
+          "hpsv21": 26.001012325286865,
+          "pick": 21.576431274414062,
+          "geneval_ok": 1.0,
+          "imagereward": 1.1038
+        },
+        {
+          "id": "ge0265",
+          "cat": "colors",
+          "clip_iqa": 0.9773281812667847,
+          "hpsv21": 30.050912499427795,
+          "pick": 22.323009490966797,
+          "geneval_ok": 1.0,
+          "imagereward": 1.4742
+        },
+        {
+          "id": "ge0266",
+          "cat": "colors",
+          "clip_iqa": 0.95444655418396,
+          "hpsv21": 32.4746310710907,
+          "pick": 23.394363403320312,
+          "geneval_ok": 1.0,
+          "imagereward": 1.3558
+        },
+        {
+          "id": "ge0353",
+          "cat": "position",
+          "clip_iqa": 0.8932710289955139,
+          "hpsv21": 24.976424872875214,
+          "pick": 21.11209487915039,
+          "geneval_ok": 1.0,
+          "imagereward": 0.3628
+        },
+        {
+          "id": "ge0354",
+          "cat": "position",
+          "clip_iqa": 0.8510530591011047,
+          "hpsv21": 23.583652079105377,
+          "pick": 20.573673248291016,
+          "geneval_ok": 0.0,
+          "imagereward": -0.8702
+        },
+        {
+          "id": "ge0355",
+          "cat": "position",
+          "clip_iqa": 0.39601796865463257,
+          "hpsv21": 22.656312584877014,
+          "pick": 21.319616317749023,
+          "geneval_ok": 0.0,
+          "imagereward": 0.3225
+        },
+        {
+          "id": "ge0356",
+          "cat": "position",
+          "clip_iqa": 0.869817316532135,
+          "hpsv21": 26.800158619880676,
+          "pick": 21.194425582885742,
+          "geneval_ok": 1.0,
+          "imagereward": 1.786
+        },
+        {
+          "id": "ge0357",
+          "cat": "position",
+          "clip_iqa": 0.30354103446006775,
+          "hpsv21": 16.145433485507965,
+          "pick": 20.919048309326172,
+          "geneval_ok": 0.0,
+          "imagereward": -1.1012
+        },
+        {
+          "id": "ge0358",
+          "cat": "position",
+          "clip_iqa": 0.6129302382469177,
+          "hpsv21": 18.588262796401978,
+          "pick": 20.116065979003906,
+          "geneval_ok": 0.0,
+          "imagereward": -1.3188
+        },
+        {
+          "id": "ge0359",
+          "cat": "position",
+          "clip_iqa": 0.7488104701042175,
+          "hpsv21": 19.86081898212433,
+          "pick": 19.962533950805664,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2404
+        },
+        {
+          "id": "ge0360",
+          "cat": "position",
+          "clip_iqa": 0.5846482515335083,
+          "hpsv21": 22.145865857601166,
+          "pick": 21.23613929748535,
+          "geneval_ok": 1.0,
+          "imagereward": 1.0282
+        },
+        {
+          "id": "ge0453",
+          "cat": "color_attr",
+          "clip_iqa": 0.6782418489456177,
+          "hpsv21": 28.410154581069946,
+          "pick": 22.526704788208008,
+          "geneval_ok": 1.0,
+          "imagereward": 1.836
+        },
+        {
+          "id": "ge0454",
+          "cat": "color_attr",
+          "clip_iqa": 0.7318518757820129,
+          "hpsv21": 24.29620325565338,
+          "pick": 23.00628662109375,
+          "geneval_ok": 0.0,
+          "imagereward": 0.1047
+        },
+        {
+          "id": "ge0455",
+          "cat": "color_attr",
+          "clip_iqa": 0.9319007396697998,
+          "hpsv21": 25.432652235031128,
+          "pick": 20.949888229370117,
+          "geneval_ok": 0.0,
+          "imagereward": -0.0948
+        },
+        {
+          "id": "ge0456",
+          "cat": "color_attr",
+          "clip_iqa": 0.13873666524887085,
+          "hpsv21": 21.537743508815765,
+          "pick": 21.199764251708984,
+          "geneval_ok": 0.0,
+          "imagereward": 0.0568
+        },
+        {
+          "id": "ge0457",
+          "cat": "color_attr",
+          "clip_iqa": 0.8086631894111633,
+          "hpsv21": 27.44024097919464,
+          "pick": 23.513525009155273,
+          "geneval_ok": 0.0,
+          "imagereward": 1.0966
+        },
+        {
+          "id": "ge0458",
+          "cat": "color_attr",
+          "clip_iqa": 0.3348327875137329,
+          "hpsv21": 22.272902727127075,
+          "pick": 21.236520767211914,
+          "geneval_ok": 0.0,
+          "imagereward": 0.4582
+        },
+        {
+          "id": "ge0459",
+          "cat": "color_attr",
+          "clip_iqa": 0.47878679633140564,
+          "hpsv21": 20.18125206232071,
+          "pick": 21.928043365478516,
+          "geneval_ok": 0.0,
+          "imagereward": 1.1366
+        },
+        {
+          "id": "ge0460",
+          "cat": "color_attr",
+          "clip_iqa": 0.5248793959617615,
+          "hpsv21": 22.83451557159424,
+          "pick": 22.054248809814453,
+          "geneval_ok": 0.0,
+          "imagereward": -1.2941
+        }
+      ],
+      "geneval_overall": 0.5486
+    }
+  },
+  "wilcoxon": {},
+  "sweep_specs": {
+    "lam000_jit_rep": {
+      "use_sem": false,
+      "lam": 0.0,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam030_g2_late": {
+      "use_sem": true,
+      "lam": 0.3,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam050_g2_late": {
+      "use_sem": true,
+      "lam": 0.5,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam070_g2_late": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam085_g2_late": {
+      "use_sem": true,
+      "lam": 0.85,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam100_pure_sem": {
+      "use_sem": true,
+      "lam": 1.0,
+      "gamma": 2.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam070_g0_late": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 0.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam070_g1_late": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 1.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam070_g4_late": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 4.0,
+      "blocks": [
+        2,
+        3,
+        4
+      ]
+    },
+    "lam070_g2_early": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 2.0,
+      "blocks": [
+        0,
+        1
+      ]
+    },
+    "lam070_g2_mid": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 2.0,
+      "blocks": [
+        1,
+        2,
+        3
+      ]
+    },
+    "lam070_g2_all": {
+      "use_sem": true,
+      "lam": 0.7,
+      "gamma": 2.0,
+      "blocks": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

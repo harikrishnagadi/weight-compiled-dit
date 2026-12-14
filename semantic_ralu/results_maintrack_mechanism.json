@@ -1,0 +1,99 @@
+{
+  "valid_masks": 46,
+  "law1_per_block": {
+    "L0": {
+      "fg_txt_mean": 0.02476,
+      "bg_txt_mean": 0.02406,
+      "fg_bg_txt_ratio": 1.029,
+      "bg_img_sink_pct": 68.12,
+      "fg_img_pct": 70.96,
+      "fg_txt_hmax": 0.23,
+      "bg_txt_hmax": 0.2077,
+      "fg_bg_hmax_ratio": 1.107,
+      "head_gini": 0.6864
+    },
+    "L1": {
+      "fg_txt_mean": 0.10947,
+      "bg_txt_mean": 0.07262,
+      "fg_bg_txt_ratio": 1.507,
+      "bg_img_sink_pct": 68.46,
+      "fg_img_pct": 63.81,
+      "fg_txt_hmax": 0.5791,
+      "bg_txt_hmax": 0.3785,
+      "fg_bg_hmax_ratio": 1.53,
+      "head_gini": 0.6384
+    },
+    "L2": {
+      "fg_txt_mean": 0.06431,
+      "bg_txt_mean": 0.05102,
+      "fg_bg_txt_ratio": 1.26,
+      "bg_img_sink_pct": 74.96,
+      "fg_img_pct": 76.33,
+      "fg_txt_hmax": 0.7407,
+      "bg_txt_hmax": 0.5542,
+      "fg_bg_hmax_ratio": 1.336,
+      "head_gini": 0.8759
+    },
+    "L3": {
+      "fg_txt_mean": 0.01933,
+      "bg_txt_mean": 0.01881,
+      "fg_bg_txt_ratio": 1.027,
+      "bg_img_sink_pct": 72.12,
+      "fg_img_pct": 74.88,
+      "fg_txt_hmax": 0.3194,
+      "bg_txt_hmax": 0.2922,
+      "fg_bg_hmax_ratio": 1.093,
+      "head_gini": 0.7732
+    },
+    "L4": {
+      "fg_txt_mean": 0.09729,
+      "bg_txt_mean": 0.06634,
+      "fg_bg_txt_ratio": 1.467,
+      "bg_img_sink_pct": 68.59,
+      "fg_img_pct": 67.57,
+      "fg_txt_hmax": 0.7533,
+      "bg_txt_hmax": 0.4674,
+      "fg_bg_hmax_ratio": 1.612,
+      "head_gini": 0.7604
+    }
+  },
+  "law2_fg_routing": {
+    "jit_zero": {
+      "auroc": 0.4808,
+      "fg_recall_at_204": 0.2434,
+      "fg_bg_contrast": 0.868
+    },
+    "jit_rep": {
+      "auroc": 0.4925,
+      "fg_recall_at_204": 0.2533,
+      "fg_bg_contrast": 0.862
+    },
+    "text_only": {
+      "auroc": 0.6821,
+      "fg_recall_at_204": 0.4465,
+      "fg_bg_contrast": 1.292
+    },
+    "joint_hmean": {
+      "auroc": 0.7672,
+      "fg_recall_at_204": 0.5028,
+      "fg_bg_contrast": 1.907
+    },
+    "ours_pure_sem": {
+      "auroc": 0.7561,
+      "fg_recall_at_204": 0.4927,
+      "fg_bg_contrast": 1.99
+    },
+    "ours_fused": {
+      "auroc": 0.7359,
+      "fg_recall_at_204": 0.4787,
+      "fg_bg_contrast": 1.468
+    }
+  },
+  "law4_entropy_suppression": {
+    "stop_words_n": 226,
+    "stop_words_cj_mean": 0.0009,
+    "content_words_n": 120,
+    "content_words_cj_mean": 0.0059,
+    "content_to_stop_ratio": 6.287
+  }
+}
