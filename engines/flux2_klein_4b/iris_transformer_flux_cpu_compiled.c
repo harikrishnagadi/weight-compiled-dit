@@ -3740,7 +3740,7 @@ static int dev_load_flux(iris_transformer_flux_t *tf) {
             if (slash) {
                 const char *env_sq8 = getenv("IRIS_SQ8");
                 const char *sq8_path = getenv("IRIS_DIT_SQ8");
-                if (!sq8_path) sq8_path = "/Volumes/SSD/cpugen/webui/flux_klein_4b_dit.sq8";
+                if (!sq8_path) sq8_path = "./flux_klein_4b_dit.sq8";
                 if (env_sq8 && strcmp(env_sq8, "1") == 0) {
                     sq4 = iris_sq4_open(sq8_path);
                     if (sq4)
@@ -3921,7 +3921,7 @@ static size_t g_trough_delta_cap[20] = {0};
 static void ensure_compiled_lr(int dim, int ldh, int ldc) {
     if (g_lr.loaded || g_lr.failed) return;
     const char *path = getenv("IRIS_LR_BIN");
-    if (!path) path = "/Volumes/SSD/cpugen/webui/flux_klein_4b_compiled_lr.bin";
+    if (!path) path = "./flux_klein_4b_compiled_lr.bin";
     FILE *fp = fopen(path, "rb");
     if (!fp) { g_lr.failed = 1; fprintf(stderr, "[compiled] cannot open %s\n", path); return; }
     char magic[4];
@@ -3983,7 +3983,7 @@ static uint16_t *ensure_lr_zbuf(int seq, int r) {
 
 static void ensure_wdown_norms(void) {
     if (g_lr.wdown_norms) return;
-    FILE *fp = fopen("/Volumes/SSD/cpugen/webui/wdown_norms_20x9216.f32", "rb");
+    FILE *fp = fopen("./wdown_norms_20x9216.f32", "rb");
     if (fp) {
         g_lr.wdown_norms = malloc(20 * 9216 * sizeof(float));
         if (g_lr.wdown_norms) fread(g_lr.wdown_norms, sizeof(float), 20 * 9216, fp);

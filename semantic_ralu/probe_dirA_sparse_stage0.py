@@ -54,6 +54,8 @@ class Flux2MultiStageSemanticJiT(Flux2KleinPipeline_JiT):
         self.semantic_weight = semantic_weight
         self.entropy_gamma = entropy_gamma
         self.transition_cond_steps = set()
+        self.semantic_hits = 0
+        self.semantic_fallbacks = 0
         if not hasattr(self, "_attn_collector"):
             self._attn_collector = ConfigurableFlux2AttnCollector(self.transformer, block_indices=(2, 3, 4))
             self._attn_collector.joint = True
@@ -73,20 +75,39 @@ class Flux2MultiStageSemanticJiT(Flux2KleinPipeline_JiT):
         # which is 1-indexed conditional pass == stage_steps[s]!
         # Skip the final transition if target density == 1.0 (all remaining tokens added anyway)
         t_steps = set()
+        noop_steps = set()
         for s_idx in range(len(stage_steps) - 1):
             next_density = token_densities[s_idx + 1]
             if next_density < 0.999:
                 t_steps.add(stage_steps[s_idx])
+            else:
+                noop_steps.add(stage_steps[s_idx])
         self.transition_cond_steps = t_steps
+        self.final_dense_transition_steps = noop_steps
+        self.noop_dense_skips = 0
 
     def _compute_importance_map(self, y_full, velocity_full, active_indices, H_packed, W_packed):
         var_imp = super()._compute_importance_map(y_full, velocity_full, active_indices, H_packed, W_packed)
         if not self.use_semantic_jit:
             return var_imp
 
+        # Skip semantic routing ONLY on final-to-dense transitions (next_density == 1.0, all remaining tokens activated)
+        cur_step = self._attn_collector.cond_step_counter
+        if cur_step in getattr(self, "final_dense_transition_steps", set()):
+            self.noop_dense_skips = getattr(self, "noop_dense_skips", 0) + 1
+            return var_imp
+
         attn = self._attn_collector.last_attn
         if attn is None or attn.shape[0] != len(active_indices):
-            return var_imp
+            self.semantic_fallbacks += 1
+            raise RuntimeError(
+                f"Semantic attention hook missed transition! "
+                f"cond_step={cur_step}, "
+                f"transition_steps={sorted(self.transition_cond_steps)}, "
+                f"attn_shape={None if attn is None else tuple(attn.shape)}, "
+                f"active_len={len(active_indices)}"
+            )
+        self.semantic_hits += 1
 
         s_active = compute_ablation_saliency(attn, tok_agg="max", gamma=self.entropy_gamma).to(
             device=y_full.device, dtype=y_full.dtype

@@ -216,49 +216,6 @@ def create_checkerboard_anchors(H_p: int, W_p: int, density: float, device) -> t
     return torch.sort(torch.cat([cb_idx, rem_idx[perm]]))[0]
 
 
-def compute_sd3_importance(
-    vel_full: torch.Tensor,
-    active_indices: torch.Tensor,
-    H_p: int,
-    W_p: int,
-    pad_mode: str,
-    use_semantic: bool,
-    collector: SD3JointAttnCollector,
-    semantic_weight: float = 0.70,
-    entropy_gamma: float = 2.0,
-) -> torch.Tensor:
-    B, N, d = vel_full.shape
-    v_2d = vel_full.reshape(B, H_p, W_p, d).permute(0, 3, 1, 2).float()
-    if pad_mode == "replicate":
-        vp = F.pad(v_2d, (1, 1, 1, 1), mode="replicate")
-        vp2 = F.pad(v_2d ** 2, (1, 1, 1, 1), mode="replicate")
-        mean = F.avg_pool2d(vp, 3, stride=1, padding=0)
-        var = F.avg_pool2d(vp2, 3, stride=1, padding=0) - mean ** 2
-    else:
-        mean = F.avg_pool2d(v_2d, 3, stride=1, padding=1)
-        var = F.avg_pool2d(v_2d ** 2, 3, stride=1, padding=1) - mean ** 2
-    var_imp = var.mean(dim=1).squeeze(0)  # [H_p, W_p]
-
-    if not use_semantic:
-        return var_imp
-
-    attn = collector.last_attn
-    if attn is None or attn.shape[0] != len(active_indices):
-        if len(active_indices) <= 2200:
-            raise AssertionError(f"SD3.5 Joint-MMDiT hook missed! attn={None if attn is None else attn.shape}, active={len(active_indices)}")
-        return var_imp
-
-    s_act = compute_joint_mmdit_saliency(attn, gamma=entropy_gamma).to(vel_full.device, dtype=torch.float32)
-    s_full = irregular_knn_interp(s_act.view(1, -1, 1), active_indices, H_p, W_p).view(H_p, W_p)
-
-    v_norm = (var_imp - var_imp.min()) / (var_imp.max() - var_imp.min() + 1e-8)
-    s_norm = (s_full - s_full.min()) / (s_full.max() - s_full.min() + 1e-8)
-    collector._step_accum = None
-    collector._step_count = 0
-    collector.last_attn = None
-    return semantic_weight * s_norm + (1.0 - semantic_weight) * v_norm
-
-
 @torch.no_grad()
 def run_sd35_sparse_sag(
     pipe: StableDiffusion3Pipeline,
@@ -277,6 +234,8 @@ def run_sd35_sparse_sag(
     s2_steps: int = 6,
     s2_density: float = 0.45,
     guidance_scale: float = 4.5,
+    semantic_weight: float = 0.70,
+    entropy_gamma: float = 2.0,
 ) -> Image.Image:
     """
     Native Multi-Resolution Adaptive Sparse Inference for Non-RoPE MMDiT-X (SD3.5-Medium):
@@ -341,11 +300,11 @@ def run_sd35_sparse_sag(
 
     if use_semantic:
         if collector.last_attn is None:
-            raise AssertionError("SD3.5 Joint-MMDiT collector missed Stage-1 transition step!")
-        s32 = compute_joint_mmdit_saliency(collector.last_attn, gamma=2.0).view(H_p // 2, W_p // 2).to(device).float()
+            raise RuntimeError("SD3.5 Joint-MMDiT collector missed Stage-1 transition step!")
+        s32 = compute_joint_mmdit_saliency(collector.last_attn, gamma=entropy_gamma).view(H_p // 2, W_p // 2).to(device).float()
         vn = (imp32 - imp32.min()) / (imp32.max() - imp32.min() + 1e-8)
         sn = (s32 - s32.min()) / (s32.max() - s32.min() + 1e-8)
-        imp32 = 0.75 * sn + 0.25 * vn
+        imp32 = semantic_weight * sn + (1.0 - semantic_weight) * vn
 
     imp64 = F.interpolate(imp32[None, None], size=(H_p, W_p), mode="bilinear", align_corners=False).view(-1)
     gy, gx = torch.meshgrid(torch.arange(H_p, device=device), torch.arange(W_p, device=device), indexing="ij")

@@ -14,10 +14,10 @@ import threading
 import time
 import urllib.request
 
-SD_SERVER_BIN = "/Volumes/SSD/cpugen/webui/sd.cpp/build/bin/sd-server"
-IDEO_DIT = "/Volumes/SSD/cpugen/webui/models/ideogram46/ideogram_4.6-Q4_K_M.gguf"
-IDEO_LLM = "/Volumes/SSD/cpugen/webui/models/ideogram46/Qwen3VL-8B-Instruct-Q4_K_M.gguf"
-IDEO_VAE = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b/vae/diffusion_pytorch_model.safetensors"
+SD_SERVER_BIN = os.environ.get("SD_SERVER_BIN", "./sd.cpp/build/bin/sd-server")
+IDEO_DIT = os.environ.get("IDEO_DIT", "./models/ideogram_4.6-Q4_K_M.gguf")
+IDEO_LLM = os.environ.get("IDEO_LLM", "./models/Qwen3VL-8B-Instruct-Q4_K_M.gguf")
+IDEO_VAE = os.environ.get("IDEO_VAE", "./flux-klein-4b/vae/diffusion_pytorch_model.safetensors")
 
 
 def http_json(url, payload=None, timeout=60):
@@ -147,8 +147,8 @@ class IdeoServer:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prompts", default="/Volumes/SSD/cpugen/weight-compiled-dit/benchmarks/prompts.json")
-    ap.add_argument("--out-root", default="/Volumes/SSD/cpugen/weight-compiled-dit/benchmarks/results_ideogram_384")
+    ap.add_argument("--prompts", default=str(Path(__file__).resolve().parent / "prompts.json"))
+    ap.add_argument("--out-root", default=str(Path(__file__).resolve().parent / "results_ideogram_384"))
     ap.add_argument("--res", type=int, default=384)
     ap.add_argument("--limit-per-cat", type=int, default=2, help="Prompts per category (2 -> 8 total, 4 -> all 16)")
     ap.add_argument("--config-json", required=True, help="JSON dict of config_name -> {steps, trough, cache_mode, cache_option, scm_mask}")

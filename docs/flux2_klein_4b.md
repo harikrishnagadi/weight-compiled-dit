@@ -2,7 +2,7 @@
 
 **Target Model:** `FLUX.2-klein-4B` (3.68B DiT + 4B Qwen3 text encoder + 32-ch VAE)  
 **Target Hardware:** Apple M2 (8-core CPU, 16 GB Unified RAM, Apple AMX `1.37 TFLOP/s` `BNNS bf16`)  
-**Repository:** Built non-invasively in `/Volumes/SSD/cpugen/webui/` (leaving `/Volumes/SSD/cpugen/iris.c/` untouched)
+**Repository:** Built non-invasively in `./webui/` (leaving `./iris.c/` untouched)
 
 ---
 
@@ -19,7 +19,7 @@
 
 > [!IMPORTANT]
 > **Are we better than published SOTA for low-latency CPU inference of `FLUX.2-klein-4B`?**
-> * **On laptop / 15W consumer CPUs (and same-chip Apple M2): YES — decisively.** On an Apple M2 (16 GB), stock `antirez/iris.c` (`make blas`) took `97.3 s` at `256×256` and `cpugen` node `1m` (`BF16 mmap`) took `56.6 s` due to 14.7 GB → SSD thrashing. Our pure-CPU engine ([iris_cpu_compiled](file:///Volumes/SSD/cpugen/webui/iris_cpu_compiled), zero Metal, linked only to `libSystem` + `Accelerate`) keeps both models **100% RAM-resident in 3.45 GB (`.sq4`)** and stacks **Causal Qwen3-128 (`3.3×–5.2×` bit-exact)** + **Trough Reuse (`sgl.6–10`)** + **`sgl.19 r=512`** + **3 steps**, cutting idle M2 pure-CPU latency to **`~10–11 s` at `256×256`** (**5.1×–8.8× faster** than prior M2 CPU baselines) and **`~25–27 s` at `512×512`** (beating `antirez/iris.c` on a 120W Ryzen 7 7800X3D at `47.8 s` by **~1.8×** and Intel Core Ultra 7 OpenVINO at `~30 s`).
+> * **On laptop / 15W consumer CPUs (and same-chip Apple M2): YES — decisively.** On an Apple M2 (16 GB), stock `antirez/iris.c` (`make blas`) took `97.3 s` at `256×256` and `cpugen` node `1m` (`BF16 mmap`) took `56.6 s` due to 14.7 GB → SSD thrashing. Our pure-CPU engine ([iris_cpu_compiled](../engines/flux2_klein_4b/iris_cpu_compiled), zero Metal, linked only to `libSystem` + `Accelerate`) keeps both models **100% RAM-resident in 3.45 GB (`.sq4`)** and stacks **Causal Qwen3-128 (`3.3×–5.2×` bit-exact)** + **Trough Reuse (`sgl.6–10`)** + **`sgl.19 r=512`** + **3 steps**, cutting idle M2 pure-CPU latency to **`~10–11 s` at `256×256`** (**5.1×–8.8× faster** than prior M2 CPU baselines) and **`~25–27 s` at `512×512`** (beating `antirez/iris.c` on a 120W Ryzen 7 7800X3D at `47.8 s` by **~1.8×** and Intel Core Ultra 7 OpenVINO at `~30 s`).
 > * **Against multi-core server CPUs (Xeon + Intel AMX INT8/INT4 OpenVINO at `12.8–25 s` @ `512×512`):** Multi-core Xeon AMX has **~4×–8× more raw silicon matrix throughput** than an 8-core fanless M2 Air (`1.37 TFLOP/s` BF16, no hardware INT8 AMX on Apple). Our **algorithmic/compiler stack** (`2.74×–3.59×` real CPU speedup on top of dense execution) is **orthogonal** to hardware AMX—porting our exact stack (`Causal Qwen3-128` + `Trough Reuse` + `sgl.19 r=512` + `3 steps`) onto OpenVINO Xeon AMX would push server CPU latency into the **`~5–9 s`** regime at `512×512`.
 
 ---
@@ -28,7 +28,7 @@
 
 Every optimization was visually inspected across four distinct failure-mode prompts: **hard vehicle geometry** (`car`), **crisp typography** (`neon OPEN`), **fine organic fur/whiskers** (`fox`), and **studio ceramic lighting** (`mug`).
 
-![4x5 Finalist Visual Matrix across Car, Neon OPEN, Fox, and Mug](/Users/harikrishnagadi/.gemini/antigravity/brain/8b1143d4-9fcb-4206-8cae-3ecadaf0025b/finalists_4x5_matrix.png)
+![4x5 Finalist Visual Matrix across Car, Neon OPEN, Fox, and Mug](../assets/finalists_4x5_matrix.png)
 
 ### Key Visual Discoveries (Why Visual Inspection Beat PSNR)
 
@@ -37,7 +37,7 @@ Every optimization was visually inspected across four distinct failure-mode prom
    * Caching `sgl.6–10` output on Step 1 and reusing it on Step 2 eliminates 5 full single blocks with **zero visual degradation** (`21.1 dB` car, `20.4 dB` mug, razor-sharp `"OPEN"`).
    * Skipping `sgl.6–10` on Step 0 as well (`10` blocks cut) still produces gorgeous cars/foxes/mugs, but occasionally doubles neon lettering—so **Step 1→2 reuse only** is the safe production choice.
 2. **Causal Qwen3 Early-Trim (`512 → 128`) is 100% mathematically bit-exact:**
-   * `qwen3_pad_tokens` uses right-padding and strict causal attention—tokens `0..127` never attend to padding `128..511`. Clamping `seq_len = IRIS_TXT_TRIM` *before* `qwen3_forward()` in [iris_qwen3_compiled.c](file:///Volumes/SSD/cpugen/webui/iris_qwen3_compiled.c) cut text encoding **`3.6 s → 1.1 s` (`3.27×`)** on Metal and **`40.8 s → 7.8–14.8 s` (`2.8×–5.2×`)** on pure CPU with zero mathematical difference.
+   * `qwen3_pad_tokens` uses right-padding and strict causal attention—tokens `0..127` never attend to padding `128..511`. Clamping `seq_len = IRIS_TXT_TRIM` *before* `qwen3_forward()` in [iris_qwen3_compiled.c](../engines/flux2_klein_4b/iris_qwen3_compiled.c) cut text encoding **`3.6 s → 1.1 s` (`3.27×`)** on Metal and **`40.8 s → 7.8–14.8 s` (`2.8×–5.2×`)** on pure CPU with zero mathematical difference.
 3. **`sgl.19 W_out` Whitened Low-Rank (`r = 512`) is 100% visually lossless (`5.88×` real CPU speedup):**
    * The final single block's output projection collapses in rank (`EffR = 547–664`, `O@V EffR = 137`). Factoring `W_out [3072, 12288]` to `r = 512` shrinks the weight below M2's 16 MB L2 cache, yielding a **super-linear `5.88×` real `BNNS bf16` wall-clock speedup** (`233.8 ms → 39.8 ms`) with zero visible change.
 4. **3-Step Sampling (`Tier B`) preserves full micro-texture sharpness:**
@@ -50,16 +50,16 @@ Every optimization was visually inspected across four distinct failure-mode prom
 ### Phase 1 Ablation Contact Sheets (`512×512` Car & Neon `"OPEN"`)
 
 ````carousel
-![Phase 1 Car 12-Config Visual Ablation](/Users/harikrishnagadi/.gemini/antigravity/brain/8b1143d4-9fcb-4206-8cae-3ecadaf0025b/sweep1_car.png)
+![Phase 1 Car 12-Config Visual Ablation](../assets/sweep1_car.png)
 <!-- slide -->
-![Phase 1 Neon OPEN 12-Config Visual Ablation](/Users/harikrishnagadi/.gemini/antigravity/brain/8b1143d4-9fcb-4206-8cae-3ecadaf0025b/sweep1_neon.png)
+![Phase 1 Neon OPEN 12-Config Visual Ablation](../assets/sweep1_neon.png)
 ````
 
 ---
 
 ## 3. Real Pure-CPU Engine Architecture & Measured Benchmarks
 
-We built a standalone, zero-Metal pure-CPU C backend ([iris_dev_cpu_amx.c](file:///Volumes/SSD/cpugen/webui/iris_dev_cpu_amx.c)) implementing the full `iris_dev.h` interface and compiled [iris_cpu_compiled](file:///Volumes/SSD/cpugen/webui/iris_cpu_compiled) (`481 KB`, linked strictly to `libSystem` + `Accelerate.framework`):
+We built a standalone, zero-Metal pure-CPU C backend ([iris_dev_cpu_amx.c](../engines/flux2_klein_4b/iris_dev_cpu_amx.c)) implementing the full `iris_dev.h` interface and compiled [iris_cpu_compiled](../engines/flux2_klein_4b/iris_cpu_compiled) (`481 KB`, linked strictly to `libSystem` + `Accelerate.framework`):
 
 * **Zero SSD Paging:** Keeps `FLUX.2-klein-4B` (`2.05 GB` `.sq4`) + `Qwen3-4B` (`1.40 GB` `.sq4`) + `VAE` (`0.16 GB`) = **`3.6 GB` total RAM-resident** on a 16 GB Mac (eliminating the `868K–1.69M` page faults that stalled prior CPU builds).
 * **8-Stripe Coarse GCD + 16-Entry Per-Group `bf16` LUT Unpack:** Unpacks `.sq4` weights into a single reusable `bf16` scratch buffer in only **~8% of step time**, leaving **75% of wall time** in Apple AMX `BNNSMatMul` (`bf16 × bf16 → f32`) and **1.9%** in cached `bf16` rank-32 low-rank branches.
@@ -84,8 +84,8 @@ Measured back-to-back in one `--serve` session under heavy background load (`loa
 | Runtime / Engine | Hardware (Pure CPU unless noted) | Precision / Optimizations | `256×256` | `512×512` | Source |
 |---|---|---|---:|---:|---|
 | `antirez/iris.c` (`make blas`) | Intel Core i5-1135G7 (4c laptop) | FP32 OpenBLAS, 4s | — | `218 s` | `antirez/iris` community bench |
-| `antirez/iris.c` (`make blas`) | Apple M2 8c (16 GB, stock f32) | FP32 Accelerate (SSD paging) | `97.3 s` | `~200+ s` | [EXPERIMENTS.md](file:///Volumes/SSD/cpugen/EXPERIMENTS.md) (`0a`) |
-| `cpugen` `iris.c` (`node 1m`) | Apple M2 8c (16 GB) | BF16 mmap + BNNS (still paging) | `56.6 s` | `~120+ s` | [EXPERIMENTS.md](file:///Volumes/SSD/cpugen/EXPERIMENTS.md) (`1m`) |
+| `antirez/iris.c` (`make blas`) | Apple M2 8c (16 GB, stock f32) | FP32 Accelerate (SSD paging) | `97.3 s` | `~200+ s` | [EXPERIMENTS.md](./EXPERIMENTS.md) (`0a`) |
+| `cpugen` `iris.c` (`node 1m`) | Apple M2 8c (16 GB) | BF16 mmap + BNNS (still paging) | `56.6 s` | `~120+ s` | [EXPERIMENTS.md](./EXPERIMENTS.md) (`1m`) |
 | `antirez/iris.c` (`make blas`) | AMD Ryzen 7 7800X3D (8c 120W AVX-512) | FP32 OpenBLAS, 4s | — | `47.8 s` | `antirez/iris` official bench |
 | `stable-diffusion.cpp` | Multi-core desktop CPU | FP16 GGUF, 4s | — | `43+ s` | `stable-diffusion.cpp` reports |
 | `Intel OpenVINO` | Core Ultra 7 155H (laptop CPU/iGPU) | INT4/FP16, 4s | — | `~30 s` | OpenVINO / AI Playground |

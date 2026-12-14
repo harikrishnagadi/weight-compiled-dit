@@ -28,8 +28,8 @@ import time
 import numpy as np
 import torch
 
-SRC_DEFAULT = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b/transformer/diffusion_pytorch_model.safetensors"
-OUT_DEFAULT = "/Volumes/SSD/cpugen/webui/flux_klein_4b_dit.nf4"
+SRC_DEFAULT = os.environ.get("FLUX2_SAFETENSORS", "./flux-klein-4b/transformer/diffusion_pytorch_model.safetensors")
+OUT_DEFAULT = os.environ.get("FLUX2_NF4_OUT", "./flux_klein_4b_dit.nf4")
 GROUP_SIZE = 64
 SKIP_SUBSTR = ("embedder", "modulation", "norm_out", "proj_out", "time_text_embed", "norm_q", "norm_k", "norm_added")
 

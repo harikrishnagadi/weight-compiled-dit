@@ -15,9 +15,9 @@ import re
 import subprocess
 import time
 
-WEB_DIR = "/Volumes/SSD/cpugen/webui"
+WEB_DIR = os.environ.get("IRIS_WEB_DIR", ".")
 IRIS_BIN = os.path.join(WEB_DIR, "iris_compiled")
-MODEL_DIR = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b"
+MODEL_DIR = os.environ.get("FLUX2_MODEL_DIR", "./flux-klein-4b")
 LR_BIN = os.path.join(WEB_DIR, "flux_klein_4b_compiled_lr.bin")
 SQ8_BIN = os.path.join(WEB_DIR, "flux_klein_4b_dit.sq8")
 NF4_BIN = os.path.join(WEB_DIR, "flux_klein_4b_dit.nf4")
@@ -114,8 +114,8 @@ CONFIGS = {
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--prompts", default="/Volumes/SSD/cpugen/weight-compiled-dit/benchmarks/prompts.json")
-    ap.add_argument("--out-root", default="/Volumes/SSD/cpugen/weight-compiled-dit/benchmarks/results_flux2_512")
+    ap.add_argument("--prompts", default=str(Path(__file__).resolve().parent / "prompts.json"))
+    ap.add_argument("--out-root", default=str(Path(__file__).resolve().parent / "results_flux2_512"))
     ap.add_argument("--res", type=int, default=512)
     ap.add_argument("--limit-per-cat", type=int, default=2)
     ap.add_argument("--configs", nargs="+", default=["ref_int8_dense", "int8_tierA", "int8_tierB", "int8_tierC", "int8_lr_win_neg", "sq4_4bit_ablation"])

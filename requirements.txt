@@ -1,0 +1,23 @@
+# Reproducible Python dependencies for semantic_ralu/ (GPU paper benchmarks)
+# Verified on CUDA 12.x (A100-80GB / H100-80GB, Python 3.10-3.12)
+torch>=2.4.0,<2.7.0
+torchvision>=0.19.0
+diffusers>=0.32.0
+transformers>=4.48.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+huggingface_hub>=0.26.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+Pillow>=10.0.0
+open-clip-torch>=2.29.0
+torchmetrics>=1.4.0
+torch-fidelity>=0.3.0
+timm>=1.0.0
+fairscale>=0.4.13
+piq>=0.8.0
+image-reward>=1.5
+matplotlib>=3.9.0

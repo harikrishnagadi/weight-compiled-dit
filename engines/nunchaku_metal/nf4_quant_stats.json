@@ -1,5 +1,5 @@
 {
-  "out_path": "/Volumes/SSD/cpugen/webui/flux_klein_4b_dit.nf4",
+  "out_path": "./flux_klein_4b_dit.nf4",
   "size_gb": 2.053,
   "rank": 32,
   "group_size": 64,

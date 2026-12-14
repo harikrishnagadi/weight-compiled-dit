@@ -77,13 +77,28 @@ class Flux2ReviewerProofPipe(Flux2MultiStageSemanticJiT):
         if not self.use_semantic_jit:
             return var_imp
 
+        # Skip semantic routing ONLY on final-to-dense transitions (next_density == 1.0, all remaining tokens activated)
+        cur_step = self._attn_collector.cond_step_counter
+        if cur_step in getattr(self, "final_dense_transition_steps", set()):
+            self.noop_dense_skips = getattr(self, "noop_dense_skips", 0) + 1
+            return var_imp
+
         attn = self._attn_collector.last_attn
         if attn is None or attn.shape[0] != len(active_indices):
-            return var_imp
+            self.semantic_fallbacks += 1
+            raise RuntimeError(
+                f"Semantic attention hook missed transition in Flux2ReviewerProofPipe! "
+                f"cond_step={cur_step}, "
+                f"transition_steps={sorted(self.transition_cond_steps)}, "
+                f"attn_shape={None if attn is None else tuple(attn.shape)}, "
+                f"active_len={len(active_indices)}"
+            )
+        self.semantic_hits += 1
 
         from run_paper_ablations_flux2 import compute_ablation_saliency
 
-        s_active = compute_ablation_saliency(attn, tok_agg="max", gamma=self.entropy_gamma).to(
+        tok_agg = getattr(self, "_tok_agg_override", "max")
+        s_active = compute_ablation_saliency(attn, tok_agg=tok_agg, gamma=self.entropy_gamma).to(
             device=y_full.device, dtype=y_full.dtype
         )
         N_packed = H_packed * W_packed
@@ -116,7 +131,12 @@ def evaluate_5_metrics(out_root: Path, prompts: list, configs: list, dataset_nam
 
     hps_model, _, hps_prep = open_clip.create_model_and_transforms("ViT-H-14", pretrained=None)
     sd = torch.load(hf_hub_download("xswu/HPSv2", "HPS_v2.1_compressed.pt"), map_location="cpu", weights_only=False)
-    hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    incompat = hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    allowed_missing = {"positional_embedding"}  # none expected; fail on unexpected real weights
+    real_missing = [k for k in incompat.missing_keys if k not in allowed_missing]
+    real_unexp = [k for k in incompat.unexpected_keys if not k.endswith("position_ids")]
+    if real_missing or real_unexp:
+        raise RuntimeError(f"HPSv2.1 state_dict mismatch: missing={real_missing}, unexpected={real_unexp}")
     hps_model = hps_model.to(device).eval()
     hps_tok = open_clip.get_tokenizer("ViT-H-14")
 

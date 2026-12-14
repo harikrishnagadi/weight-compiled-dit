@@ -1,0 +1,171 @@
+{
+  "ground_truth_source": "dense_28s_mask2former_noncircular",
+  "split": "disjoint_geneval_val_tail",
+  "n_total": 50,
+  "n_valid_exact": 47,
+  "mass_breakdown_per_block": {
+    "L0": {
+      "fg_prompt_pct": 2.59,
+      "bg_prompt_pct": 2.53,
+      "fg_bg_prompt_ratio": 1.02,
+      "fg_pad_pct": 26.33,
+      "bg_pad_pct": 29.47,
+      "fg_img_pct": 71.07,
+      "bg_img_pct": 68.0,
+      "fg_prompt_hmax_pct": 24.69,
+      "bg_prompt_hmax_pct": 22.3,
+      "head_gini": 0.693
+    },
+    "L1": {
+      "fg_prompt_pct": 11.08,
+      "bg_prompt_pct": 7.85,
+      "fg_bg_prompt_ratio": 1.41,
+      "fg_pad_pct": 24.72,
+      "bg_pad_pct": 24.21,
+      "fg_img_pct": 64.2,
+      "bg_img_pct": 67.94,
+      "fg_prompt_hmax_pct": 58.48,
+      "bg_prompt_hmax_pct": 41.13,
+      "head_gini": 0.638
+    },
+    "L2": {
+      "fg_prompt_pct": 6.01,
+      "bg_prompt_pct": 5.03,
+      "fg_bg_prompt_ratio": 1.19,
+      "fg_pad_pct": 16.92,
+      "bg_pad_pct": 20.53,
+      "fg_img_pct": 77.07,
+      "bg_img_pct": 74.44,
+      "fg_prompt_hmax_pct": 69.04,
+      "bg_prompt_hmax_pct": 53.67,
+      "head_gini": 0.874
+    },
+    "L3": {
+      "fg_prompt_pct": 1.9,
+      "bg_prompt_pct": 1.96,
+      "fg_bg_prompt_ratio": 0.97,
+      "fg_pad_pct": 22.6,
+      "bg_pad_pct": 25.98,
+      "fg_img_pct": 75.5,
+      "bg_img_pct": 72.06,
+      "fg_prompt_hmax_pct": 32.13,
+      "bg_prompt_hmax_pct": 30.56,
+      "head_gini": 0.767
+    },
+    "L4": {
+      "fg_prompt_pct": 9.21,
+      "bg_prompt_pct": 6.4,
+      "fg_bg_prompt_ratio": 1.44,
+      "fg_pad_pct": 22.19,
+      "bg_pad_pct": 25.15,
+      "fg_img_pct": 68.6,
+      "bg_img_pct": 68.45,
+      "fg_prompt_hmax_pct": 71.76,
+      "bg_prompt_hmax_pct": 45.82,
+      "head_gini": 0.751
+    }
+  },
+  "routing_auroc_noncircular": {
+    "jit_zero": {
+      "auroc": 0.4602,
+      "recall_at_20pct": 0.2379,
+      "fg_bg_ratio": 0.85
+    },
+    "jit_rep": {
+      "auroc": 0.4698,
+      "recall_at_20pct": 0.2432,
+      "fg_bg_ratio": 0.838
+    },
+    "text_only_sum": {
+      "auroc": 0.6344,
+      "recall_at_20pct": 0.3766,
+      "fg_bg_ratio": 1.219
+    },
+    "native_joint_sum_hmean": {
+      "auroc": 0.7227,
+      "recall_at_20pct": 0.4226,
+      "fg_bg_ratio": 1.439
+    },
+    "native_joint_sum_hmax": {
+      "auroc": 0.7476,
+      "recall_at_20pct": 0.4477,
+      "fg_bg_ratio": 1.524
+    },
+    "concept_attn_raw": {
+      "auroc": 0.5427,
+      "recall_at_20pct": 0.2898,
+      "fg_bg_ratio": 1.073
+    },
+    "concept_attn_cos": {
+      "auroc": 0.6027,
+      "recall_at_20pct": 0.3222,
+      "fg_bg_ratio": 1.122
+    },
+    "joint_hmean_entropy": {
+      "auroc": 0.7251,
+      "recall_at_20pct": 0.4261,
+      "fg_bg_ratio": 1.827
+    },
+    "joint_hmax_entropy": {
+      "auroc": 0.7044,
+      "recall_at_20pct": 0.4045,
+      "fg_bg_ratio": 1.845
+    },
+    "ours_fused_hmean": {
+      "auroc": 0.6914,
+      "recall_at_20pct": 0.4163,
+      "fg_bg_ratio": 1.37
+    },
+    "ours_fused_hmax": {
+      "auroc": 0.6685,
+      "recall_at_20pct": 0.3975,
+      "fg_bg_ratio": 1.338
+    }
+  },
+  "paired_auroc_tests": {
+    "joint_hmean_entropy_vs_joint_hmax_entropy": {
+      "delta": 0.0207,
+      "p_2sided": 0.06602796688474655
+    },
+    "ours_fused_hmean_vs_ours_fused_hmax": {
+      "delta": 0.0229,
+      "p_2sided": 0.03297681788011175
+    },
+    "joint_hmean_entropy_vs_native_joint_sum_hmean": {
+      "delta": 0.0024,
+      "p_2sided": 0.8957551532349726
+    },
+    "joint_hmax_entropy_vs_native_joint_sum_hmax": {
+      "delta": -0.0432,
+      "p_2sided": 0.009382594228640073
+    },
+    "joint_hmean_entropy_vs_concept_attn_raw": {
+      "delta": 0.1824,
+      "p_2sided": 4.976261891442846e-08
+    },
+    "joint_hmean_entropy_vs_concept_attn_cos": {
+      "delta": 0.1224,
+      "p_2sided": 1.4984760809966247e-05
+    },
+    "ours_fused_hmax_vs_jit_rep": {
+      "delta": 0.1987,
+      "p_2sided": 7.074163477227557e-11
+    },
+    "ours_fused_hmean_vs_jit_rep": {
+      "delta": 0.2216,
+      "p_2sided": 9.947598300641403e-13
+    }
+  },
+  "stop_vs_content_cj": {
+    "hmax": {
+      "stop_mean": 0.0007,
+      "content_mean": 0.0051,
+      "ratio": 7.72
+    },
+    "hmean": {
+      "stop_mean": 0.0004,
+      "content_mean": 0.0029,
+      "ratio": 7.75
+    }
+  }
+}

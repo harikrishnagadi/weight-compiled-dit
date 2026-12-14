@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Offline Model-Specific Weight Compiler for FLUX.2-klein-4B.
-Produces /Volumes/SSD/cpugen/webui/flux_klein_4b_compiled_lr.bin:
+Produces ./flux_klein_4b_compiled_lr.bin (or $IRIS_OUT_DIR):
   - Depth-adaptive low-rank factorization of W_in [27648, 3072] for all 20 single blocks:
       * Anchor blocks (0..5, 11..18): rank = 1536
       * Trough + tail blocks (6..10, 19): rank = 1024
@@ -23,11 +23,11 @@ Binary format (little-endian):
 import os, struct, json, time
 import numpy as np
 
-WEIGHTS = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b/transformer/diffusion_pytorch_model.safetensors"
-OUT_DIR = "/Volumes/SSD/cpugen/webui"
+WEIGHTS = os.environ.get("FLUX2_SAFETENSORS", "./flux-klein-4b/transformer/diffusion_pytorch_model.safetensors")
+OUT_DIR = os.environ.get("IRIS_OUT_DIR", ".")
 OUT_BIN = os.path.join(OUT_DIR, "flux_klein_4b_compiled_lr.bin")
 OUT_NORMS = os.path.join(OUT_DIR, "wdown_norms_20x9216.f32")
-U512_PATH = "/Users/harikrishnagadi/.gemini/antigravity/brain/8b1143d4-9fcb-4206-8cae-3ecadaf0025b/scratch/u512_sgl19.f32"
+U512_PATH = os.environ.get("U512_SGL19_PATH", "./scratch/u512_sgl19.f32")
 
 
 def f32_to_bf16_u16(arr):

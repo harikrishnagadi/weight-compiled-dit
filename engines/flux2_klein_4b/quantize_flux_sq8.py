@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fast Streaming Group-64 Symmetric INT8 Exporter for FLUX.2-klein-4B DiT.
-Writes /Volumes/SSD/cpugen/webui/flux_klein_4b_dit.sq8 (~3.79 GB, >45 dB vs BF16, zero SVD needed!).
+Writes ./flux_klein_4b_dit.sq8 (or $IRIS_SQ8_OUT) (~3.79 GB, >45 dB vs BF16, zero SVD needed!).
 
 Binary format ("SQ8\x01", mirrors SQ4\x01):
   Header: magic[4] = "SQ8\x01", num_layers: uint32
@@ -20,8 +20,8 @@ Binary format ("SQ8\x01", mirrors SQ4\x01):
 import json, os, struct, time
 import numpy as np
 
-SRC = "/Volumes/SSD/cpugen/iris.c/flux-klein-4b/transformer/diffusion_pytorch_model.safetensors"
-OUT = "/Volumes/SSD/cpugen/webui/flux_klein_4b_dit.sq8"
+SRC = os.environ.get("FLUX2_SAFETENSORS", "./flux-klein-4b/transformer/diffusion_pytorch_model.safetensors")
+OUT = os.environ.get("IRIS_SQ8_OUT", "./flux_klein_4b_dit.sq8")
 GROUP_SIZE = 64
 
 SKIP_SUBSTR = ("embedder", "modulation", "norm_out", "proj_out", "time_text_embed", "norm_q", "norm_k", "norm_added")

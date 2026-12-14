@@ -1,5 +1,9 @@
 # Weight- & Anatomy-Compiled DiT Inference
 
+> **Repository Structure Note:** This repository houses two distinct tracks:
+> - **GPU Spatial Token Routing Paper (`paper/` & `semantic_ralu/`):** Training-free Joint-MMDiT Semantic Token Routing for high-sparsity spatial DiT acceleration. See [`semantic_ralu/REPRODUCE.md`](semantic_ralu/REPRODUCE.md) for pinned commits, checkpoint IDs, and exact reproduction commands.
+> - **Apple Silicon / Edge Systems Track (`engines/`, `analyzer/`, `benchmarks/`, `docs/`):** Per-model spectral profiling, activation-residual anatomy discovery, and M2 CPU/Metal inference kernels (separate from the paper in `paper/`).
+
 **Per-model spectral weight profiling, activation-residual anatomy discovery, and orthogonal Temporal × Depth acceleration for Diffusion Transformers on consumer edge hardware (Apple Silicon M2, 16 GB unified memory).**
 
 > **Core Systems Thesis:** Generic training-free DiT accelerators (uniform temporal caches, naive step cuts, or uniform 4-bit quantization) ignore the **internal depth geometry** of a specific checkpoint. Profiling each model's weight singular-value spectrum and layer × timestep residual stability automatically compiles a per-model execution schedule—delivering **Pareto-dominant `1.6×–3.1×` speedups** with **34–36% lower perceptual/facial error** than SOTA baselines at matched latency.

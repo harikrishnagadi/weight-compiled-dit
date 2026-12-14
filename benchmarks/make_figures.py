@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = "/Volumes/SSD/cpugen/weight-compiled-dit"
+ROOT = str(Path(__file__).resolve().parent.parent)
 ASSETS = os.path.join(ROOT, "assets")
 os.makedirs(ASSETS, exist_ok=True)
 

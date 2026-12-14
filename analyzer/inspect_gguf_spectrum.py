@@ -7,7 +7,8 @@ import json, struct, time
 import numpy as np
 import torch
 
-GGUF_PATH = "/Volumes/SSD/cpugen/webui/models/ideogram46/ideogram_4.6-Q4_K_M.gguf"
+import os
+GGUF_PATH = os.environ.get("IDEOGRAM_GGUF_PATH", "./models/ideogram_4.6-Q4_K_M.gguf")
 QK_K = 256
 BLOCK_Q4_K_BYTES = 144
 
@@ -131,6 +132,6 @@ with open(GGUF_PATH, "rb") as f:
         def fmt(d): return f"{d['e512']*100:4.1f}%/{d['e1024']*100:4.1f}% (PR={d['pr_rank']:5.0f})"
         print(f"L{l:02d}   | {fmt(row['attention.o']):>22s} | {fmt(row['feed_forward.w1']):>22s} | {fmt(row['feed_forward.w2']):>22s} | {fmt(row['feed_forward.w3']):>22s}", flush=True)
 
-with open("/Volumes/SSD/cpugen/weight-compiled-dit/scratch/ideogram46_spectrum.json", "w") as out:
+with open(os.environ.get("SPECTRUM_OUT", "./scratch/ideogram46_spectrum.json"), "w") as out:
     json.dump(results, out, indent=2)
 print(f"\nDone in {time.time()-t0:.1f}s")

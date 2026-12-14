@@ -205,13 +205,24 @@ class Flux1ProofJiTPipe(FluxPipeline_JiT):
         var_imp = self._compute_variance_map(y_full, velocity_full, H_packed, W_packed)
         if not self.use_semantic_jit:
             return var_imp
+        # Skip semantic routing ONLY when the transition activates all remaining tokens (next_density == 1.0)
+        cur_step = self._collector._step_counter - 1
+        if cur_step not in self._collector.collect_steps:
+            # Verify this is genuinely the final dense-fill transition, not a missed sparse transition
+            expected_dense_steps = {
+                s - 1 for s, dens in zip(self.params["stage_steps"][:-1], self.params["sparsity_ratios"][1:]) if dens >= 0.999
+            }
+            if cur_step in expected_dense_steps:
+                return var_imp
+            raise RuntimeError(
+                f"FLUX.1 Joint JiT unexpected non-collected transition at step={cur_step}! "
+                f"collect_steps={sorted(self._collector.collect_steps)}, expected_dense={sorted(expected_dense_steps)}"
+            )
         attn = self._collector.last_attn
         if attn is None or attn.shape[0] != len(active_indices):
-            if len(active_indices) <= 2200:
-                raise AssertionError(
-                    f"FLUX.1 Joint JiT hook missed transition! attn={None if attn is None else attn.shape}, active={len(active_indices)}"
-                )
-            return var_imp
+            raise RuntimeError(
+                f"FLUX.1 Joint JiT hook missed transition! step={cur_step}, attn={None if attn is None else tuple(attn.shape)}, active={len(active_indices)}"
+            )
 
         s_active = compute_joint_mmdit_saliency(attn, gamma=self.entropy_gamma).to(
             device=y_full.device, dtype=y_full.dtype
@@ -246,7 +257,11 @@ def evaluate_flux1_5metrics(out_root: Path, prompts: list, configs: list):
 
     hps_model, _, hps_prep = open_clip.create_model_and_transforms("ViT-H-14", pretrained=None)
     sd = torch.load(hf_hub_download("xswu/HPSv2", "HPS_v2.1_compressed.pt"), map_location="cpu", weights_only=False)
-    hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    incompat = hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    real_missing = list(incompat.missing_keys)
+    real_unexp = [k for k in incompat.unexpected_keys if not k.endswith("position_ids")]
+    if real_missing or real_unexp:
+        raise RuntimeError(f"HPSv2.1 state_dict mismatch: missing={real_missing}, unexpected={real_unexp}")
     hps_model = hps_model.to(device).eval()
     hps_tok = open_clip.get_tokenizer("ViT-H-14")
 

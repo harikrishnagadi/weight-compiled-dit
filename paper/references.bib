@@ -1,17 +1,73 @@
 @article{sun2026jit,
-  title={{Just-in-Time}: Adaptive Spatial Token Densification for Training-Free Diffusion Transformer Acceleration},
-  author={Sun, Wenhao and others},
+  title={{Just-in-Time}: Training-Free Spatial Acceleration for Diffusion Transformers},
+  author={Sun, Wenhao and Li, Ji and Liu, Zhaoqiang},
   journal={arXiv preprint arXiv:2603.10744},
-  year={2026},
-  note={CVPR 2026}
+  year={2026}
 }
 
-@inproceedings{jeong2026ralu,
-  title={{RALU}: Region-Adaptive Latent Upsampling for Training-Free Acceleration of Diffusion Transformers},
-  author={Jeong, Seonghyeon and others},
+@article{jeong2025ralu,
+  title={Training-free Mixed-Resolution Latent Upsampling for Spatially Accelerated Diffusion Transformers},
+  author={Jeong, Wongi and Lee, Kyungryeol and Seo, Hoigi and Chun, Se Young},
+  journal={arXiv preprint arXiv:2507.08422},
+  year={2025}
+}
+
+@inproceedings{helbling2025conceptattention,
+  title={{ConceptAttention}: Diffusion Transformers Learn Highly Interpretable Features},
+  author={Helbling, Alec and Meral, Tuna Han Salih and Hoover, Benjamin and Yanardag, Pinar and Chau, Duen Horng},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2025}
+}
+
+@article{liu2025ras,
+  title={Region-Adaptive Sampling for Diffusion Transformers},
+  author={Liu, Ziming and Yang, Yifan and Zhang, Chengruidong and Zhang, Yiqi and Qiu, Lili and You, Yang and Yang, Yuqing},
+  journal={arXiv preprint arXiv:2502.10389},
+  year={2025}
+}
+
+@article{tian2025bottleneck,
+  title={Training-free Diffusion Acceleration with Bottleneck Sampling},
+  author={Tian, Ye and Xia, Xin and Ren, Yuxi and Lin, Shanchuan and Wang, Xing and Xiao, Xuefeng and Tong, Yunhai and Yang, Ling and Cui, Bin},
+  journal={arXiv preprint arXiv:2503.18940},
+  year={2025}
+}
+
+@inproceedings{wang2024atedm,
+  title={Attention-Driven Training-Free Efficiency Enhancement of Diffusion Models},
+  author={Wang, Hongjie and Liu, Difan and Kang, Yan and Li, Yijun and Lin, Zhe and Jha, Niraj K and Liu, Yuchen},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year={2026},
-  note={Highlight}
+  year={2024}
+}
+
+@article{zhang2024dato,
+  title={Token Pruning for Caching Better: 9 Times Acceleration on Stable Diffusion for Free},
+  author={Zhang, Evelyn and Xiao, Bang and Tang, Jiayi and Ma, Qianli and Zou, Chang and Ning, Xuefei and Hu, Xuming and Zhang, Linfeng},
+  journal={arXiv preprint arXiv:2501.00375},
+  year={2024}
+}
+
+@inproceedings{lu2025toma,
+  title={{ToMA}: Token Merge with Attention for Diffusion Models},
+  author={Lu, Wenbo and Zheng, Shaoyi and Xia, Yuxuan and Wan, Shenji},
+  booktitle={International Conference on Machine Learning (ICML)},
+  year={2025}
+}
+
+@inproceedings{tang2023daam,
+  title={What the {DAAM}: Interpreting Stable Diffusion Using Cross Attention},
+  author={Tang, Raphael and Liu, Linqing and Pandey, Akshat and Jiang, Zhiying and Yang, Gefei and Kumar, Karun and Stenetorp, Pontus and Lin, Jimmy and Ture, Ferhan},
+  booktitle={Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year={2023}
+}
+
+@article{chefer2023attend,
+  title={Attend-and-Excite: Attention-Based Semantic Guidance for Text-to-Image Diffusion Models},
+  author={Chefer, Hila and Alaluf, Yuval and Vinker, Yael and Wolf, Lior and Cohen-Or, Daniel},
+  journal={ACM Transactions on Graphics (TOG)},
+  volume={42},
+  number={4},
+  year={2023}
 }
 
 @inproceedings{esser2024sd3,
@@ -35,14 +91,6 @@
   howpublished={\url{https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B}}
 }
 
-@inproceedings{peebles2023dit,
-  title={Scalable Diffusion Models with Transformers},
-  author={Peebles, William and Xie, Saining},
-  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
-  pages={4195--4205},
-  year={2023}
-}
-
 @inproceedings{liu2025teacache,
   title={Timestep Embedding Tells: It's Time to Cache for Video Diffusion Model},
   author={Liu, Feng and Zhang, Shiwei and Wang, Xiaofeng and Wei, Yujie and Qiu, Haonan and Zhao, Yuzhong and Zhang, Yingya and Ye, Qixiang and Wan, Fang},
@@ -57,10 +105,10 @@
   year={2025}
 }
 
-@article{zou2025toca,
+@inproceedings{zou2025toca,
   title={Accelerating Diffusion Transformers with Token-wise Feature Caching},
   author={Zou, Chang and Liu, Xuyang and Liu, Ting and Huang, Siteng and Zhang, Linfeng},
-  journal={International Conference on Learning Representations (ICLR)},
+  booktitle={International Conference on Learning Representations (ICLR)},
   year={2025}
 }
 
@@ -83,13 +131,6 @@
   author={Huang, Kaiyi and Sun, Kaiyue and Xie, Enze and Li, Zhenguo and Liu, Xihui},
   booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
   year={2023}
-}
-
-@inproceedings{saharia2022imagen,
-  title={Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding},
-  author={Saharia, Chitwan and Chan, William and Saxena, Saurabh and Li, Lala and Whang, Jay and Denton, Emily and Ghasemipour, Seyed Kamyar Seyed and Ayan, Burcu Karagol and Mahdavi, S Sara and Lopes, Rapha Gontijo and Salimans, Tim and Ho, Jonathan and Fleet, David J and Norouzi, Mohammad},
-  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  year={2022}
 }
 
 @inproceedings{xu2023imagereward,

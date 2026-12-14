@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from PIL import Image
-from scipy.stats import wilcoxon
+from scipy.stats import binomtest, wilcoxon
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_paper_jit_official_benchmarks import OfficialGenEvalScorer
@@ -83,7 +83,11 @@ def evaluate_dir_batched(out_root: Path, n_prompts: int, configs: list, dense_na
     clip_iqa = CLIPImageQualityAssessment(prompts=("quality",)).to(device)
     hps_model, _, hps_prep = open_clip.create_model_and_transforms("ViT-H-14", pretrained=None)
     sd = torch.load(hf_hub_download("xswu/HPSv2", "HPS_v2.1_compressed.pt"), map_location="cpu", weights_only=False)
-    hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    incompat = hps_model.load_state_dict(sd.get("state_dict", sd), strict=False)
+    real_missing = list(incompat.missing_keys)
+    real_unexp = [k for k in incompat.unexpected_keys if not k.endswith("position_ids")]
+    if real_missing or real_unexp:
+        raise RuntimeError(f"HPSv2.1 state_dict mismatch: missing={real_missing}, unexpected={real_unexp}")
     hps_model = hps_model.to(device).eval()
     hps_tok = open_clip.get_tokenizer("ViT-H-14")
 
@@ -110,8 +114,8 @@ def evaluate_dir_batched(out_root: Path, n_prompts: int, configs: list, dense_na
             for st in range(0, len(imgs), batch_size):
                 b_imgs = imgs[st : st + batch_size]
                 b_txts = ptxts[st : st + batch_size]
-                # CLIP-IQA (resize to 512 if 1024 to keep batch super fast and memory light, identical CLIP 224 internal resize)
-                t_iqa = torch.stack([pil_to_tensor(im.resize((512, 512), Image.BICUBIC)).float() / 255.0 for im in b_imgs]).to(device)
+                # CLIP-IQA at native image resolution (consistent across all tables)
+                t_iqa = torch.stack([pil_to_tensor(im).float() / 255.0 for im in b_imgs]).to(device)
                 sc_iqa = clip_iqa(t_iqa)
                 if sc_iqa.ndim == 0:
                     iqas.append(float(sc_iqa.item()))
@@ -164,7 +168,7 @@ def evaluate_dir_batched(out_root: Path, n_prompts: int, configs: list, dense_na
         }
         print(f"  Scored [{cname:22s}] N={len(rows):3d} | t={avg_s:5.2f}s | IQA={summary[cname]['clip_iqa']:.4f} | IR={summary[cname]['imagereward']:+.4f} | HPS={summary[cname]['hpsv21']:.4f} | Pick={summary[cname]['pick']:.4f} | GE={summary[cname]['geneval_overall']:.4f}", flush=True)
 
-    # FID vs dense
+    # FID & unbiased KID vs dense
     if dense_name and (out_root / dense_name).exists():
         import torch_fidelity
         for cname in configs:
@@ -172,12 +176,15 @@ def evaluate_dir_batched(out_root: Path, n_prompts: int, configs: list, dense_na
                 continue
             if cname == dense_name:
                 summary[cname]["fid_vs_dense"] = 0.0
+                summary[cname]["kid_vs_dense"] = 0.0
                 continue
+            kid_sub = min(50, summary[cname]["n"], summary[dense_name]["n"])
             m = torch_fidelity.calculate_metrics(
                 input1=str(out_root / cname), input2=str(out_root / dense_name),
-                cuda=True, fid=True, verbose=False,
+                cuda=True, fid=True, kid=True, kid_subset_size=kid_sub, verbose=False,
             )
             summary[cname]["fid_vs_dense"] = round(float(m["frechet_inception_distance"]), 2)
+            summary[cname]["kid_vs_dense"] = round(float(m["kernel_inception_distance_mean"]), 5)
 
     print("\n" + "=" * 126)
     print(f"{title:26s} | {'N':>3s} | {'Time':>6s} | {'CLIP-IQA↑':>9s} | {'ImgRew↑':>8s} | {'HPSv2.1↑':>8s} | {'Pick↑':>7s} | {'GenEval↑':>8s} | {'FID↓':>6s}")
@@ -191,19 +198,39 @@ def evaluate_dir_batched(out_root: Path, n_prompts: int, configs: list, dense_na
     print("=" * 126)
 
     pvals = {}
+    rng = np.random.default_rng(42)
     for base, ours in pairs:
         if base in summary and ours in summary:
             bmap = {r["id"]: r for r in summary[base]["per_image"]}
             omap = {r["id"]: r for r in summary[ours]["per_image"]}
-            print(f"\n--- 2-sided Wilcoxon: {ours} vs {base} (N={len(bmap)}) ---")
+            print(f"\n--- Paired Tests (Wilcoxon / Exact McNemar + 95% Bootstrap CI): {ours} vs {base} (N={len(bmap)}) ---")
             pair_p = {}
             for m in ["clip_iqa", "imagereward", "hpsv21", "pick", "geneval_ok"]:
-                b = [bmap[k][m] for k in bmap if k in omap]
-                o = [omap[k][m] for k in bmap if k in omap]
-                nz = [oi - bi for oi, bi in zip(o, b) if abs(oi - bi) > 1e-12]
-                p2 = float(wilcoxon(nz).pvalue) if len(nz) >= 5 else 1.0
-                pair_p[m] = {"jit": round(float(np.mean(b)), 4), "ours": round(float(np.mean(o)), 4), "delta": round(float(np.mean(o)-np.mean(b)), 4), "p_2sided": p2}
-                print(f"  {m:11s}: {np.mean(b):.4f} -> {np.mean(o):.4f} (Δ={np.mean(o)-np.mean(b):+.4f}, p={p2:.3e})")
+                b = np.array([bmap[k][m] for k in bmap if k in omap], dtype=np.float64)
+                o = np.array([omap[k][m] for k in bmap if k in omap], dtype=np.float64)
+                diffs = o - b
+                # 10,000-resample paired bootstrap 95% CI
+                idx_boot = rng.integers(0, len(diffs), size=(10000, len(diffs)))
+                boot_means = diffs[idx_boot].mean(axis=1)
+                ci_lo, ci_hi = float(np.percentile(boot_means, 2.5)), float(np.percentile(boot_means, 97.5))
+                if m == "geneval_ok":
+                    n10 = int(np.sum((o > 0.5) & (b <= 0.5)))
+                    n01 = int(np.sum((o <= 0.5) & (b > 0.5)))
+                    p2 = float(binomtest(min(n10, n01), n10 + n01, 0.5).pvalue) if (n10 + n01) > 0 else 1.0
+                    test_name = "mcnemar_exact"
+                else:
+                    nz = diffs[np.abs(diffs) > 1e-12]
+                    p2 = float(wilcoxon(nz).pvalue) if len(nz) >= 5 else 1.0
+                    test_name = "wilcoxon_2sided"
+                pair_p[m] = {
+                    "jit": round(float(b.mean()), 4),
+                    "ours": round(float(o.mean()), 4),
+                    "delta": round(float(diffs.mean()), 4),
+                    "ci95": [round(ci_lo, 4), round(ci_hi, 4)],
+                    "test": test_name,
+                    "p_2sided": p2,
+                }
+                print(f"  {m:11s}: {b.mean():.4f} -> {o.mean():.4f} (Δ={diffs.mean():+.4f}, 95%CI=[{ci_lo:+.4f},{ci_hi:+.4f}], {test_name} p={p2:.3e})")
             pvals[f"{ours}_vs_{base}"] = pair_p
 
     res = {"title": title, "n_prompts": n_prompts, "summary": summary, "wilcoxon": pvals}
