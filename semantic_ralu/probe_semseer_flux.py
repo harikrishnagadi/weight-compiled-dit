@@ -421,9 +421,14 @@ def run_semseer_flux(
     active_idx = None
     bg_idx = None
     prev_dense_v = None
-    # Select mask on the last warmup dense step before the first sparse step!
+    # Select mask on the last warmup dense step before the first sparse step (and optionally refresh on midpoint dense anchor!)
     first_sparse = min(sparse_steps) if use_sparse else -1
     saliency_step = max([s for s in dense_steps if s < first_sparse], default=-1) if use_sparse else -1
+    saliency_steps = {saliency_step} if saliency_step >= 0 else set()
+    if use_sparse and num_steps >= 10:
+        mid_dense = [s for s in sorted(dense_steps) if s > first_sparse and s < num_steps - 1]
+        if mid_dense:
+            saliency_steps.add(mid_dense[len(mid_dense) // 2])
 
     for i in range(num_steps):
         t_val = timesteps[i].expand(1).to(dtype) / 1000.0
@@ -433,7 +438,11 @@ def run_semseer_flux(
         if i in dense_steps:
             eng.mode = "dense"
             eng.cache_kv = use_sparse
-            eng.collect_saliency = (use_sparse and selector == "semantic" and i == saliency_step)
+            eng.collect_saliency = (use_sparse and selector == "semantic" and i in saliency_steps)
+            if eng.collect_saliency:
+                eng._sal_accum = None
+                eng._sal_count = 0
+                eng.last_saliency = None
             v = pipe.transformer(
                 hidden_states=latents,
                 timestep=t_val,
@@ -448,7 +457,7 @@ def run_semseer_flux(
             eng.cache_kv = False
             taylor.update(None, v, sig)
 
-            if use_sparse and i == saliency_step:
+            if use_sparse and i in saliency_steps:
                 k_act = int(round(N * active_ratio))
                 if selector == "semantic":
                     if eng.last_saliency is None:
@@ -464,7 +473,6 @@ def run_semseer_flux(
                 bg_idx = torch.nonzero(mask, as_tuple=False).squeeze(-1)
                 eng.set_bg_indices(bg_idx)
             elif use_sparse and active_idx is not None:
-                # Re-slice fresh background K, V from the new dense anchor!
                 eng.refresh_bg_kv_from_full()
 
             prev_dense_v = v.detach()
@@ -515,10 +523,9 @@ def main():
         "--configs",
         nargs="+",
         default=[
-            "dense_28s", "dense_8s", "dense_6s",
-            "taylorseer_8s_o1", "taylorseer_8s_o2", "taylorseer_6s_o1",
-            "semseer_kv_3.5x", "ras_var_kv_3.5x",
-            "semseer_kv_4.6x", "ras_var_kv_4.6x",
+            "dense_28s", "dense_12s", "dense_8s", "dense_6s",
+            "teacache_12s_8d", "semseer_kv_12s_o0", "ras_var_kv_12s_o0", "semseer_kv_14s_o0",
+            "teacache_10s_6d", "semseer_kv_10s_o0", "ras_var_kv_10s_o0",
         ],
     )
     args = ap.parse_args()
@@ -563,19 +570,19 @@ def main():
 
     # Config registry: (num_steps, dense_steps, sparse_steps, active_ratio, selector, taylor_order)
     CFG = {
-        "dense_28s":        (28, set(range(28)), set(), 0.0, "none", 1),
-        "dense_8s":         ( 8, set(range( 8)), set(), 0.0, "none", 1),
-        "dense_6s":         ( 6, set(range( 6)), set(), 0.0, "none", 1),
-        # Step-level TaylorSeer (ICCV '25) across 28 steps at matched 8-step & 6-step compute!
-        "taylorseer_8s_o1": (28, {0, 1, 2, 7, 12, 17, 22, 27}, set(), 0.0, "none", 1),
-        "taylorseer_8s_o2": (28, {0, 1, 2, 7, 12, 17, 22, 27}, set(), 0.0, "none", 2),
-        "taylorseer_6s_o1": (28, {0, 1, 2, 10, 18, 26},        set(), 0.0, "none", 1),
-        # SemSeer-KV at ~3.5x (6 dense + 6x30% sparse = 7.8 equivs, 12 FG updates across 28 steps!)
-        "semseer_kv_3.5x":  (28, {0, 1, 2, 10, 18, 26}, {5, 8, 13, 16, 21, 24}, 0.30, "semantic", 1),
-        "ras_var_kv_3.5x":  (28, {0, 1, 2, 10, 18, 26}, {5, 8, 13, 16, 21, 24}, 0.30, "ras_std",  1),
-        # SemSeer-KV at ~4.6x (4 dense + 6x30% sparse = 5.8 equivs, 10 FG updates across 28 steps!)
-        "semseer_kv_4.6x":  (28, {0, 1, 2, 15},         {5, 8, 11, 19, 23, 27}, 0.30, "semantic", 1),
-        "ras_var_kv_4.6x":  (28, {0, 1, 2, 15},         {5, 8, 11, 19, 23, 27}, 0.30, "ras_std",  1),
+        "dense_28s":         (28, set(range(28)), set(), 0.0, "none", 0),
+        "dense_12s":         (12, set(range(12)), set(), 0.0, "none", 0),
+        "dense_8s":          ( 8, set(range( 8)), set(), 0.0, "none", 0),
+        "dense_6s":          ( 6, set(range( 6)), set(), 0.0, "none", 0),
+        # Matched to dense_8s (~7.8-8.0 dense-step equivs, max BG gap <= 2, 0th-order BG reuse + final dense polish!)
+        "teacache_12s_8d":   (12, {0, 1, 2, 4, 6, 8, 10, 11}, set(),                  0.00, "none",     0),
+        "semseer_kv_12s_o0": (12, {0, 1, 3, 6, 9, 11},        {2, 4, 5, 7, 8, 10},    0.30, "semantic", 0),
+        "ras_var_kv_12s_o0": (12, {0, 1, 3, 6, 9, 11},        {2, 4, 5, 7, 8, 10},    0.30, "ras_std",  0),
+        "semseer_kv_14s_o0": (14, {0, 1, 4, 7, 10, 13},       {2, 3, 5, 6, 8, 9, 11, 12}, 0.25, "semantic", 0),
+        # Matched to dense_6s (~6.0-6.25 dense-step equivs, max BG gap <= 2, 0th-order BG reuse + final dense polish!)
+        "teacache_10s_6d":   (10, {0, 1, 3, 5, 7, 9},         set(),                  0.00, "none",     0),
+        "semseer_kv_10s_o0": (10, {0, 1, 4, 7, 9},            {2, 3, 5, 6, 8},        0.25, "semantic", 0),
+        "ras_var_kv_10s_o0": (10, {0, 1, 4, 7, 9},            {2, 3, 5, 6, 8},        0.25, "ras_std",  0),
     }
 
     # Warmup
@@ -611,18 +618,25 @@ def main():
     del pipe, eng, tf, vae, cached
     gc.collect(); torch.cuda.empty_cache()
 
+    import types
+    if "pipeline_flux2_klein_JiT" not in sys.modules:
+        _stub = types.ModuleType("pipeline_flux2_klein_JiT")
+        _stub.Flux2KleinPipeline_JiT = object
+        sys.modules["pipeline_flux2_klein_JiT"] = _stub
     import score_maintrack_fast as smf
     smf.get_stratified_geneval = lambda n: prompts
     evaluate_dir_batched = smf.evaluate_dir_batched
     pairs = [
-        ("dense_8s", "taylorseer_8s_o1"),
-        ("dense_8s", "semseer_kv_3.5x"),
-        ("taylorseer_8s_o1", "semseer_kv_3.5x"),
-        ("ras_var_kv_3.5x", "semseer_kv_3.5x"),
-        ("dense_6s", "taylorseer_6s_o1"),
-        ("dense_6s", "semseer_kv_4.6x"),
-        ("taylorseer_6s_o1", "semseer_kv_4.6x"),
-        ("ras_var_kv_4.6x", "semseer_kv_4.6x"),
+        ("dense_8s", "teacache_12s_8d"),
+        ("dense_8s", "semseer_kv_12s_o0"),
+        ("dense_8s", "semseer_kv_14s_o0"),
+        ("teacache_12s_8d", "semseer_kv_12s_o0"),
+        ("teacache_12s_8d", "semseer_kv_14s_o0"),
+        ("ras_var_kv_12s_o0", "semseer_kv_12s_o0"),
+        ("dense_6s", "teacache_10s_6d"),
+        ("dense_6s", "semseer_kv_10s_o0"),
+        ("teacache_10s_6d", "semseer_kv_10s_o0"),
+        ("ras_var_kv_10s_o0", "semseer_kv_10s_o0"),
     ]
     evaluate_dir_batched(
         out_root=out_root,
@@ -630,8 +644,8 @@ def main():
         configs=args.configs,
         dense_name="dense_28s",
         pairs=pairs,
-        out_json=out_root / f"results_probe_semseer_N{len(prompts)}.json",
-        title=f"SemSeer-KV Zero-JiT Probe [{args.model.split('/')[-1]} BF16 1024px N={len(prompts)}]",
+        out_json=out_root / f"results_probe_semseer_v2_N{len(prompts)}.json",
+        title=f"SemSeer-KV v2 Zero-JiT [{args.model.split('/')[-1]} BF16 1024px N={len(prompts)}]",
         batch_size=8,
     )
 
