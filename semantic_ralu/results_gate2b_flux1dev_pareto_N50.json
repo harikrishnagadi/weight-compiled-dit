@@ -1,0 +1,5785 @@
+{
+  "title": "Gate 2b FLUX.1-dev BF16 1024px (Disjoint Val N=50)",
+  "n_prompts": 50,
+  "summary": {
+    "dense_28s": {
+      "n": 50,
+      "avg_s": 12.106,
+      "clip_iqa": 0.8823,
+      "imagereward": 0.9582,
+      "hpsv21": 30.3476,
+      "pick": 23.2147,
+      "geneval_overall": 0.4931,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.9679,
+          "imagereward": 0.3321,
+          "hpsv21": 30.158,
+          "pick": 22.0318,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.94,
+          "imagereward": 1.207,
+          "hpsv21": 29.8288,
+          "pick": 23.6209,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.7287,
+          "imagereward": 0.5876,
+          "hpsv21": 29.0126,
+          "pick": 24.4192,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.9121,
+          "imagereward": 0.5123,
+          "hpsv21": 33.5527,
+          "pick": 23.6966,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.9536,
+          "imagereward": 0.2971,
+          "hpsv21": 28.7638,
+          "pick": 22.1078,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.947,
+          "imagereward": 0.6574,
+          "hpsv21": 30.3607,
+          "pick": 22.9404,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.9571,
+          "imagereward": 0.8514,
+          "hpsv21": 29.0852,
+          "pick": 23.0147,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.9693,
+          "imagereward": 0.891,
+          "hpsv21": 33.2804,
+          "pick": 23.3321,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.9487,
+          "imagereward": 0.7363,
+          "hpsv21": 28.7111,
+          "pick": 21.3719,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.9794,
+          "imagereward": 1.8201,
+          "hpsv21": 34.3518,
+          "pick": 23.1308,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.9716,
+          "imagereward": 1.7251,
+          "hpsv21": 32.2937,
+          "pick": 23.9945,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.9694,
+          "imagereward": -1.0347,
+          "hpsv21": 28.2408,
+          "pick": 23.7767,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.9133,
+          "imagereward": 0.6273,
+          "hpsv21": 31.4198,
+          "pick": 24.5213,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.7675,
+          "imagereward": 1.3849,
+          "hpsv21": 27.9947,
+          "pick": 23.283,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.916,
+          "imagereward": 1.9,
+          "hpsv21": 29.2302,
+          "pick": 22.5121,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.7601,
+          "imagereward": 1.661,
+          "hpsv21": 32.6089,
+          "pick": 21.8073,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.8963,
+          "imagereward": 1.4531,
+          "hpsv21": 31.8635,
+          "pick": 22.6266,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.9217,
+          "imagereward": -2.0203,
+          "hpsv21": 26.2587,
+          "pick": 20.6793,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.9189,
+          "imagereward": 0.901,
+          "hpsv21": 30.14,
+          "pick": 24.516,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9845,
+          "imagereward": 1.2145,
+          "hpsv21": 36.7482,
+          "pick": 23.796,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.8891,
+          "imagereward": 1.7245,
+          "hpsv21": 32.5288,
+          "pick": 23.6211,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.4735,
+          "imagereward": -0.2109,
+          "hpsv21": 20.3956,
+          "pick": 20.9092,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.8365,
+          "imagereward": 0.4091,
+          "hpsv21": 24.0322,
+          "pick": 21.4631,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.9702,
+          "imagereward": 1.5421,
+          "hpsv21": 30.2788,
+          "pick": 23.8327,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.8695,
+          "imagereward": 1.1679,
+          "hpsv21": 30.1231,
+          "pick": 22.3978,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9942,
+          "imagereward": 1.4921,
+          "hpsv21": 31.1721,
+          "pick": 23.8998,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.9378,
+          "imagereward": 1.131,
+          "hpsv21": 32.5655,
+          "pick": 23.5094,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.8868,
+          "imagereward": 1.8518,
+          "hpsv21": 34.848,
+          "pick": 26.1188,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.6925,
+          "imagereward": 1.5246,
+          "hpsv21": 31.5136,
+          "pick": 25.4879,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.4522,
+          "imagereward": 1.9535,
+          "hpsv21": 33.9165,
+          "pick": 24.2542,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.9346,
+          "imagereward": 1.7844,
+          "hpsv21": 29.8595,
+          "pick": 22.5073,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.9675,
+          "imagereward": 1.4038,
+          "hpsv21": 29.6053,
+          "pick": 22.861,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6987,
+          "imagereward": 1.6032,
+          "hpsv21": 32.9948,
+          "pick": 25.0516,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.941,
+          "imagereward": 1.5871,
+          "hpsv21": 31.1751,
+          "pick": 22.8739,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.8426,
+          "imagereward": -1.3938,
+          "hpsv21": 26.1022,
+          "pick": 21.7732,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.9086,
+          "imagereward": -0.2926,
+          "hpsv21": 29.2457,
+          "pick": 22.6938,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.8593,
+          "imagereward": 0.7398,
+          "hpsv21": 30.5385,
+          "pick": 23.1156,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.9226,
+          "imagereward": 1.2613,
+          "hpsv21": 30.1675,
+          "pick": 23.3163,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.9242,
+          "imagereward": 1.6485,
+          "hpsv21": 30.3033,
+          "pick": 23.556,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8478,
+          "imagereward": 1.5155,
+          "hpsv21": 27.72,
+          "pick": 22.2358,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.8953,
+          "imagereward": 0.8913,
+          "hpsv21": 28.543,
+          "pick": 23.1621,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.8995,
+          "imagereward": -1.8168,
+          "hpsv21": 23.4284,
+          "pick": 21.1933,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.9217,
+          "imagereward": 1.6776,
+          "hpsv21": 32.4846,
+          "pick": 24.0949,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.8691,
+          "imagereward": 0.8473,
+          "hpsv21": 26.3569,
+          "pick": 23.52,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.8308,
+          "imagereward": 1.9091,
+          "hpsv21": 34.6203,
+          "pick": 23.8205,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9596,
+          "imagereward": 1.6349,
+          "hpsv21": 31.3678,
+          "pick": 24.5014,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.9723,
+          "imagereward": 1.6807,
+          "hpsv21": 30.709,
+          "pick": 23.7838,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.6948,
+          "imagereward": 1.7352,
+          "hpsv21": 31.8704,
+          "pick": 23.3064,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.9069,
+          "imagereward": 0.6251,
+          "hpsv21": 36.222,
+          "pick": 24.5011,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.9951,
+          "imagereward": 0.581,
+          "hpsv21": 28.7857,
+          "pick": 22.1936,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 0.0,
+      "kid_vs_dense": 0.0
+    },
+    "dense_8s": {
+      "n": 50,
+      "avg_s": 3.588,
+      "clip_iqa": 0.7477,
+      "imagereward": 0.9629,
+      "hpsv21": 28.7299,
+      "pick": 22.8522,
+      "geneval_overall": 0.5116,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.7565,
+          "imagereward": 0.5416,
+          "hpsv21": 31.2433,
+          "pick": 22.0066,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.9212,
+          "imagereward": 0.8739,
+          "hpsv21": 28.8601,
+          "pick": 23.2907,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.554,
+          "imagereward": 0.8732,
+          "hpsv21": 29.7285,
+          "pick": 24.0105,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.7079,
+          "imagereward": 0.1006,
+          "hpsv21": 30.0001,
+          "pick": 22.3989,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.7561,
+          "imagereward": 0.5546,
+          "hpsv21": 27.9644,
+          "pick": 22.356,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.8299,
+          "imagereward": 1.1037,
+          "hpsv21": 30.0447,
+          "pick": 23.0419,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.8011,
+          "imagereward": 0.8671,
+          "hpsv21": 27.0724,
+          "pick": 23.0716,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.8792,
+          "imagereward": 0.8032,
+          "hpsv21": 30.8296,
+          "pick": 23.3189,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.8266,
+          "imagereward": 0.6773,
+          "hpsv21": 25.0361,
+          "pick": 20.4307,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.9258,
+          "imagereward": 1.8297,
+          "hpsv21": 29.9842,
+          "pick": 22.8529,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.96,
+          "imagereward": 1.8757,
+          "hpsv21": 31.2722,
+          "pick": 23.7644,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.7386,
+          "imagereward": 0.5106,
+          "hpsv21": 28.53,
+          "pick": 24.0718,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.7918,
+          "imagereward": 0.5797,
+          "hpsv21": 28.8704,
+          "pick": 23.052,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.7998,
+          "imagereward": 1.5408,
+          "hpsv21": 27.7842,
+          "pick": 23.4419,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.6828,
+          "imagereward": 1.8568,
+          "hpsv21": 26.6474,
+          "pick": 22.5405,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.5477,
+          "imagereward": 1.588,
+          "hpsv21": 29.2662,
+          "pick": 21.4181,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.7716,
+          "imagereward": 1.4534,
+          "hpsv21": 30.4621,
+          "pick": 22.3874,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.9287,
+          "imagereward": -1.5679,
+          "hpsv21": 28.6825,
+          "pick": 22.0567,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.7173,
+          "imagereward": 1.1031,
+          "hpsv21": 29.5933,
+          "pick": 24.7165,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9816,
+          "imagereward": 1.153,
+          "hpsv21": 35.108,
+          "pick": 23.6547,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.7664,
+          "imagereward": 1.5252,
+          "hpsv21": 27.6507,
+          "pick": 23.0067,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.5045,
+          "imagereward": 0.8299,
+          "hpsv21": 26.8161,
+          "pick": 22.7208,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.7612,
+          "imagereward": 0.7529,
+          "hpsv21": 28.8066,
+          "pick": 22.3381,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.8665,
+          "imagereward": 1.5526,
+          "hpsv21": 29.4586,
+          "pick": 23.2754,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.6083,
+          "imagereward": 0.2337,
+          "hpsv21": 24.6017,
+          "pick": 21.1651,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9277,
+          "imagereward": 1.0561,
+          "hpsv21": 30.5433,
+          "pick": 22.2815,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.9474,
+          "imagereward": 1.3643,
+          "hpsv21": 31.3664,
+          "pick": 23.363,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.5502,
+          "imagereward": 1.7892,
+          "hpsv21": 33.1994,
+          "pick": 25.5628,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.4326,
+          "imagereward": 1.493,
+          "hpsv21": 29.8454,
+          "pick": 25.8584,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.3746,
+          "imagereward": 1.9335,
+          "hpsv21": 31.0467,
+          "pick": 23.5213,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.8829,
+          "imagereward": 1.7368,
+          "hpsv21": 28.7043,
+          "pick": 21.8579,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.8674,
+          "imagereward": 1.1564,
+          "hpsv21": 27.7334,
+          "pick": 21.4201,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.3234,
+          "imagereward": 1.0144,
+          "hpsv21": 28.2528,
+          "pick": 24.1867,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.8142,
+          "imagereward": 0.8961,
+          "hpsv21": 25.5806,
+          "pick": 21.5332,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.8677,
+          "imagereward": 0.323,
+          "hpsv21": 29.8943,
+          "pick": 22.2878,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.6054,
+          "imagereward": -1.5751,
+          "hpsv21": 23.7854,
+          "pick": 22.4437,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.4708,
+          "imagereward": 0.7707,
+          "hpsv21": 28.0116,
+          "pick": 22.9053,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.8751,
+          "imagereward": 0.6008,
+          "hpsv21": 28.0986,
+          "pick": 22.238,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.7502,
+          "imagereward": 1.5606,
+          "hpsv21": 28.4495,
+          "pick": 23.2475,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.844,
+          "imagereward": 1.6606,
+          "hpsv21": 29.9401,
+          "pick": 22.6874,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.8169,
+          "imagereward": 1.4586,
+          "hpsv21": 27.8066,
+          "pick": 22.8863,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.8152,
+          "imagereward": -1.7447,
+          "hpsv21": 23.6127,
+          "pick": 21.349,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.7011,
+          "imagereward": 1.4948,
+          "hpsv21": 26.5379,
+          "pick": 22.6173,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.7325,
+          "imagereward": 0.5615,
+          "hpsv21": 26.0853,
+          "pick": 23.197,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.353,
+          "imagereward": 1.8828,
+          "hpsv21": 30.3703,
+          "pick": 23.138,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9585,
+          "imagereward": 1.8982,
+          "hpsv21": 32.0163,
+          "pick": 24.5317,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.8849,
+          "imagereward": 1.7098,
+          "hpsv21": 26.9084,
+          "pick": 23.1508,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.4316,
+          "imagereward": 1.5261,
+          "hpsv21": 27.6992,
+          "pick": 21.8797,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.8184,
+          "imagereward": 0.4608,
+          "hpsv21": 32.965,
+          "pick": 23.7918,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.9549,
+          "imagereward": -0.0954,
+          "hpsv21": 23.7278,
+          "pick": 20.2826,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 122.52,
+      "kid_vs_dense": -0.00773
+    },
+    "dense_6s": {
+      "n": 50,
+      "avg_s": 2.735,
+      "clip_iqa": 0.5799,
+      "imagereward": 0.7737,
+      "hpsv21": 27.1874,
+      "pick": 22.6132,
+      "geneval_overall": 0.5093,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.6384,
+          "imagereward": 0.4532,
+          "hpsv21": 30.7479,
+          "pick": 22.2339,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.8419,
+          "imagereward": 0.982,
+          "hpsv21": 28.1986,
+          "pick": 23.7092,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.6247,
+          "imagereward": 0.8898,
+          "hpsv21": 29.4919,
+          "pick": 24.2541,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.4771,
+          "imagereward": 0.1628,
+          "hpsv21": 28.6218,
+          "pick": 22.4059,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.6249,
+          "imagereward": 0.6091,
+          "hpsv21": 26.5645,
+          "pick": 21.919,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.7848,
+          "imagereward": 1.0627,
+          "hpsv21": 29.5098,
+          "pick": 22.5784,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.6748,
+          "imagereward": 0.9127,
+          "hpsv21": 26.7968,
+          "pick": 23.4558,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.7382,
+          "imagereward": 0.7593,
+          "hpsv21": 30.0268,
+          "pick": 23.1442,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.6982,
+          "imagereward": 0.4858,
+          "hpsv21": 24.7633,
+          "pick": 20.5371,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.8184,
+          "imagereward": 1.8179,
+          "hpsv21": 29.01,
+          "pick": 22.5469,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.9506,
+          "imagereward": 1.8874,
+          "hpsv21": 30.6435,
+          "pick": 24.0455,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.5301,
+          "imagereward": 0.5132,
+          "hpsv21": 26.4305,
+          "pick": 23.6632,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.6425,
+          "imagereward": 0.076,
+          "hpsv21": 26.9297,
+          "pick": 22.5013,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.568,
+          "imagereward": 1.4554,
+          "hpsv21": 27.4361,
+          "pick": 23.4703,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.5403,
+          "imagereward": 1.9189,
+          "hpsv21": 27.0263,
+          "pick": 22.6241,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.3991,
+          "imagereward": 1.3859,
+          "hpsv21": 27.2232,
+          "pick": 21.4423,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.3027,
+          "imagereward": 1.6024,
+          "hpsv21": 29.4601,
+          "pick": 22.4046,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.9312,
+          "imagereward": -1.724,
+          "hpsv21": 24.7331,
+          "pick": 20.4906,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.3073,
+          "imagereward": 0.8397,
+          "hpsv21": 28.4049,
+          "pick": 24.6079,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9531,
+          "imagereward": 1.1657,
+          "hpsv21": 34.4408,
+          "pick": 23.718,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.7867,
+          "imagereward": 1.5264,
+          "hpsv21": 27.54,
+          "pick": 22.6634,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.3933,
+          "imagereward": 0.3795,
+          "hpsv21": 24.9329,
+          "pick": 22.6362,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.4844,
+          "imagereward": 1.1194,
+          "hpsv21": 28.0563,
+          "pick": 22.0356,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.7501,
+          "imagereward": 1.3731,
+          "hpsv21": 27.7359,
+          "pick": 23.3689,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.6214,
+          "imagereward": 0.7248,
+          "hpsv21": 24.5518,
+          "pick": 20.8001,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.6623,
+          "imagereward": 0.6291,
+          "hpsv21": 28.9966,
+          "pick": 21.8063,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.8642,
+          "imagereward": 1.2605,
+          "hpsv21": 30.6248,
+          "pick": 22.7085,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.4029,
+          "imagereward": 1.583,
+          "hpsv21": 26.3569,
+          "pick": 23.8486,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.379,
+          "imagereward": 1.4573,
+          "hpsv21": 30.1447,
+          "pick": 25.4726,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.189,
+          "imagereward": 1.9373,
+          "hpsv21": 30.3658,
+          "pick": 23.2872,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.8442,
+          "imagereward": 1.7552,
+          "hpsv21": 27.485,
+          "pick": 21.476,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.7289,
+          "imagereward": 1.1521,
+          "hpsv21": 27.3281,
+          "pick": 21.6295,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.3096,
+          "imagereward": 0.8166,
+          "hpsv21": 28.2349,
+          "pick": 23.9528,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.4555,
+          "imagereward": 0.4149,
+          "hpsv21": 21.643,
+          "pick": 20.2128,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.6535,
+          "imagereward": 0.0592,
+          "hpsv21": 29.5005,
+          "pick": 22.9219,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.5292,
+          "imagereward": -1.6172,
+          "hpsv21": 21.7782,
+          "pick": 21.6896,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.2877,
+          "imagereward": 0.1727,
+          "hpsv21": 21.502,
+          "pick": 21.2401,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.2562,
+          "imagereward": -0.1996,
+          "hpsv21": 23.592,
+          "pick": 21.4767,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.4941,
+          "imagereward": 1.4548,
+          "hpsv21": 27.3549,
+          "pick": 23.0682,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8294,
+          "imagereward": 1.6355,
+          "hpsv21": 30.1233,
+          "pick": 22.6492,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.6099,
+          "imagereward": 1.91,
+          "hpsv21": 31.927,
+          "pick": 24.443,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.4719,
+          "imagereward": -1.7884,
+          "hpsv21": 22.6271,
+          "pick": 21.5349,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.3139,
+          "imagereward": 1.6071,
+          "hpsv21": 26.8913,
+          "pick": 23.3638,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.5493,
+          "imagereward": 0.3013,
+          "hpsv21": 22.1178,
+          "pick": 22.8671,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.2442,
+          "imagereward": 1.3595,
+          "hpsv21": 23.161,
+          "pick": 21.8686,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.8872,
+          "imagereward": 1.8898,
+          "hpsv21": 32.4402,
+          "pick": 24.7207,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.227,
+          "imagereward": 1.123,
+          "hpsv21": 20.3945,
+          "pick": 21.7899,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.3281,
+          "imagereward": -1.1185,
+          "hpsv21": 22.5172,
+          "pick": 21.6238,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.7015,
+          "imagereward": 0.6686,
+          "hpsv21": 32.4202,
+          "pick": 23.8523,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.6956,
+          "imagereward": -2.1601,
+          "hpsv21": 20.5658,
+          "pick": 19.8976,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 150.75,
+      "kid_vs_dense": -0.00514
+    },
+    "jit_7x": {
+      "n": 50,
+      "avg_s": 3.377,
+      "clip_iqa": 0.7016,
+      "imagereward": 0.8722,
+      "hpsv21": 27.2648,
+      "pick": 22.4307,
+      "geneval_overall": 0.5093,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.6855,
+          "imagereward": 0.3464,
+          "hpsv21": 27.3122,
+          "pick": 21.2653,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.8924,
+          "imagereward": 0.8641,
+          "hpsv21": 25.3146,
+          "pick": 22.258,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.772,
+          "imagereward": 0.6486,
+          "hpsv21": 27.7995,
+          "pick": 23.3879,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.5457,
+          "imagereward": -0.051,
+          "hpsv21": 29.2361,
+          "pick": 22.7882,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.8928,
+          "imagereward": 0.6488,
+          "hpsv21": 28.9791,
+          "pick": 22.6106,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.8907,
+          "imagereward": 0.3906,
+          "hpsv21": 24.3489,
+          "pick": 21.5556,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.2204,
+          "imagereward": 0.4766,
+          "hpsv21": 22.4308,
+          "pick": 21.9529,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.9265,
+          "imagereward": 0.8795,
+          "hpsv21": 30.7588,
+          "pick": 23.2394,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.8863,
+          "imagereward": 0.7976,
+          "hpsv21": 28.1474,
+          "pick": 21.3574,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.539,
+          "imagereward": 1.7175,
+          "hpsv21": 28.1613,
+          "pick": 21.7445,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.9201,
+          "imagereward": 1.6004,
+          "hpsv21": 29.7919,
+          "pick": 23.7563,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.9031,
+          "imagereward": 0.3469,
+          "hpsv21": 27.8851,
+          "pick": 23.6582,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.9012,
+          "imagereward": 1.6705,
+          "hpsv21": 25.6756,
+          "pick": 21.5042,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.7032,
+          "imagereward": 1.586,
+          "hpsv21": 29.7973,
+          "pick": 23.4915,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.8016,
+          "imagereward": 1.9305,
+          "hpsv21": 28.6615,
+          "pick": 22.6821,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.6662,
+          "imagereward": 0.9559,
+          "hpsv21": 31.5564,
+          "pick": 22.3066,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.1539,
+          "imagereward": 1.5122,
+          "hpsv21": 29.2959,
+          "pick": 22.6126,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.6729,
+          "imagereward": -0.9523,
+          "hpsv21": 26.3979,
+          "pick": 21.2532,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.4202,
+          "imagereward": 0.5438,
+          "hpsv21": 23.7006,
+          "pick": 24.2482,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9792,
+          "imagereward": 1.3672,
+          "hpsv21": 33.7797,
+          "pick": 24.1562,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.4694,
+          "imagereward": 1.0516,
+          "hpsv21": 21.2984,
+          "pick": 21.0978,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.6339,
+          "imagereward": 0.4627,
+          "hpsv21": 20.8483,
+          "pick": 19.8366,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.6167,
+          "imagereward": 0.5621,
+          "hpsv21": 24.6614,
+          "pick": 21.7706,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.6677,
+          "imagereward": -1.4211,
+          "hpsv21": 20.4853,
+          "pick": 20.5755,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.8561,
+          "imagereward": -0.4909,
+          "hpsv21": 23.9324,
+          "pick": 21.0518,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9882,
+          "imagereward": 1.1365,
+          "hpsv21": 27.4074,
+          "pick": 20.3564,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.8577,
+          "imagereward": 0.7498,
+          "hpsv21": 29.0663,
+          "pick": 21.5995,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.9219,
+          "imagereward": 1.7469,
+          "hpsv21": 32.6515,
+          "pick": 24.6423,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.5868,
+          "imagereward": 1.111,
+          "hpsv21": 30.5575,
+          "pick": 25.1591,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.8301,
+          "imagereward": 1.8736,
+          "hpsv21": 26.4806,
+          "pick": 22.9794,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.6815,
+          "imagereward": 1.6896,
+          "hpsv21": 27.8994,
+          "pick": 22.0231,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.6489,
+          "imagereward": 1.4484,
+          "hpsv21": 28.4445,
+          "pick": 22.9309,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6215,
+          "imagereward": 1.5045,
+          "hpsv21": 33.4613,
+          "pick": 25.1834,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.1806,
+          "imagereward": -2.2721,
+          "hpsv21": 17.9817,
+          "pick": 19.1812,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.6603,
+          "imagereward": 0.8351,
+          "hpsv21": 29.241,
+          "pick": 23.2622,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.3858,
+          "imagereward": 0.1252,
+          "hpsv21": 20.8049,
+          "pick": 21.6962,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.55,
+          "imagereward": 0.7664,
+          "hpsv21": 29.2208,
+          "pick": 22.6569,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.9173,
+          "imagereward": 1.5428,
+          "hpsv21": 27.5575,
+          "pick": 22.2505,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.7843,
+          "imagereward": 1.3571,
+          "hpsv21": 27.3621,
+          "pick": 23.1594,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8135,
+          "imagereward": 1.5371,
+          "hpsv21": 27.7077,
+          "pick": 21.6362,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.6588,
+          "imagereward": 1.651,
+          "hpsv21": 29.7351,
+          "pick": 23.9532,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.5628,
+          "imagereward": 1.7271,
+          "hpsv21": 25.6473,
+          "pick": 22.4336,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.975,
+          "imagereward": 1.3543,
+          "hpsv21": 29.8048,
+          "pick": 22.8011,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.7249,
+          "imagereward": 1.4399,
+          "hpsv21": 27.788,
+          "pick": 23.3078,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.8347,
+          "imagereward": 1.9092,
+          "hpsv21": 31.3181,
+          "pick": 23.9861,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9068,
+          "imagereward": 0.2484,
+          "hpsv21": 29.0013,
+          "pick": 24.5771,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.3243,
+          "imagereward": 1.2859,
+          "hpsv21": 21.2483,
+          "pick": 21.0529,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.664,
+          "imagereward": 1.7854,
+          "hpsv21": 30.0852,
+          "pick": 22.7955,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.6447,
+          "imagereward": 0.0005,
+          "hpsv21": 29.4698,
+          "pick": 21.002,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.7404,
+          "imagereward": -0.3881,
+          "hpsv21": 23.0398,
+          "pick": 20.7465,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 175.68,
+      "kid_vs_dense": 0.0049
+    },
+    "ours_7x_hmax": {
+      "n": 50,
+      "avg_s": 3.421,
+      "clip_iqa": 0.6641,
+      "imagereward": 0.8085,
+      "hpsv21": 26.903,
+      "pick": 22.3369,
+      "geneval_overall": 0.5301,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.5812,
+          "imagereward": 0.2334,
+          "hpsv21": 27.2831,
+          "pick": 21.0198,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.8472,
+          "imagereward": 0.7927,
+          "hpsv21": 25.6321,
+          "pick": 22.3726,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.5847,
+          "imagereward": 0.7481,
+          "hpsv21": 28.6836,
+          "pick": 23.4041,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.6676,
+          "imagereward": -2.1993,
+          "hpsv21": 22.1157,
+          "pick": 21.4633,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.9444,
+          "imagereward": 0.6025,
+          "hpsv21": 28.8754,
+          "pick": 22.206,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.8503,
+          "imagereward": 0.3698,
+          "hpsv21": 23.6641,
+          "pick": 21.5518,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.5388,
+          "imagereward": 0.1892,
+          "hpsv21": 24.5768,
+          "pick": 21.721,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.9349,
+          "imagereward": 1.0028,
+          "hpsv21": 30.1388,
+          "pick": 23.0664,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.889,
+          "imagereward": 1.0673,
+          "hpsv21": 28.4699,
+          "pick": 21.2941,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.5309,
+          "imagereward": 1.7819,
+          "hpsv21": 28.5868,
+          "pick": 21.966,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.8798,
+          "imagereward": 1.5999,
+          "hpsv21": 30.8353,
+          "pick": 23.9388,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.7759,
+          "imagereward": -0.0296,
+          "hpsv21": 27.2128,
+          "pick": 23.2266,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.8485,
+          "imagereward": 1.5697,
+          "hpsv21": 24.7876,
+          "pick": 21.4469,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.7126,
+          "imagereward": 1.6712,
+          "hpsv21": 29.2397,
+          "pick": 24.0752,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.8448,
+          "imagereward": 1.9471,
+          "hpsv21": 29.8498,
+          "pick": 23.07,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.6919,
+          "imagereward": 1.0671,
+          "hpsv21": 30.3325,
+          "pick": 22.0831,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.176,
+          "imagereward": 1.6083,
+          "hpsv21": 28.8721,
+          "pick": 22.6157,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.3634,
+          "imagereward": -0.0113,
+          "hpsv21": 26.2205,
+          "pick": 21.6073,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.2227,
+          "imagereward": 0.6639,
+          "hpsv21": 23.4285,
+          "pick": 23.7422,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9852,
+          "imagereward": 1.2114,
+          "hpsv21": 34.0613,
+          "pick": 24.0458,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.5682,
+          "imagereward": 0.9787,
+          "hpsv21": 22.7275,
+          "pick": 21.6307,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.7725,
+          "imagereward": 0.4499,
+          "hpsv21": 20.0118,
+          "pick": 19.6609,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.5224,
+          "imagereward": 0.5769,
+          "hpsv21": 24.4213,
+          "pick": 21.9486,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.3161,
+          "imagereward": -2.1015,
+          "hpsv21": 18.97,
+          "pick": 20.2199,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.892,
+          "imagereward": -0.5478,
+          "hpsv21": 23.8475,
+          "pick": 21.0231,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9773,
+          "imagereward": 1.0192,
+          "hpsv21": 27.8492,
+          "pick": 20.6237,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.6885,
+          "imagereward": 0.9369,
+          "hpsv21": 29.9984,
+          "pick": 21.7679,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.9199,
+          "imagereward": 1.7641,
+          "hpsv21": 34.6859,
+          "pick": 25.1062,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.7498,
+          "imagereward": 0.0715,
+          "hpsv21": 29.4476,
+          "pick": 24.3059,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.7555,
+          "imagereward": 1.8216,
+          "hpsv21": 24.0656,
+          "pick": 21.9741,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.9274,
+          "imagereward": 1.7022,
+          "hpsv21": 27.187,
+          "pick": 21.4979,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.4125,
+          "imagereward": 1.1212,
+          "hpsv21": 26.8171,
+          "pick": 22.416,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.4875,
+          "imagereward": 1.6328,
+          "hpsv21": 31.9073,
+          "pick": 25.0248,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.1617,
+          "imagereward": -1.6729,
+          "hpsv21": 18.3617,
+          "pick": 19.651,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.7594,
+          "imagereward": 0.9708,
+          "hpsv21": 28.4728,
+          "pick": 23.2392,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.473,
+          "imagereward": 1.0687,
+          "hpsv21": 24.8065,
+          "pick": 22.196,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.466,
+          "imagereward": 0.7629,
+          "hpsv21": 29.8264,
+          "pick": 22.8191,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.9057,
+          "imagereward": 1.3678,
+          "hpsv21": 27.1404,
+          "pick": 22.1244,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.8132,
+          "imagereward": 1.2656,
+          "hpsv21": 25.6271,
+          "pick": 22.5534,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8233,
+          "imagereward": 1.6981,
+          "hpsv21": 27.9696,
+          "pick": 21.7735,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.4515,
+          "imagereward": 1.623,
+          "hpsv21": 27.2114,
+          "pick": 23.3573,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.6745,
+          "imagereward": 1.7623,
+          "hpsv21": 25.3087,
+          "pick": 22.32,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.9285,
+          "imagereward": 0.5907,
+          "hpsv21": 29.6925,
+          "pick": 23.8886,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.4663,
+          "imagereward": 1.1566,
+          "hpsv21": 23.3493,
+          "pick": 21.7998,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.7663,
+          "imagereward": 1.9274,
+          "hpsv21": 31.3344,
+          "pick": 23.6301,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9153,
+          "imagereward": -0.1821,
+          "hpsv21": 29.6692,
+          "pick": 24.7311,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.1885,
+          "imagereward": 0.9034,
+          "hpsv21": 20.3142,
+          "pick": 20.8341,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.3833,
+          "imagereward": 1.7803,
+          "hpsv21": 29.5328,
+          "pick": 22.6072,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.5236,
+          "imagereward": 0.6128,
+          "hpsv21": 30.1293,
+          "pick": 21.4196,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.6434,
+          "imagereward": -0.5229,
+          "hpsv21": 21.5986,
+          "pick": 20.786,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 184.14,
+      "kid_vs_dense": 0.00797
+    },
+    "ours_7x_native_sum_hmax": {
+      "n": 50,
+      "avg_s": 3.4,
+      "clip_iqa": 0.6788,
+      "imagereward": 0.8053,
+      "hpsv21": 26.901,
+      "pick": 22.3173,
+      "geneval_overall": 0.5139,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.4522,
+          "imagereward": 0.3911,
+          "hpsv21": 27.6237,
+          "pick": 21.4294,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.828,
+          "imagereward": 0.8444,
+          "hpsv21": 25.2854,
+          "pick": 22.242,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.4633,
+          "imagereward": 0.8187,
+          "hpsv21": 28.2,
+          "pick": 23.3208,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.7789,
+          "imagereward": -0.9125,
+          "hpsv21": 27.4737,
+          "pick": 22.1495,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.9483,
+          "imagereward": 0.5375,
+          "hpsv21": 28.6579,
+          "pick": 22.0855,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.8311,
+          "imagereward": 0.5303,
+          "hpsv21": 23.8487,
+          "pick": 21.6641,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.6733,
+          "imagereward": 0.8886,
+          "hpsv21": 26.208,
+          "pick": 22.1671,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.9336,
+          "imagereward": 0.9451,
+          "hpsv21": 29.8456,
+          "pick": 22.9842,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.8761,
+          "imagereward": 1.0725,
+          "hpsv21": 27.7042,
+          "pick": 21.069,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.4455,
+          "imagereward": 1.7917,
+          "hpsv21": 28.8473,
+          "pick": 22.0729,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.8795,
+          "imagereward": 1.6365,
+          "hpsv21": 32.1105,
+          "pick": 24.3186,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.8929,
+          "imagereward": -0.6012,
+          "hpsv21": 25.4679,
+          "pick": 22.5553,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.8645,
+          "imagereward": 0.3408,
+          "hpsv21": 23.5244,
+          "pick": 21.2502,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.7593,
+          "imagereward": 1.5099,
+          "hpsv21": 29.2015,
+          "pick": 24.0307,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.8694,
+          "imagereward": 1.9204,
+          "hpsv21": 28.5755,
+          "pick": 22.5676,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.5996,
+          "imagereward": 1.1376,
+          "hpsv21": 30.1942,
+          "pick": 22.3369,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.3154,
+          "imagereward": 1.7706,
+          "hpsv21": 29.8164,
+          "pick": 22.4487,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.3038,
+          "imagereward": -0.144,
+          "hpsv21": 25.6988,
+          "pick": 21.5618,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.4478,
+          "imagereward": 0.4741,
+          "hpsv21": 24.1616,
+          "pick": 24.031,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9826,
+          "imagereward": 1.2532,
+          "hpsv21": 34.0361,
+          "pick": 24.1525,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.7791,
+          "imagereward": 0.7659,
+          "hpsv21": 20.1299,
+          "pick": 21.0877,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.6292,
+          "imagereward": 0.2737,
+          "hpsv21": 20.9913,
+          "pick": 19.7212,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.5175,
+          "imagereward": 0.5262,
+          "hpsv21": 24.7395,
+          "pick": 21.9253,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.3117,
+          "imagereward": -1.7876,
+          "hpsv21": 19.5382,
+          "pick": 20.4698,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.9306,
+          "imagereward": -0.4801,
+          "hpsv21": 22.9939,
+          "pick": 20.7296,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9744,
+          "imagereward": 0.9456,
+          "hpsv21": 27.831,
+          "pick": 20.7882,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.7609,
+          "imagereward": 0.9078,
+          "hpsv21": 30.115,
+          "pick": 21.6479,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.8408,
+          "imagereward": 1.7997,
+          "hpsv21": 34.7501,
+          "pick": 25.2325,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.6588,
+          "imagereward": 1.0245,
+          "hpsv21": 30.2348,
+          "pick": 25.059,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.7322,
+          "imagereward": 1.8295,
+          "hpsv21": 25.1605,
+          "pick": 22.3636,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.8417,
+          "imagereward": 1.5594,
+          "hpsv21": 26.8647,
+          "pick": 21.5596,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.3416,
+          "imagereward": 1.1418,
+          "hpsv21": 25.2471,
+          "pick": 22.004,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6033,
+          "imagereward": 1.6139,
+          "hpsv21": 32.915,
+          "pick": 25.4506,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.7085,
+          "imagereward": -1.877,
+          "hpsv21": 22.5131,
+          "pick": 20.381,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.7556,
+          "imagereward": 0.137,
+          "hpsv21": 27.5144,
+          "pick": 22.8468,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.4554,
+          "imagereward": 0.1796,
+          "hpsv21": 19.943,
+          "pick": 21.0313,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.5105,
+          "imagereward": 0.7732,
+          "hpsv21": 29.7022,
+          "pick": 22.8764,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.9408,
+          "imagereward": 1.3072,
+          "hpsv21": 28.0237,
+          "pick": 22.2419,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.7833,
+          "imagereward": 1.3502,
+          "hpsv21": 26.1534,
+          "pick": 22.7122,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8176,
+          "imagereward": 1.6374,
+          "hpsv21": 27.9631,
+          "pick": 21.6329,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.246,
+          "imagereward": 1.6413,
+          "hpsv21": 26.6182,
+          "pick": 23.4903,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.6633,
+          "imagereward": 1.6206,
+          "hpsv21": 24.0069,
+          "pick": 21.8367,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.8881,
+          "imagereward": 1.6012,
+          "hpsv21": 31.6837,
+          "pick": 23.9446,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.42,
+          "imagereward": 1.2946,
+          "hpsv21": 23.5474,
+          "pick": 22.037,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.7416,
+          "imagereward": 1.7851,
+          "hpsv21": 27.7076,
+          "pick": 22.4517,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9177,
+          "imagereward": 0.015,
+          "hpsv21": 29.8055,
+          "pick": 24.6603,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.1733,
+          "imagereward": 1.114,
+          "hpsv21": 21.1355,
+          "pick": 20.962,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.5613,
+          "imagereward": 1.7445,
+          "hpsv21": 29.9825,
+          "pick": 22.5933,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.8011,
+          "imagereward": 0.3982,
+          "hpsv21": 30.7619,
+          "pick": 21.4973,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.4878,
+          "imagereward": -0.7846,
+          "hpsv21": 19.9962,
+          "pick": 20.1942,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 184.15,
+      "kid_vs_dense": 0.00962
+    },
+    "ours_8x_native_sum": {
+      "n": 50,
+      "avg_s": 3.006,
+      "clip_iqa": 0.7246,
+      "imagereward": 0.8899,
+      "hpsv21": 26.3757,
+      "pick": 21.8678,
+      "geneval_overall": 0.4884,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.6826,
+          "imagereward": 0.4697,
+          "hpsv21": 27.2907,
+          "pick": 20.7869,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.9072,
+          "imagereward": 1.1224,
+          "hpsv21": 25.4283,
+          "pick": 21.9527,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.5862,
+          "imagereward": 0.877,
+          "hpsv21": 28.2068,
+          "pick": 22.5235,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.7389,
+          "imagereward": -1.4015,
+          "hpsv21": 25.3248,
+          "pick": 20.9683,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.9483,
+          "imagereward": 0.4486,
+          "hpsv21": 27.1149,
+          "pick": 21.6087,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.7676,
+          "imagereward": 0.7007,
+          "hpsv21": 27.0317,
+          "pick": 21.8204,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.5199,
+          "imagereward": 1.0076,
+          "hpsv21": 22.0514,
+          "pick": 21.2224,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.9493,
+          "imagereward": 0.8697,
+          "hpsv21": 28.9086,
+          "pick": 21.7851,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.8162,
+          "imagereward": 0.868,
+          "hpsv21": 23.5836,
+          "pick": 20.4105,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.5801,
+          "imagereward": 1.7978,
+          "hpsv21": 28.2151,
+          "pick": 21.2659,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.9226,
+          "imagereward": 1.7551,
+          "hpsv21": 26.7609,
+          "pick": 21.4979,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.7174,
+          "imagereward": -0.8648,
+          "hpsv21": 25.8925,
+          "pick": 22.4746,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.8803,
+          "imagereward": 1.6317,
+          "hpsv21": 27.7705,
+          "pick": 23.6833,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.6188,
+          "imagereward": 1.5564,
+          "hpsv21": 26.5166,
+          "pick": 22.921,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.9111,
+          "imagereward": 1.9337,
+          "hpsv21": 27.4191,
+          "pick": 21.6613,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.7009,
+          "imagereward": 0.7999,
+          "hpsv21": 31.0521,
+          "pick": 21.8499,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.5923,
+          "imagereward": 1.7037,
+          "hpsv21": 27.7356,
+          "pick": 21.8657,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.9646,
+          "imagereward": 1.4592,
+          "hpsv21": 27.6013,
+          "pick": 21.1279,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.55,
+          "imagereward": 0.3755,
+          "hpsv21": 24.5281,
+          "pick": 23.5813,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9687,
+          "imagereward": 1.417,
+          "hpsv21": 31.4609,
+          "pick": 22.2878,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.5314,
+          "imagereward": -0.4062,
+          "hpsv21": 22.7235,
+          "pick": 20.8996,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.5106,
+          "imagereward": 0.0141,
+          "hpsv21": 20.9959,
+          "pick": 19.4921,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.3927,
+          "imagereward": 0.4586,
+          "hpsv21": 24.5913,
+          "pick": 21.8499,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.739,
+          "imagereward": 0.0302,
+          "hpsv21": 22.3758,
+          "pick": 21.7139,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.6989,
+          "imagereward": -0.5775,
+          "hpsv21": 24.0191,
+          "pick": 20.6764,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9625,
+          "imagereward": 1.0256,
+          "hpsv21": 27.6817,
+          "pick": 21.2549,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.6643,
+          "imagereward": 0.5491,
+          "hpsv21": 29.2129,
+          "pick": 21.8035,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.914,
+          "imagereward": 1.8649,
+          "hpsv21": 32.0513,
+          "pick": 24.1002,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.6402,
+          "imagereward": 1.1656,
+          "hpsv21": 29.8368,
+          "pick": 24.1912,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.7591,
+          "imagereward": 1.8537,
+          "hpsv21": 25.2952,
+          "pick": 22.3345,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.6806,
+          "imagereward": 1.6897,
+          "hpsv21": 26.8542,
+          "pick": 21.261,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.7238,
+          "imagereward": 1.2716,
+          "hpsv21": 25.5414,
+          "pick": 21.648,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.4526,
+          "imagereward": 1.7125,
+          "hpsv21": 29.8903,
+          "pick": 24.3565,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.5401,
+          "imagereward": -1.2526,
+          "hpsv21": 19.2597,
+          "pick": 19.2699,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.8531,
+          "imagereward": 0.2216,
+          "hpsv21": 26.6789,
+          "pick": 22.1425,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.616,
+          "imagereward": 0.5123,
+          "hpsv21": 21.8928,
+          "pick": 20.8323,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.7569,
+          "imagereward": 1.517,
+          "hpsv21": 25.2118,
+          "pick": 22.0436,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.8035,
+          "imagereward": 1.1164,
+          "hpsv21": 26.8091,
+          "pick": 21.2132,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.8684,
+          "imagereward": 1.5343,
+          "hpsv21": 26.3351,
+          "pick": 22.2974,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.8364,
+          "imagereward": 1.0198,
+          "hpsv21": 26.5704,
+          "pick": 20.8917,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.5959,
+          "imagereward": 1.6425,
+          "hpsv21": 26.2253,
+          "pick": 22.6061,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.7557,
+          "imagereward": 1.4778,
+          "hpsv21": 27.125,
+          "pick": 22.154,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.8184,
+          "imagereward": 1.1313,
+          "hpsv21": 30.4756,
+          "pick": 23.5235,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.5359,
+          "imagereward": 1.5983,
+          "hpsv21": 23.3176,
+          "pick": 22.6839,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.8156,
+          "imagereward": 1.9446,
+          "hpsv21": 28.1779,
+          "pick": 21.756,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.8864,
+          "imagereward": 0.1168,
+          "hpsv21": 28.8444,
+          "pick": 23.7775,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.6129,
+          "imagereward": 1.6,
+          "hpsv21": 23.1157,
+          "pick": 21.0142,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.5203,
+          "imagereward": 1.6883,
+          "hpsv21": 29.7272,
+          "pick": 22.2292,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.7587,
+          "imagereward": 0.8674,
+          "hpsv21": 29.6912,
+          "pick": 22.3688,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.6626,
+          "imagereward": -1.4181,
+          "hpsv21": 18.3631,
+          "pick": 19.7118,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 187.9,
+      "kid_vs_dense": 0.01705
+    },
+    "ours_7x_native_teacache": {
+      "n": 50,
+      "avg_s": 2.551,
+      "clip_iqa": 0.5776,
+      "imagereward": 0.7888,
+      "hpsv21": 26.8402,
+      "pick": 22.2071,
+      "geneval_overall": 0.5324,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.3588,
+          "imagereward": 0.3236,
+          "hpsv21": 27.6936,
+          "pick": 21.1525,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.8185,
+          "imagereward": 0.8344,
+          "hpsv21": 25.4874,
+          "pick": 22.3418,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.2933,
+          "imagereward": 0.8161,
+          "hpsv21": 28.7277,
+          "pick": 23.2632,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.6376,
+          "imagereward": -1.1793,
+          "hpsv21": 26.9745,
+          "pick": 22.0073,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.752,
+          "imagereward": 0.5804,
+          "hpsv21": 28.9138,
+          "pick": 22.2849,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.7508,
+          "imagereward": 0.5118,
+          "hpsv21": 23.6113,
+          "pick": 21.6197,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.7213,
+          "imagereward": 0.8493,
+          "hpsv21": 26.4301,
+          "pick": 22.3216,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.5981,
+          "imagereward": 0.9647,
+          "hpsv21": 28.7888,
+          "pick": 22.5754,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.7826,
+          "imagereward": 1.1056,
+          "hpsv21": 28.6712,
+          "pick": 21.0977,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.3595,
+          "imagereward": 1.8042,
+          "hpsv21": 28.3902,
+          "pick": 21.8351,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.745,
+          "imagereward": 1.6237,
+          "hpsv21": 30.2534,
+          "pick": 23.3746,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.8211,
+          "imagereward": -0.8989,
+          "hpsv21": 25.1518,
+          "pick": 22.1942,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.7935,
+          "imagereward": 0.4459,
+          "hpsv21": 23.2346,
+          "pick": 21.0956,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.5727,
+          "imagereward": 1.4765,
+          "hpsv21": 29.732,
+          "pick": 23.9567,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.7436,
+          "imagereward": 1.9268,
+          "hpsv21": 27.8809,
+          "pick": 22.4527,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.3465,
+          "imagereward": 1.1119,
+          "hpsv21": 29.726,
+          "pick": 22.2666,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.2549,
+          "imagereward": 1.7684,
+          "hpsv21": 29.5458,
+          "pick": 22.317,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.3063,
+          "imagereward": -0.2953,
+          "hpsv21": 26.3075,
+          "pick": 21.4918,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.3448,
+          "imagereward": 0.3395,
+          "hpsv21": 24.0844,
+          "pick": 23.9189,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.8765,
+          "imagereward": 1.2731,
+          "hpsv21": 33.4955,
+          "pick": 23.9447,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.5919,
+          "imagereward": 0.5906,
+          "hpsv21": 20.4544,
+          "pick": 20.6685,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.4646,
+          "imagereward": 0.218,
+          "hpsv21": 21.4579,
+          "pick": 19.7268,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.4192,
+          "imagereward": 0.5901,
+          "hpsv21": 25.0013,
+          "pick": 21.8006,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.3358,
+          "imagereward": -1.7436,
+          "hpsv21": 19.7003,
+          "pick": 20.3278,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.826,
+          "imagereward": -0.5231,
+          "hpsv21": 23.2268,
+          "pick": 20.7751,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.8875,
+          "imagereward": 1.0299,
+          "hpsv21": 28.5577,
+          "pick": 20.6967,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.6545,
+          "imagereward": 0.8093,
+          "hpsv21": 29.9676,
+          "pick": 21.6443,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.8273,
+          "imagereward": 1.7926,
+          "hpsv21": 34.2086,
+          "pick": 24.8581,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.5803,
+          "imagereward": 1.025,
+          "hpsv21": 29.8894,
+          "pick": 25.0953,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.6288,
+          "imagereward": 1.7993,
+          "hpsv21": 25.0305,
+          "pick": 22.3914,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.6987,
+          "imagereward": 1.5719,
+          "hpsv21": 26.8557,
+          "pick": 21.4677,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.3841,
+          "imagereward": 1.1669,
+          "hpsv21": 24.8157,
+          "pick": 21.8611,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6032,
+          "imagereward": 1.586,
+          "hpsv21": 32.8637,
+          "pick": 25.3747,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.5127,
+          "imagereward": -1.6637,
+          "hpsv21": 22.9748,
+          "pick": 20.528,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.4735,
+          "imagereward": 0.1113,
+          "hpsv21": 25.5496,
+          "pick": 22.5296,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.2905,
+          "imagereward": 0.3469,
+          "hpsv21": 20.5077,
+          "pick": 21.1018,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.3439,
+          "imagereward": 0.8182,
+          "hpsv21": 29.7816,
+          "pick": 22.7753,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.8742,
+          "imagereward": 1.3445,
+          "hpsv21": 27.1317,
+          "pick": 22.2337,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.615,
+          "imagereward": 1.2955,
+          "hpsv21": 26.3469,
+          "pick": 22.6479,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.7549,
+          "imagereward": 1.515,
+          "hpsv21": 27.5409,
+          "pick": 21.4609,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.2609,
+          "imagereward": 1.6113,
+          "hpsv21": 27.0841,
+          "pick": 23.5363,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.604,
+          "imagereward": 1.5624,
+          "hpsv21": 24.0664,
+          "pick": 21.3582,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.7809,
+          "imagereward": 1.6267,
+          "hpsv21": 32.1798,
+          "pick": 23.8958,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.3096,
+          "imagereward": 1.358,
+          "hpsv21": 23.9794,
+          "pick": 21.9702,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.6672,
+          "imagereward": 1.7936,
+          "hpsv21": 27.7766,
+          "pick": 22.4318,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.8173,
+          "imagereward": -0.1935,
+          "hpsv21": 30.1611,
+          "pick": 24.5622,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.1612,
+          "imagereward": 1.0952,
+          "hpsv21": 21.1456,
+          "pick": 21.1758,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.5924,
+          "imagereward": 1.7655,
+          "hpsv21": 30.2745,
+          "pick": 22.5753,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.6175,
+          "imagereward": 0.2558,
+          "hpsv21": 30.803,
+          "pick": 21.519,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.425,
+          "imagereward": -0.4979,
+          "hpsv21": 19.5784,
+          "pick": 19.8547,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 186.1,
+      "kid_vs_dense": 0.00807
+    },
+    "jit_10x_rep_pad": {
+      "n": 50,
+      "avg_s": 2.545,
+      "clip_iqa": 0.6506,
+      "imagereward": -0.2411,
+      "hpsv21": 21.9036,
+      "pick": 20.2992,
+      "geneval_overall": 0.4097,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.5128,
+          "imagereward": -1.1896,
+          "hpsv21": 20.1797,
+          "pick": 18.8312,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.7695,
+          "imagereward": -0.5675,
+          "hpsv21": 20.1834,
+          "pick": 19.8562,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.3339,
+          "imagereward": -0.6629,
+          "hpsv21": 22.3569,
+          "pick": 20.999,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.7609,
+          "imagereward": -2.2719,
+          "hpsv21": 19.9771,
+          "pick": 19.9119,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.6725,
+          "imagereward": 0.0166,
+          "hpsv21": 22.8352,
+          "pick": 20.4339,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.7098,
+          "imagereward": 0.5631,
+          "hpsv21": 24.858,
+          "pick": 21.1572,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.7013,
+          "imagereward": -0.5751,
+          "hpsv21": 20.8021,
+          "pick": 19.5227,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.8854,
+          "imagereward": 0.2363,
+          "hpsv21": 27.1996,
+          "pick": 20.8433,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.7675,
+          "imagereward": 0.2157,
+          "hpsv21": 22.69,
+          "pick": 19.4974,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.8063,
+          "imagereward": 1.7432,
+          "hpsv21": 27.3385,
+          "pick": 20.5541,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.9068,
+          "imagereward": 1.6312,
+          "hpsv21": 23.4818,
+          "pick": 20.4822,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.4752,
+          "imagereward": -1.2465,
+          "hpsv21": 19.8193,
+          "pick": 19.3667,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.686,
+          "imagereward": 0.9614,
+          "hpsv21": 15.9781,
+          "pick": 19.1913,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.4025,
+          "imagereward": -2.2321,
+          "hpsv21": 10.9333,
+          "pick": 17.9576,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.6584,
+          "imagereward": -1.4168,
+          "hpsv21": 19.962,
+          "pick": 19.4094,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.5147,
+          "imagereward": -0.0924,
+          "hpsv21": 20.2226,
+          "pick": 19.1613,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.6913,
+          "imagereward": 1.6871,
+          "hpsv21": 25.9465,
+          "pick": 21.3764,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.8842,
+          "imagereward": -1.7869,
+          "hpsv21": 18.8146,
+          "pick": 19.1969,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.441,
+          "imagereward": 0.8187,
+          "hpsv21": 24.2474,
+          "pick": 22.5075,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9502,
+          "imagereward": 0.7958,
+          "hpsv21": 29.0694,
+          "pick": 20.9433,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.4812,
+          "imagereward": -1.5515,
+          "hpsv21": 17.5423,
+          "pick": 18.0563,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.5184,
+          "imagereward": -0.682,
+          "hpsv21": 17.034,
+          "pick": 19.747,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.476,
+          "imagereward": -0.013,
+          "hpsv21": 21.9113,
+          "pick": 20.7017,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.5589,
+          "imagereward": -2.2624,
+          "hpsv21": 18.7966,
+          "pick": 20.0389,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.6112,
+          "imagereward": -0.1367,
+          "hpsv21": 22.0469,
+          "pick": 20.2084,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.811,
+          "imagereward": 0.6144,
+          "hpsv21": 25.9707,
+          "pick": 19.9734,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.3273,
+          "imagereward": -0.214,
+          "hpsv21": 24.8633,
+          "pick": 20.7939,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.7781,
+          "imagereward": -1.2737,
+          "hpsv21": 21.8923,
+          "pick": 20.7409,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.8194,
+          "imagereward": 0.7505,
+          "hpsv21": 28.1928,
+          "pick": 23.5274,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.567,
+          "imagereward": 1.3205,
+          "hpsv21": 21.4255,
+          "pick": 20.8568,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.5132,
+          "imagereward": -2.2733,
+          "hpsv21": 18.6482,
+          "pick": 18.5228,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.7239,
+          "imagereward": -0.9276,
+          "hpsv21": 22.12,
+          "pick": 19.8419,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.5599,
+          "imagereward": 1.4847,
+          "hpsv21": 28.4115,
+          "pick": 23.055,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.762,
+          "imagereward": -2.2735,
+          "hpsv21": 17.4421,
+          "pick": 18.7812,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.5682,
+          "imagereward": -1.0347,
+          "hpsv21": 18.5894,
+          "pick": 19.9029,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.5558,
+          "imagereward": -0.7836,
+          "hpsv21": 17.2963,
+          "pick": 19.7779,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.6147,
+          "imagereward": -0.1826,
+          "hpsv21": 21.7337,
+          "pick": 20.9298,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.7465,
+          "imagereward": 1.1535,
+          "hpsv21": 25.7842,
+          "pick": 19.9175,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.3963,
+          "imagereward": -1.521,
+          "hpsv21": 19.8255,
+          "pick": 20.0093,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.7224,
+          "imagereward": -0.3746,
+          "hpsv21": 24.5751,
+          "pick": 20.0301,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.536,
+          "imagereward": 1.5213,
+          "hpsv21": 24.2229,
+          "pick": 21.8138,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.7727,
+          "imagereward": -1.8754,
+          "hpsv21": 22.619,
+          "pick": 20.8606,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.6508,
+          "imagereward": 0.2974,
+          "hpsv21": 22.857,
+          "pick": 21.7217,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.6372,
+          "imagereward": -1.3972,
+          "hpsv21": 20.4769,
+          "pick": 20.1822,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.7135,
+          "imagereward": 1.8174,
+          "hpsv21": 22.5991,
+          "pick": 20.561,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.8517,
+          "imagereward": 0.4933,
+          "hpsv21": 24.1914,
+          "pick": 22.0029,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.7525,
+          "imagereward": 1.2844,
+          "hpsv21": 19.5312,
+          "pick": 20.4421,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.4903,
+          "imagereward": 1.4069,
+          "hpsv21": 24.3295,
+          "pick": 20.63,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.7923,
+          "imagereward": 0.1911,
+          "hpsv21": 26.4665,
+          "pick": 20.5396,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.6933,
+          "imagereward": -2.2428,
+          "hpsv21": 16.8889,
+          "pick": 19.5959,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 294.33,
+      "kid_vs_dense": 0.10187
+    },
+    "ours_10x_hmax": {
+      "n": 50,
+      "avg_s": 2.609,
+      "clip_iqa": 0.6575,
+      "imagereward": 0.1166,
+      "hpsv21": 23.6174,
+      "pick": 21.0241,
+      "geneval_overall": 0.4699,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.3435,
+          "imagereward": -0.1911,
+          "hpsv21": 23.4631,
+          "pick": 20.6218,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.658,
+          "imagereward": 0.1206,
+          "hpsv21": 24.3243,
+          "pick": 21.5085,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.3302,
+          "imagereward": -0.6671,
+          "hpsv21": 19.4637,
+          "pick": 19.9856,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.692,
+          "imagereward": -1.7473,
+          "hpsv21": 23.3732,
+          "pick": 20.5915,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.8009,
+          "imagereward": 0.3747,
+          "hpsv21": 26.4237,
+          "pick": 21.5668,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.6289,
+          "imagereward": 0.6682,
+          "hpsv21": 25.0288,
+          "pick": 21.1053,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.6743,
+          "imagereward": -0.0632,
+          "hpsv21": 21.6944,
+          "pick": 20.5905,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.8013,
+          "imagereward": 0.8307,
+          "hpsv21": 26.0177,
+          "pick": 20.8749,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.9146,
+          "imagereward": 0.6064,
+          "hpsv21": 24.7386,
+          "pick": 20.205,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.6121,
+          "imagereward": 1.7962,
+          "hpsv21": 27.5101,
+          "pick": 20.7028,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.8874,
+          "imagereward": 1.7003,
+          "hpsv21": 24.4529,
+          "pick": 21.0087,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.6489,
+          "imagereward": -1.0711,
+          "hpsv21": 20.7622,
+          "pick": 20.1294,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.6877,
+          "imagereward": 1.5259,
+          "hpsv21": 23.6189,
+          "pick": 21.5741,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.3239,
+          "imagereward": -2.0548,
+          "hpsv21": 13.8713,
+          "pick": 18.8431,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.8234,
+          "imagereward": 1.0411,
+          "hpsv21": 21.6689,
+          "pick": 19.9025,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.4965,
+          "imagereward": 1.1028,
+          "hpsv21": 23.5441,
+          "pick": 19.7466,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.6976,
+          "imagereward": 1.585,
+          "hpsv21": 27.7732,
+          "pick": 22.1012,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.9231,
+          "imagereward": -1.9744,
+          "hpsv21": 20.5147,
+          "pick": 19.241,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.654,
+          "imagereward": 0.8686,
+          "hpsv21": 25.8935,
+          "pick": 22.7485,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9533,
+          "imagereward": 1.2068,
+          "hpsv21": 30.5888,
+          "pick": 22.318,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.5071,
+          "imagereward": -1.9199,
+          "hpsv21": 15.0512,
+          "pick": 18.0833,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.509,
+          "imagereward": -0.3575,
+          "hpsv21": 21.5719,
+          "pick": 20.325,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.4063,
+          "imagereward": -0.0481,
+          "hpsv21": 23.4342,
+          "pick": 21.5446,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.5724,
+          "imagereward": -2.1145,
+          "hpsv21": 19.8166,
+          "pick": 20.4793,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.5657,
+          "imagereward": -0.6623,
+          "hpsv21": 21.6667,
+          "pick": 19.8302,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9371,
+          "imagereward": 1.3375,
+          "hpsv21": 27.4072,
+          "pick": 21.8307,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.4779,
+          "imagereward": 0.5492,
+          "hpsv21": 26.5222,
+          "pick": 20.9013,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.7396,
+          "imagereward": -1.4752,
+          "hpsv21": 21.4367,
+          "pick": 21.2313,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.7565,
+          "imagereward": 1.1582,
+          "hpsv21": 29.5681,
+          "pick": 23.603,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.5837,
+          "imagereward": 1.7955,
+          "hpsv21": 24.7161,
+          "pick": 21.8985,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.4613,
+          "imagereward": -2.1662,
+          "hpsv21": 18.2802,
+          "pick": 18.2385,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.8948,
+          "imagereward": 0.8172,
+          "hpsv21": 27.3381,
+          "pick": 21.4825,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6255,
+          "imagereward": 1.7338,
+          "hpsv21": 29.6788,
+          "pick": 24.25,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.5151,
+          "imagereward": -2.1371,
+          "hpsv21": 19.5369,
+          "pick": 19.2832,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.5739,
+          "imagereward": 0.0681,
+          "hpsv21": 21.3381,
+          "pick": 21.2323,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.5693,
+          "imagereward": -1.5406,
+          "hpsv21": 19.5686,
+          "pick": 20.8532,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.6481,
+          "imagereward": 0.4768,
+          "hpsv21": 22.8035,
+          "pick": 21.1627,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.7613,
+          "imagereward": 0.9956,
+          "hpsv21": 25.2911,
+          "pick": 20.3106,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.5208,
+          "imagereward": 1.0944,
+          "hpsv21": 24.7036,
+          "pick": 22.2221,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.7052,
+          "imagereward": -0.7984,
+          "hpsv21": 24.7182,
+          "pick": 20.2873,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.4873,
+          "imagereward": 0.7229,
+          "hpsv21": 24.4688,
+          "pick": 21.6128,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.6755,
+          "imagereward": -1.8878,
+          "hpsv21": 22.4511,
+          "pick": 21.1015,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.8336,
+          "imagereward": 0.7132,
+          "hpsv21": 26.1739,
+          "pick": 22.3304,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.704,
+          "imagereward": 0.0171,
+          "hpsv21": 23.3448,
+          "pick": 22.7553,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.7576,
+          "imagereward": 1.9324,
+          "hpsv21": 26.4222,
+          "pick": 21.8548,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9243,
+          "imagereward": -0.108,
+          "hpsv21": 28.7896,
+          "pick": 23.3164,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.5132,
+          "imagereward": 1.3088,
+          "hpsv21": 20.6575,
+          "pick": 21.0162,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.5042,
+          "imagereward": 1.6861,
+          "hpsv21": 23.9649,
+          "pick": 20.987,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.9062,
+          "imagereward": 1.2414,
+          "hpsv21": 28.743,
+          "pick": 22.0045,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.6888,
+          "imagereward": -2.2589,
+          "hpsv21": 16.6807,
+          "pick": 19.8121,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 233.7,
+      "kid_vs_dense": 0.05053
+    },
+    "ours_10x_native_sum_hmax": {
+      "n": 50,
+      "avg_s": 2.607,
+      "clip_iqa": 0.6652,
+      "imagereward": 0.1323,
+      "hpsv21": 23.6913,
+      "pick": 20.9509,
+      "geneval_overall": 0.4306,
+      "per_image": [
+        {
+          "id": "ge0071",
+          "cat": "single_object",
+          "clip_iqa": 0.3673,
+          "imagereward": 0.0183,
+          "hpsv21": 24.1831,
+          "pick": 20.7823,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0072",
+          "cat": "single_object",
+          "clip_iqa": 0.6891,
+          "imagereward": 0.5839,
+          "hpsv21": 26.2928,
+          "pick": 21.6305,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0073",
+          "cat": "single_object",
+          "clip_iqa": 0.3631,
+          "imagereward": 0.0332,
+          "hpsv21": 22.3135,
+          "pick": 21.0819,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0074",
+          "cat": "single_object",
+          "clip_iqa": 0.5885,
+          "imagereward": -0.8485,
+          "hpsv21": 23.49,
+          "pick": 20.4102,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0075",
+          "cat": "single_object",
+          "clip_iqa": 0.7599,
+          "imagereward": 0.3234,
+          "hpsv21": 23.7009,
+          "pick": 21.2189,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0076",
+          "cat": "single_object",
+          "clip_iqa": 0.6067,
+          "imagereward": 0.6971,
+          "hpsv21": 24.597,
+          "pick": 20.8513,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0077",
+          "cat": "single_object",
+          "clip_iqa": 0.7893,
+          "imagereward": 0.017,
+          "hpsv21": 23.6174,
+          "pick": 20.8067,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0078",
+          "cat": "single_object",
+          "clip_iqa": 0.7986,
+          "imagereward": 0.6278,
+          "hpsv21": 26.4997,
+          "pick": 20.8697,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0079",
+          "cat": "single_object",
+          "clip_iqa": 0.883,
+          "imagereward": 0.5721,
+          "hpsv21": 25.0514,
+          "pick": 20.2328,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0170",
+          "cat": "two_object",
+          "clip_iqa": 0.5987,
+          "imagereward": 1.7895,
+          "hpsv21": 27.6291,
+          "pick": 21.0011,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0171",
+          "cat": "two_object",
+          "clip_iqa": 0.8533,
+          "imagereward": 1.6228,
+          "hpsv21": 24.6769,
+          "pick": 21.027,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0172",
+          "cat": "two_object",
+          "clip_iqa": 0.6955,
+          "imagereward": -1.0978,
+          "hpsv21": 21.6614,
+          "pick": 19.3617,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0173",
+          "cat": "two_object",
+          "clip_iqa": 0.5814,
+          "imagereward": -0.1312,
+          "hpsv21": 16.2394,
+          "pick": 18.7035,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0174",
+          "cat": "two_object",
+          "clip_iqa": 0.3589,
+          "imagereward": -1.9609,
+          "hpsv21": 14.1972,
+          "pick": 18.908,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0175",
+          "cat": "two_object",
+          "clip_iqa": 0.8152,
+          "imagereward": 0.1691,
+          "hpsv21": 21.7378,
+          "pick": 19.608,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0176",
+          "cat": "two_object",
+          "clip_iqa": 0.651,
+          "imagereward": 0.1424,
+          "hpsv21": 26.4473,
+          "pick": 20.2559,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0177",
+          "cat": "two_object",
+          "clip_iqa": 0.63,
+          "imagereward": 1.3892,
+          "hpsv21": 25.7344,
+          "pick": 21.401,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0178",
+          "cat": "two_object",
+          "clip_iqa": 0.8163,
+          "imagereward": -1.9435,
+          "hpsv21": 19.5618,
+          "pick": 19.0515,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0251",
+          "cat": "counting",
+          "clip_iqa": 0.5146,
+          "imagereward": 0.5174,
+          "hpsv21": 23.3972,
+          "pick": 22.3578,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0252",
+          "cat": "counting",
+          "clip_iqa": 0.9379,
+          "imagereward": 1.0836,
+          "hpsv21": 30.1691,
+          "pick": 22.3842,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0253",
+          "cat": "counting",
+          "clip_iqa": 0.6535,
+          "imagereward": -2.1997,
+          "hpsv21": 17.2381,
+          "pick": 17.8619,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0254",
+          "cat": "counting",
+          "clip_iqa": 0.4916,
+          "imagereward": -0.979,
+          "hpsv21": 20.5632,
+          "pick": 20.4299,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0255",
+          "cat": "counting",
+          "clip_iqa": 0.3838,
+          "imagereward": -0.4611,
+          "hpsv21": 21.953,
+          "pick": 21.0866,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0256",
+          "cat": "counting",
+          "clip_iqa": 0.5459,
+          "imagereward": -2.1283,
+          "hpsv21": 21.8298,
+          "pick": 21.1024,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0257",
+          "cat": "counting",
+          "clip_iqa": 0.8965,
+          "imagereward": -0.1835,
+          "hpsv21": 23.3144,
+          "pick": 20.6381,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0258",
+          "cat": "counting",
+          "clip_iqa": 0.9053,
+          "imagereward": 0.9592,
+          "hpsv21": 26.1411,
+          "pick": 20.0521,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0345",
+          "cat": "colors",
+          "clip_iqa": 0.5195,
+          "imagereward": 0.3339,
+          "hpsv21": 26.7613,
+          "pick": 21.5244,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0346",
+          "cat": "colors",
+          "clip_iqa": 0.8201,
+          "imagereward": 1.4344,
+          "hpsv21": 25.4097,
+          "pick": 21.8218,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0347",
+          "cat": "colors",
+          "clip_iqa": 0.7901,
+          "imagereward": 1.2687,
+          "hpsv21": 29.3383,
+          "pick": 23.822,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0348",
+          "cat": "colors",
+          "clip_iqa": 0.5894,
+          "imagereward": 1.7447,
+          "hpsv21": 23.0668,
+          "pick": 21.2621,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0349",
+          "cat": "colors",
+          "clip_iqa": 0.4225,
+          "imagereward": -2.1792,
+          "hpsv21": 18.048,
+          "pick": 18.1335,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0350",
+          "cat": "colors",
+          "clip_iqa": 0.8658,
+          "imagereward": 0.6835,
+          "hpsv21": 25.9146,
+          "pick": 21.4579,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0351",
+          "cat": "colors",
+          "clip_iqa": 0.6979,
+          "imagereward": 1.755,
+          "hpsv21": 30.0139,
+          "pick": 24.449,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0352",
+          "cat": "colors",
+          "clip_iqa": 0.6212,
+          "imagereward": 0.6355,
+          "hpsv21": 21.8688,
+          "pick": 19.7766,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0445",
+          "cat": "position",
+          "clip_iqa": 0.6256,
+          "imagereward": 0.1611,
+          "hpsv21": 23.3638,
+          "pick": 20.8499,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0446",
+          "cat": "position",
+          "clip_iqa": 0.4916,
+          "imagereward": -1.3588,
+          "hpsv21": 16.9889,
+          "pick": 19.9442,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0447",
+          "cat": "position",
+          "clip_iqa": 0.6261,
+          "imagereward": 0.2804,
+          "hpsv21": 23.3481,
+          "pick": 20.7036,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0448",
+          "cat": "position",
+          "clip_iqa": 0.779,
+          "imagereward": 1.4669,
+          "hpsv21": 26.3938,
+          "pick": 20.582,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0449",
+          "cat": "position",
+          "clip_iqa": 0.5221,
+          "imagereward": 0.6609,
+          "hpsv21": 21.1402,
+          "pick": 21.4879,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0450",
+          "cat": "position",
+          "clip_iqa": 0.7759,
+          "imagereward": -1.0218,
+          "hpsv21": 24.4644,
+          "pick": 20.4077,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0451",
+          "cat": "position",
+          "clip_iqa": 0.6114,
+          "imagereward": 1.8232,
+          "hpsv21": 27.4258,
+          "pick": 22.55,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0452",
+          "cat": "position",
+          "clip_iqa": 0.6467,
+          "imagereward": -1.8487,
+          "hpsv21": 22.8374,
+          "pick": 21.1591,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0545",
+          "cat": "color_attr",
+          "clip_iqa": 0.7262,
+          "imagereward": 0.8101,
+          "hpsv21": 26.4764,
+          "pick": 22.6901,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0546",
+          "cat": "color_attr",
+          "clip_iqa": 0.7497,
+          "imagereward": -0.8316,
+          "hpsv21": 23.8412,
+          "pick": 22.4985,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0547",
+          "cat": "color_attr",
+          "clip_iqa": 0.6736,
+          "imagereward": 1.9236,
+          "hpsv21": 29.1354,
+          "pick": 22.7759,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0548",
+          "cat": "color_attr",
+          "clip_iqa": 0.9033,
+          "imagereward": -0.4763,
+          "hpsv21": 26.7564,
+          "pick": 23.1545,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0549",
+          "cat": "color_attr",
+          "clip_iqa": 0.6383,
+          "imagereward": 1.5505,
+          "hpsv21": 20.3906,
+          "pick": 21.2014,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0550",
+          "cat": "color_attr",
+          "clip_iqa": 0.4188,
+          "imagereward": 0.7003,
+          "hpsv21": 24.0199,
+          "pick": 21.3159,
+          "geneval_ok": 0.0
+        },
+        {
+          "id": "ge0551",
+          "cat": "color_attr",
+          "clip_iqa": 0.7958,
+          "imagereward": 0.5916,
+          "hpsv21": 29.255,
+          "pick": 21.5844,
+          "geneval_ok": 1.0
+        },
+        {
+          "id": "ge0552",
+          "cat": "color_attr",
+          "clip_iqa": 0.7752,
+          "imagereward": -2.1036,
+          "hpsv21": 16.0713,
+          "pick": 19.2768,
+          "geneval_ok": 0.0
+        }
+      ],
+      "fid_vs_dense": 248.32,
+      "kid_vs_dense": 0.06451
+    }
+  },
+  "wilcoxon": {
+    "ours_7x_hmax_vs_jit_7x": {
+      "clip_iqa": {
+        "jit": 0.7016,
+        "ours": 0.6641,
+        "delta": -0.0376,
+        "ci95": [
+          -0.0746,
+          -0.0016
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.064886242135481
+      },
+      "imagereward": {
+        "jit": 0.8722,
+        "ours": 0.8085,
+        "delta": -0.0637,
+        "ci95": [
+          -0.1964,
+          0.0546
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.3988547028530327
+      },
+      "hpsv21": {
+        "jit": 27.2648,
+        "ours": 26.903,
+        "delta": -0.3618,
+        "ci95": [
+          -0.8293,
+          0.0753
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.09908592454842413
+      },
+      "pick": {
+        "jit": 22.4307,
+        "ours": 22.3369,
+        "delta": -0.0937,
+        "ci95": [
+          -0.2283,
+          0.0381
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.23352895058251377
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.54,
+        "delta": 0.02,
+        "ci95": [
+          -0.06,
+          0.12
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_7x_native_sum_hmax_vs_jit_7x": {
+      "clip_iqa": {
+        "jit": 0.7016,
+        "ours": 0.6788,
+        "delta": -0.0229,
+        "ci95": [
+          -0.0733,
+          0.0276
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.2566826299007601
+      },
+      "imagereward": {
+        "jit": 0.8722,
+        "ours": 0.8053,
+        "delta": -0.0669,
+        "ci95": [
+          -0.1678,
+          0.0248
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.27372721377670217
+      },
+      "hpsv21": {
+        "jit": 27.2648,
+        "ours": 26.901,
+        "delta": -0.3638,
+        "ci95": [
+          -0.8258,
+          0.1033
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.07395602411280144
+      },
+      "pick": {
+        "jit": 22.4307,
+        "ours": 22.3173,
+        "delta": -0.1133,
+        "ci95": [
+          -0.2551,
+          0.0332
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.10525460779046192
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.52,
+        "delta": 0.0,
+        "ci95": [
+          -0.12,
+          0.12
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_7x_native_sum_hmax_vs_dense_8s": {
+      "clip_iqa": {
+        "jit": 0.7477,
+        "ours": 0.6788,
+        "delta": -0.0689,
+        "ci95": [
+          -0.1437,
+          0.0035
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.24122024636948858
+      },
+      "imagereward": {
+        "jit": 0.9629,
+        "ours": 0.8053,
+        "delta": -0.1576,
+        "ci95": [
+          -0.4247,
+          0.1037
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.04193213473556767
+      },
+      "hpsv21": {
+        "jit": 28.7299,
+        "ours": 26.901,
+        "delta": -1.8289,
+        "ci95": [
+          -2.6564,
+          -1.0137
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 4.011462634423424e-05
+      },
+      "pick": {
+        "jit": 22.8522,
+        "ours": 22.3173,
+        "delta": -0.5348,
+        "ci95": [
+          -0.8148,
+          -0.2632
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.0011051033525024678
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.52,
+        "delta": 0.0,
+        "ci95": [
+          -0.1,
+          0.1
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "jit_7x_vs_dense_8s": {
+      "clip_iqa": {
+        "jit": 0.7477,
+        "ours": 0.7016,
+        "delta": -0.0461,
+        "ci95": [
+          -0.1168,
+          0.0242
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.2999546071877397
+      },
+      "imagereward": {
+        "jit": 0.9629,
+        "ours": 0.8722,
+        "delta": -0.0907,
+        "ci95": [
+          -0.3512,
+          0.1716
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.20447619481721802
+      },
+      "hpsv21": {
+        "jit": 28.7299,
+        "ours": 27.2648,
+        "delta": -1.4651,
+        "ci95": [
+          -2.3242,
+          -0.6425
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.0035436448551049438
+      },
+      "pick": {
+        "jit": 22.8522,
+        "ours": 22.4307,
+        "delta": -0.4215,
+        "ci95": [
+          -0.7276,
+          -0.1249
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.03286210881230289
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.52,
+        "delta": 0.0,
+        "ci95": [
+          -0.08,
+          0.08
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_8x_native_sum_vs_jit_7x": {
+      "clip_iqa": {
+        "jit": 0.7016,
+        "ours": 0.7246,
+        "delta": 0.023,
+        "ci95": [
+          -0.0181,
+          0.0669
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.5272794190915597
+      },
+      "imagereward": {
+        "jit": 0.8722,
+        "ours": 0.8899,
+        "delta": 0.0177,
+        "ci95": [
+          -0.1463,
+          0.1925
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.9466061989829431
+      },
+      "hpsv21": {
+        "jit": 27.2648,
+        "ours": 26.3757,
+        "delta": -0.8891,
+        "ci95": [
+          -1.4193,
+          -0.3749
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.007609452352863144
+      },
+      "pick": {
+        "jit": 22.4307,
+        "ours": 21.8678,
+        "delta": -0.5628,
+        "ci95": [
+          -0.7853,
+          -0.3232
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.0451820186219152e-05
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.5,
+        "delta": -0.02,
+        "ci95": [
+          -0.1,
+          0.06
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_7x_native_teacache_vs_jit_7x": {
+      "clip_iqa": {
+        "jit": 0.7016,
+        "ours": 0.5776,
+        "delta": -0.124,
+        "ci95": [
+          -0.1697,
+          -0.0743
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 4.037018008995934e-06
+      },
+      "imagereward": {
+        "jit": 0.8722,
+        "ours": 0.7888,
+        "delta": -0.0834,
+        "ci95": [
+          -0.1909,
+          0.0138
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.19095974436218555
+      },
+      "hpsv21": {
+        "jit": 27.2648,
+        "ours": 26.8402,
+        "delta": -0.4245,
+        "ci95": [
+          -0.915,
+          0.0829
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.09587280719576707
+      },
+      "pick": {
+        "jit": 22.4307,
+        "ours": 22.2071,
+        "delta": -0.2235,
+        "ci95": [
+          -0.376,
+          -0.0741
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.002799360749817126
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.54,
+        "delta": 0.02,
+        "ci95": [
+          -0.08,
+          0.12
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_7x_native_teacache_vs_dense_6s": {
+      "clip_iqa": {
+        "jit": 0.5799,
+        "ours": 0.5776,
+        "delta": -0.0023,
+        "ci95": [
+          -0.0738,
+          0.0692
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.878334307774896
+      },
+      "imagereward": {
+        "jit": 0.7737,
+        "ours": 0.7888,
+        "delta": 0.0151,
+        "ci95": [
+          -0.2874,
+          0.3259
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.6253677971440439
+      },
+      "hpsv21": {
+        "jit": 27.1874,
+        "ours": 26.8402,
+        "delta": -0.3471,
+        "ci95": [
+          -1.3196,
+          0.642
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.2910353177271219
+      },
+      "pick": {
+        "jit": 22.6132,
+        "ours": 22.2071,
+        "delta": -0.406,
+        "ci95": [
+          -0.6811,
+          -0.1395
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.007158095833210254
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.54,
+        "delta": 0.02,
+        "ci95": [
+          -0.08,
+          0.12
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_10x_hmax_vs_jit_10x_rep_pad": {
+      "clip_iqa": {
+        "jit": 0.6506,
+        "ours": 0.6575,
+        "delta": 0.0069,
+        "ci95": [
+          -0.0223,
+          0.0362
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.6958267559525636
+      },
+      "imagereward": {
+        "jit": -0.2411,
+        "ours": 0.1166,
+        "delta": 0.3578,
+        "ci95": [
+          0.1821,
+          0.5595
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.00032407658280853013
+      },
+      "hpsv21": {
+        "jit": 21.9036,
+        "ours": 23.6174,
+        "delta": 1.7138,
+        "ci95": [
+          1.1629,
+          2.2592
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.8673260271384606e-07
+      },
+      "pick": {
+        "jit": 20.2992,
+        "ours": 21.0241,
+        "delta": 0.7249,
+        "ci95": [
+          0.5266,
+          0.9286
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 8.855280952957401e-10
+      },
+      "geneval_ok": {
+        "jit": 0.42,
+        "ours": 0.48,
+        "delta": 0.06,
+        "ci95": [
+          -0.06,
+          0.18
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 0.5078125
+      }
+    },
+    "ours_10x_native_sum_hmax_vs_jit_10x_rep_pad": {
+      "clip_iqa": {
+        "jit": 0.6506,
+        "ours": 0.6652,
+        "delta": 0.0146,
+        "ci95": [
+          -0.0151,
+          0.0445
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.44326672141018975
+      },
+      "imagereward": {
+        "jit": -0.2411,
+        "ours": 0.1323,
+        "delta": 0.3735,
+        "ci95": [
+          0.1612,
+          0.6046
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.0021224348550905603
+      },
+      "hpsv21": {
+        "jit": 21.9036,
+        "ours": 23.6913,
+        "delta": 1.7877,
+        "ci95": [
+          1.2722,
+          2.3281
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 2.6378053519238165e-08
+      },
+      "pick": {
+        "jit": 20.2992,
+        "ours": 20.9509,
+        "delta": 0.6516,
+        "ci95": [
+          0.4701,
+          0.8446
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.158324636207908e-08
+      },
+      "geneval_ok": {
+        "jit": 0.42,
+        "ours": 0.44,
+        "delta": 0.02,
+        "ci95": [
+          -0.08,
+          0.12
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 1.0
+      }
+    },
+    "ours_10x_native_sum_hmax_vs_ours_10x_hmax": {
+      "clip_iqa": {
+        "jit": 0.6575,
+        "ours": 0.6652,
+        "delta": 0.0077,
+        "ci95": [
+          -0.0144,
+          0.0321
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.7521534307154649
+      },
+      "imagereward": {
+        "jit": 0.1166,
+        "ours": 0.1323,
+        "delta": 0.0157,
+        "ci95": [
+          -0.1754,
+          0.2292
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.4042577575813002
+      },
+      "hpsv21": {
+        "jit": 23.6174,
+        "ours": 23.6913,
+        "delta": 0.0739,
+        "ci95": [
+          -0.4717,
+          0.5871
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.44326672141018975
+      },
+      "pick": {
+        "jit": 21.0241,
+        "ours": 20.9509,
+        "delta": -0.0732,
+        "ci95": [
+          -0.2665,
+          0.101
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.7464023863321088
+      },
+      "geneval_ok": {
+        "jit": 0.48,
+        "ours": 0.44,
+        "delta": -0.04,
+        "ci95": [
+          -0.14,
+          0.06
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 0.6875
+      }
+    },
+    "ours_10x_native_sum_hmax_vs_dense_6s": {
+      "clip_iqa": {
+        "jit": 0.5799,
+        "ours": 0.6652,
+        "delta": 0.0853,
+        "ci95": [
+          0.0225,
+          0.1482
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.017575449774248852
+      },
+      "imagereward": {
+        "jit": 0.7737,
+        "ours": 0.1323,
+        "delta": -0.6413,
+        "ci95": [
+          -0.9929,
+          -0.3099
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.0001362867761987019
+      },
+      "hpsv21": {
+        "jit": 27.1874,
+        "ours": 23.6913,
+        "delta": -3.496,
+        "ci95": [
+          -4.5119,
+          -2.4822
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 4.578190981874286e-08
+      },
+      "pick": {
+        "jit": 22.6132,
+        "ours": 20.9509,
+        "delta": -1.6623,
+        "ci95": [
+          -2.0031,
+          -1.3337
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.1368683772161603e-12
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.44,
+        "delta": -0.08,
+        "ci95": [
+          -0.2,
+          0.02
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 0.2890625
+      }
+    },
+    "jit_10x_rep_pad_vs_dense_6s": {
+      "clip_iqa": {
+        "jit": 0.5799,
+        "ours": 0.6506,
+        "delta": 0.0707,
+        "ci95": [
+          0.009,
+          0.1332
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 0.055465717070337206
+      },
+      "imagereward": {
+        "jit": 0.7737,
+        "ours": -0.2411,
+        "delta": -1.0148,
+        "ci95": [
+          -1.3901,
+          -0.6396
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.0633089786438177e-06
+      },
+      "hpsv21": {
+        "jit": 27.1874,
+        "ours": 21.9036,
+        "delta": -5.2838,
+        "ci95": [
+          -6.2896,
+          -4.3133
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.3535839116229909e-12
+      },
+      "pick": {
+        "jit": 22.6132,
+        "ours": 20.2992,
+        "delta": -2.3139,
+        "ci95": [
+          -2.6327,
+          -2.0019
+        ],
+        "test": "wilcoxon_2sided",
+        "p_2sided": 1.7763568394002505e-15
+      },
+      "geneval_ok": {
+        "jit": 0.52,
+        "ours": 0.42,
+        "delta": -0.1,
+        "ci95": [
+          -0.22,
+          0.02
+        ],
+        "test": "mcnemar_exact",
+        "p_2sided": 0.1796875
+      }
+    }
+  }
+}

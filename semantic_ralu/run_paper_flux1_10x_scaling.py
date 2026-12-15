@@ -180,6 +180,14 @@ class Flux1MultiStepJointCollector:
 
 
 class Flux1ProofJiTPipe(FluxPipeline_JiT):
+    def enable_vae_tiling(self):
+        if getattr(self, "vae", None) is not None and hasattr(self.vae, "enable_tiling"):
+            self.vae.enable_tiling()
+
+    def enable_vae_slicing(self):
+        if getattr(self, "vae", None) is not None and hasattr(self.vae, "enable_slicing"):
+            self.vae.enable_slicing()
+
     def setup_proof(self, collector: Flux1MultiStepJointCollector, semantic_weight: float = 0.70, entropy_gamma: float = 2.0):
         self._collector = collector
         self.use_semantic_jit = False
