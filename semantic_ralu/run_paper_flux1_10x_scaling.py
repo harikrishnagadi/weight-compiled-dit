@@ -224,9 +224,13 @@ class Flux1ProofJiTPipe(FluxPipeline_JiT):
                 f"FLUX.1 Joint JiT hook missed transition! step={cur_step}, attn={None if attn is None else tuple(attn.shape)}, active={len(active_indices)}"
             )
 
-        s_active = compute_joint_mmdit_saliency(attn, gamma=self.entropy_gamma).to(
-            device=y_full.device, dtype=y_full.dtype
-        )
+        tok_agg = getattr(self, "_tok_agg_override", "max")
+        if tok_agg == "sum" and self.entropy_gamma == 0.0:
+            s_active = attn.float().sum(dim=-1).to(device=y_full.device, dtype=y_full.dtype)
+        else:
+            s_active = compute_joint_mmdit_saliency(attn, gamma=self.entropy_gamma).to(
+                device=y_full.device, dtype=y_full.dtype
+            )
         N_packed = H_packed * W_packed
         s_full = self._irregular_interpolation(
             s_active.view(1, -1, 1), active_indices, N_packed, 1, H_packed, W_packed, y_full.device, y_full.dtype

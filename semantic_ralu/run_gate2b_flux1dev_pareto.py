@@ -228,9 +228,9 @@ def main():
         nargs="+",
         default=[
             "dense_28s", "dense_8s", "dense_6s",
-            "jit_7x", "ours_7x_hmax", "ours_7x_hmean",
-            "ours_8x_rep_pad", "ours_7x_teacache",
-            "jit_10x_rep_pad", "ours_10x_hmax", "ours_10x_hmean",
+            "jit_7x", "ours_7x_hmax", "ours_7x_native_sum_hmax",
+            "ours_8x_native_sum", "ours_7x_native_teacache",
+            "jit_10x_rep_pad", "ours_10x_hmax", "ours_10x_native_sum_hmax",
         ],
     )
     ap.add_argument("--out-root", default="/content/gate2b_flux1dev_pareto_N50")
@@ -325,15 +325,16 @@ def main():
             continue
 
         head_agg = "mean" if "hmean" in cname else "max"
-        use_tcache = (cname == "ours_7x_teacache")
+        use_tcache = ("teacache" in cname)
         cache_skips = {8, 10} if use_tcache else set()  # skip 2 of 4 dense finishing steps on default_7x (steps 7..10)!
+        use_native_sum = ("native_sum" in cname or "native_teacache" in cname)
 
-        if cname in ("jit_7x", "ours_7x_hmax", "ours_7x_hmean", "ours_7x_teacache"):
+        if cname in ("jit_7x", "ours_7x_hmax", "ours_7x_hmean", "ours_7x_native_sum_hmax", "ours_7x_teacache", "ours_7x_native_teacache"):
             pipe_jit.set_params(preset="default_7x")
             steps = 11
             use_sem = (cname != "jit_7x")
             pad_mode = "zero" if cname == "jit_7x" else "replicate"
-        elif cname == "ours_8x_rep_pad":
+        elif cname in ("ours_8x_rep_pad", "ours_8x_native_sum"):
             pipe_jit.set_params(
                 preset=None, total_steps=10,
                 stage_ratios=[0.30, 0.60, 0.85, 1.00],
@@ -343,7 +344,7 @@ def main():
             )
             steps = 10
             use_sem, pad_mode = True, "replicate"
-        elif cname in ("jit_10x_rep_pad", "ours_10x_hmax", "ours_10x_hmean"):
+        elif cname in ("jit_10x_rep_pad", "ours_10x_hmax", "ours_10x_hmean", "ours_10x_native_sum_hmax"):
             pipe_jit.set_params(
                 preset=None, total_steps=10,
                 stage_ratios=[0.35, 0.65, 0.90, 1.00],
@@ -361,7 +362,9 @@ def main():
         collect_steps = {s - 1 for s, dens in zip(stage_steps[:-1], pipe_jit.params["sparsity_ratios"][1:]) if dens < 0.999}
         pipe_jit.use_semantic_jit = use_sem
         pipe_jit.variance_pad_mode = pad_mode
-        print(f"\n>>> [{cname}] steps={steps} pad={pad_mode} sem={use_sem} agg={head_agg} collect={sorted(collect_steps)} tcache={sorted(cache_skips)}", flush=True)
+        pipe_jit.entropy_gamma = 0.0 if use_native_sum else 2.0
+        pipe_jit._tok_agg_override = "sum" if use_native_sum else "max"
+        print(f"\n>>> [{cname}] steps={steps} pad={pad_mode} sem={use_sem} agg={head_agg} native_sum={use_native_sum} collect={sorted(collect_steps)} tcache={sorted(cache_skips)}", flush=True)
 
         for i, item in enumerate(prompts):
             pid = item["id"]
@@ -397,17 +400,17 @@ def main():
     smf.get_stratified_geneval = lambda n: prompts
     pairs = [
         ("jit_7x", "ours_7x_hmax"),
-        ("jit_7x", "ours_7x_hmean"),
-        ("dense_8s", "ours_7x_hmax"),
-        ("dense_8s", "ours_7x_hmean"),
-        ("jit_7x", "ours_8x_rep_pad"),
-        ("jit_7x", "ours_7x_teacache"),
+        ("jit_7x", "ours_7x_native_sum_hmax"),
+        ("dense_8s", "ours_7x_native_sum_hmax"),
+        ("dense_8s", "jit_7x"),
+        ("jit_7x", "ours_8x_native_sum"),
+        ("jit_7x", "ours_7x_native_teacache"),
+        ("dense_6s", "ours_7x_native_teacache"),
         ("jit_10x_rep_pad", "ours_10x_hmax"),
-        ("jit_10x_rep_pad", "ours_10x_hmean"),
-        ("dense_6s", "ours_10x_hmax"),
-        ("dense_6s", "ours_10x_hmean"),
-        ("ours_10x_hmax", "ours_10x_hmean"),
-        ("ours_7x_hmax", "ours_7x_hmean"),
+        ("jit_10x_rep_pad", "ours_10x_native_sum_hmax"),
+        ("ours_10x_hmax", "ours_10x_native_sum_hmax"),
+        ("dense_6s", "ours_10x_native_sum_hmax"),
+        ("dense_6s", "jit_10x_rep_pad"),
     ]
     evaluate_dir_batched(
         out_root=out_root,
