@@ -54,6 +54,7 @@ static size_t g_gn_scratch_size = 0;
 static id<MTLComputePipelineState> p_f32_to_bf16, p_bf16_to_f32, p_bf16_to_fp16, p_fp16_to_f32,
     p_sq4_dequant_f32, p_sq4_dequant_fp16_v4, p_nf4_dequant_fp16_v4, p_sq8_dequant_fp16_v4,
     p_sq4_fused_64x64x16, p_nunchaku_w4_r32_fused, p_nunchaku_nf4_r32_fused, p_mfa_sdpa_d128,
+    p_mpp_nf4_f32, p_mpp_nf4_bf16, p_mpp_w4_f32, p_mpp_w4_bf16, p_mpp_sq8_f32, p_mpp_sq8_bf16,
     p_silu, p_add, p_add_bias, p_swiglu,
     p_residual, p_fill_rows, p_layer_norm_mod, p_rms_norm, p_rms_norm_residual,
     p_key_mask_bias, p_causal_mask_bias,
@@ -817,6 +818,193 @@ kernel void upsample2x(device float *out, device const float *in, constant int &
 )MSL";
 
 /* ========================================================================
+ * Metal 4 MPP (tensor_ops::matmul2d) Zero-Scratch Coalesced Fused Kernels
+ * Compiled separately with MTLLanguageVersion 4.0 (graceful fallback on macOS < 26).
+ * Eliminates 170 MB FP16 weight scratch (SQ8) + 127 MB FP32 output scratch (BF16).
+ * ======================================================================== */
+static NSString *mpp_kernel_source = @R"MSL4(
+#include <MetalPerformancePrimitives/MetalPerformancePrimitives.h>
+#include <metal_stdlib>
+#include <metal_tensor>
+using namespace metal;
+using namespace mpp::tensor_ops;
+
+constant half MPP_NF4_LUT[16] = {
+    half(-1.0000000f), half(-0.6961928f), half(-0.5250731f), half(-0.3949175f),
+    half(-0.2844414f), half(-0.1847734f), half(-0.0910500f), half( 0.0000000f),
+    half( 0.0795803f), half( 0.1609302f), half( 0.2461123f), half( 0.3379152f),
+    half( 0.4407098f), half( 0.5626170f), half( 0.7229568f), half( 1.0000000f)
+};
+
+struct MppGemmParams { uint M, N, K, R, gshift; };
+
+/* QMODE: 0 = INT4 (SQ4), 1 = NF4, 2 = INT8 (SQ8); OUT_BF16: direct bfloat store */
+template<int QMODE, bool OUT_BF16, typename OutT>
+inline void mpp_quant_fused_impl(device OutT *Y, device half *X,
+                                 device const uchar *QW, device const half *Scales,
+                                 device half *Z, device half *L1,
+                                 threadgroup half *Bs,
+                                 constant MppGemmParams &p,
+                                 uint2 tgid, uint tid) {
+    constexpr uint BM = 64, BN = 64, BK = 64;
+
+    uint tg_m = tgid.x * BM;
+    uint tg_n = tgid.y * BN;
+    uint ng = p.K >> p.gshift;
+
+    auto a_full = tensor<device half, dextents<int, 2>, tensor_inline>(X, dextents<int, 2>(p.K, p.M));
+    auto b_tile = tensor<threadgroup half, extents<int, BK, BN>, tensor_inline>(Bs, extents<int, BK, BN>());
+
+    constexpr auto desc = matmul2d_descriptor(BM, BN, BK, false, true, false,
+                                              matmul2d_descriptor::mode::multiply_accumulate);
+    matmul2d<desc, execution_simdgroups<4>> mm;
+    auto l0 = a_full.slice<BK, BM>(0, tg_m);
+    auto acc = mm.get_destination_cooperative_tensor<decltype(l0), decltype(b_tile), float>();
+    #pragma unroll
+    for (uint i = 0; i < acc.get_capacity(); ++i)
+        if (acc.is_valid_element(i)) acc[i] = 0.0f;
+
+    if (QMODE == 2) {
+        /* SQ8: 128 threads = 8 rows x 16 threads/row; 16 lanes read 64 contiguous bytes! */
+        uint r0 = tid >> 4;
+        uint c4 = (tid & 15u) * 4u;
+        device const char *QW8 = (device const char *)QW;
+        for (uint kb = 0; kb < p.K; kb += BK) {
+            uint g_idx = (kb + c4) >> p.gshift;
+            #pragma unroll
+            for (uint step = 0; step < 8; ++step) {
+                uint row = r0 + step * 8;
+                uint gn = tg_n + row;
+                threadgroup half4 *bd = (threadgroup half4 *)(Bs + row * BK + c4);
+                if (gn < p.N) {
+                    half s = Scales[(ulong)gn * ng + g_idx];
+                    char4 q = *(device const char4 *)(QW8 + (ulong)gn * p.K + kb + c4);
+                    *bd = half4(q) * s;
+                } else {
+                    *bd = half4(0);
+                }
+            }
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            auto left = a_full.slice<BK, BM>(kb, tg_m);
+            mm.run(left, b_tile, acc);
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+        }
+    } else {
+        /* NF4 / SQ4: 128 threads = 16 rows x 8 threads/row; 8 lanes read 32 contiguous bytes! */
+        uint r0 = tid >> 3;
+        uint c8 = (tid & 7u) * 8u;
+        uint c_byte = (tid & 7u) * 4u;
+        uint Kh = p.K >> 1;
+        for (uint kb = 0; kb < p.K; kb += BK) {
+            uint g_idx = (kb + c8) >> p.gshift;
+            uint k_byte = (kb >> 1) + c_byte;
+            #pragma unroll
+            for (uint step = 0; step < 4; ++step) {
+                uint row = r0 + step * 16;
+                uint gn = tg_n + row;
+                threadgroup half4 *bd = (threadgroup half4 *)(Bs + row * BK + c8);
+                if (gn < p.N) {
+                    half s = Scales[(ulong)gn * ng + g_idx];
+                    uchar4 b = *(device const uchar4 *)(QW + (ulong)gn * Kh + k_byte);
+                    if (QMODE == 1) {
+                        bd[0] = half4(MPP_NF4_LUT[b.x & 0xFu], MPP_NF4_LUT[b.x >> 4], MPP_NF4_LUT[b.y & 0xFu], MPP_NF4_LUT[b.y >> 4]) * s;
+                        bd[1] = half4(MPP_NF4_LUT[b.z & 0xFu], MPP_NF4_LUT[b.z >> 4], MPP_NF4_LUT[b.w & 0xFu], MPP_NF4_LUT[b.w >> 4]) * s;
+                    } else {
+                        half n8 = half(-8.0f) * s;
+                        bd[0] = fma(half4(b.x & 0xFu, b.x >> 4, b.y & 0xFu, b.y >> 4), s, n8);
+                        bd[1] = fma(half4(b.z & 0xFu, b.z >> 4, b.w & 0xFu, b.w >> 4), s, n8);
+                    }
+                } else {
+                    bd[0] = half4(0); bd[1] = half4(0);
+                }
+            }
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+            auto left = a_full.slice<BK, BM>(kb, tg_m);
+            mm.run(left, b_tile, acc);
+            threadgroup_barrier(mem_flags::mem_threadgroup);
+        }
+    }
+
+    if (QMODE != 2 && p.R > 0) {
+        constexpr auto desc_lr = matmul2d_descriptor(BM, BN, 32, false, true, false,
+                                                     matmul2d_descriptor::mode::multiply_accumulate);
+        matmul2d<desc_lr, execution_simdgroups<4>> mm_lr;
+        auto z_full  = tensor<device half, dextents<int, 2>, tensor_inline>(Z, dextents<int, 2>(p.R, p.M));
+        auto l1_full = tensor<device half, dextents<int, 2>, tensor_inline>(L1, dextents<int, 2>(p.R, p.N));
+        for (uint rb = 0; rb < p.R; rb += 32) {
+            auto zl  = z_full.slice<32, BM>(rb, tg_m);
+            auto l1r = l1_full.slice<32, BN>(rb, tg_n);
+            mm_lr.run(zl, l1r, acc);
+        }
+    }
+
+    if (OUT_BF16) {
+        #pragma unroll
+        for (uint i = 0; i < acc.get_capacity(); ++i) {
+            if (acc.is_valid_element(i)) {
+                auto pos = acc.get_multidimensional_index(i);
+                uint col = tg_n + pos[0], row = tg_m + pos[1];
+                if (col < p.N && row < p.M) Y[(ulong)row * p.N + col] = OutT(acc[i]);
+            }
+        }
+    } else {
+        auto y_full = tensor<device float, dextents<int, 2>, tensor_inline>((device float *)Y, dextents<int, 2>(p.N, p.M));
+        auto y_tile = y_full.slice(tg_n, tg_m);
+        acc.store(y_tile);
+    }
+}
+
+kernel void mpp_nf4_f32(device float *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                        device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                        device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                        constant MppGemmParams &p [[buffer(6)]],
+                        uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<1, false>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+kernel void mpp_nf4_bf16(device bfloat *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                         device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                         device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                         constant MppGemmParams &p [[buffer(6)]],
+                         uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<1, true>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+kernel void mpp_w4_f32(device float *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                       device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                       device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                       constant MppGemmParams &p [[buffer(6)]],
+                       uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<0, false>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+kernel void mpp_w4_bf16(device bfloat *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                        device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                        device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                        constant MppGemmParams &p [[buffer(6)]],
+                        uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<0, true>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+kernel void mpp_sq8_f32(device float *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                        device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                        device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                        constant MppGemmParams &p [[buffer(6)]],
+                        uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<2, false>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+kernel void mpp_sq8_bf16(device bfloat *Y [[buffer(0)]], device half *X [[buffer(1)]],
+                         device const uchar *QW [[buffer(2)]], device const half *Scales [[buffer(3)]],
+                         device half *Z [[buffer(4)]], device half *L1 [[buffer(5)]],
+                         constant MppGemmParams &p [[buffer(6)]],
+                         uint2 tgid [[threadgroup_position_in_grid]], uint tid [[thread_index_in_threadgroup]]) {
+    threadgroup half Bs[64 * 64];
+    mpp_quant_fused_impl<2, true>(Y, X, QW, Scales, Z, L1, Bs, p, tgid, tid);
+}
+)MSL4";
+
+/* ========================================================================
  * Setup, Memory, Command Buffer
  * ======================================================================== */
 
@@ -871,6 +1059,29 @@ int iris_dev_init(void) {
         p_gn_finalize = pipeline(lib, @"gn_finalize");
         p_gn_apply = pipeline(lib, @"gn_apply");
         p_upsample2x = pipeline(lib, @"upsample2x");
+
+        /* Optional Metal 4 MPP (tensor_ops::matmul2d) coalesced zero-scratch kernels */
+        {
+            MTLCompileOptions *mpp_opts = [[MTLCompileOptions alloc] init];
+            mpp_opts.languageVersion = (MTLLanguageVersion)(4 << 16);
+            NSError *mpp_err = nil;
+            id<MTLLibrary> mpp_lib = [g_device newLibraryWithSource:mpp_kernel_source
+                                                            options:mpp_opts
+                                                              error:&mpp_err];
+            if (mpp_lib) {
+                p_mpp_nf4_f32  = pipeline(mpp_lib, @"mpp_nf4_f32");
+                p_mpp_nf4_bf16 = pipeline(mpp_lib, @"mpp_nf4_bf16");
+                p_mpp_w4_f32   = pipeline(mpp_lib, @"mpp_w4_f32");
+                p_mpp_w4_bf16  = pipeline(mpp_lib, @"mpp_w4_bf16");
+                p_mpp_sq8_f32  = pipeline(mpp_lib, @"mpp_sq8_f32");
+                p_mpp_sq8_bf16 = pipeline(mpp_lib, @"mpp_sq8_bf16");
+                fprintf(stderr, "iris_dev: Metal 4 MPP kernels ready (nf4=%d sq8=%d)\n",
+                        p_mpp_nf4_f32 != nil, p_mpp_sq8_f32 != nil);
+            } else {
+                fprintf(stderr, "iris_dev: Metal 4 MPP compile FAILED: %s\n",
+                        mpp_err ? mpp_err.localizedDescription.UTF8String : "unknown");
+            }
+        }
         if (!p_f32_to_bf16 || !p_bf16_to_f32 || !p_bf16_to_fp16 || !p_fp16_to_f32 ||
             !p_sq4_dequant_f32 || !p_sq4_dequant_fp16_v4 || !p_sq4_fused_64x64x16 || !p_mfa_sdpa_d128 ||
             !p_silu || !p_add || !p_add_bias || !p_swiglu || !p_residual ||
@@ -1478,13 +1689,13 @@ static MPSMatrixMultiplication *cached_mpsmm(int m, int n, int k, int beta_one) 
 
 static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
                        const iris_sq4_dev_weight_t *W, int rows) {
-    /* IRIS_SQ4_KERNEL: default "mps16" (vectorized fp16 dequant + MPSMatrixMultiplication fp16->f32
-     * + beta=1.0 fused LR, 0.5x scratch, 86% M2 peak), "fused" (0-MB weight scratch simdgroup_matrix),
-     * or "f32" (legacy MPSGraph FP32). */
+    /* IRIS_SQ4_KERNEL: "mpp" (Metal 4 MPP coalesced 0-scratch NF4/SQ8 + direct BF16),
+     * "nunchaku" (simdgroup NF4+r32), "mps16" (default fp16 dequant + MPS), "fused", or "f32". */
     static int mode = -1;
     if (mode < 0) {
         const char *k = getenv("IRIS_SQ4_KERNEL");
         if (k && !strcmp(k, "f32")) mode = 2;
+        else if (k && !strcmp(k, "mpp")) mode = 4;
         else if (k && !strcmp(k, "nunchaku")) mode = 3;
         else if (k && !strcmp(k, "fused")) mode = 1;
         else mode = 0;
@@ -1493,6 +1704,51 @@ static void linear_sq4(void *y, MPSDataType type, const uint16_t *x,
     int in = (int)W->in_f, out = (int)W->out_f, rank = (int)W->rank;
     @autoreleasepool {
         size_t xn = (size_t)rows * in, wn = (size_t)out * in, yn = (size_t)rows * out;
+
+        /* Fast zero-scratch Metal 4 MPP path (skips 170 MB weight scratch AND 127 MB FP32 Y scratch!) */
+        if (mode == 4 && p_mpp_nf4_f32 && (in % 64 == 0) && (out % 2 == 0) &&
+            (rank % 32 == 0) && W->group_size >= 8 && (rank == 0 || (W->l1 && W->l2))) {
+            uint16_t *xh = sq4_h_scratch(0, xn);
+            if (!xh) return;
+            id<MTLComputeCommandEncoder> e = begin(p_bf16_to_fp16);
+            arg_ptr(e, xh, 0);
+            arg_ptr(e, x, 1);
+            arg_ulong(e, xn, 2);
+            end_elementwise(e, xn);
+
+            int is_sq8 = (W->magic == 0x53513831u);
+            int is_nf4 = (W->magic == 0x4E463431u);
+            int out_bf16 = (type != MPSDataTypeFloat32);
+            uint16_t *th = (!is_sq8 && rank > 0) ? sq4_h_scratch(2, (size_t)rows * rank) : NULL;
+            if (!is_sq8 && rank > 0) {
+                if (!th) return;
+                MPSMatrix *mX  = wrap_mps_matrix(xh, rows, in, MPSDataTypeFloat16);
+                MPSMatrix *mL2 = wrap_mps_matrix(W->l2, rank, in, MPSDataTypeFloat16);
+                MPSMatrix *mT  = wrap_mps_matrix(th, rows, rank, MPSDataTypeFloat16);
+                [cached_mpsmm(rows, rank, in, 0) encodeToCommandBuffer:cmd() leftMatrix:mX rightMatrix:mL2 resultMatrix:mT];
+            }
+
+            id<MTLComputePipelineState> pso = is_sq8 ? (out_bf16 ? p_mpp_sq8_bf16 : p_mpp_sq8_f32)
+                                            : is_nf4 ? (out_bf16 ? p_mpp_nf4_bf16 : p_mpp_nf4_f32)
+                                                     : (out_bf16 ? p_mpp_w4_bf16  : p_mpp_w4_f32);
+            struct { uint32_t M, N, K, R, gshift; } mp = {
+                (uint32_t)rows, (uint32_t)out, (uint32_t)in,
+                (uint32_t)(is_sq8 ? 0 : rank), (uint32_t)__builtin_ctz(W->group_size)
+            };
+            e = begin(pso);
+            arg_ptr(e, y, 0);
+            arg_ptr(e, xh, 1);
+            arg_ptr(e, W->qweight, 2);
+            arg_ptr(e, W->scales, 3);
+            if (!is_sq8 && rank > 0) { arg_ptr(e, th, 4); arg_ptr(e, W->l1, 5); }
+            else { [e setBuffer:g_dummy offset:0 atIndex:4]; [e setBuffer:g_dummy offset:0 atIndex:5]; }
+            [e setBytes:&mp length:sizeof(mp) atIndex:6];
+            [e dispatchThreadgroups:MTLSizeMake((rows + 63) / 64, (out + 63) / 64, 1)
+              threadsPerThreadgroup:MTLSizeMake(128, 1, 1)];
+            [e endEncoding];
+            return;
+        }
+
         float *yf = (type == MPSDataTypeFloat32) ? (float *)y : wide_scratch(2, yn);
         if (!yf) return;
 

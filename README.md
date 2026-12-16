@@ -109,6 +109,47 @@ Compiling all 100 DiT linear layers with [`quantize_flux_nf4_svd.py`](engines/nu
 
 ![Nunchaku-Metal NF4+r32 vs INT4+r32 and INT8](assets/nunchaku_nf4_comparison.png)
 
+### 3. Metal 4 `MPP` (`tensor_ops::matmul2d`) + Strata-Style Systems × Algorithms Co-Design (Apple M2, 16 GB)
+
+Upgrading `Nunchaku-Metal` to macOS 26 **Metal 4 `MPP`** (`mpp::tensor_ops::matmul2d` with coalesced K-loads, `BK=64`, zero-scratch `SQ8` + `NF4+r32`, and direct `BF16` store — eliminating `~297 MB` of GPU scratch; [`engines/nunchaku_metal/bench_mpp_nunchaku.mm`](engines/nunchaku_metal/bench_mpp_nunchaku.mm), [`engines/flux2_klein_4b/iris_dev_metal_compiled.m`](engines/flux2_klein_4b/iris_dev_metal_compiled.m)) and combining **Strata-style sensitivity-guided mixed precision** (`MX48`, [`build_strata_mx48.py`](engines/nunchaku_metal/build_strata_mx48.py)) + compact **`15.7 MB`** `sgl.19` weights ([`extract_sgl19_only.py`](engines/flux2_klein_4b/extract_sgl19_only.py)) with **DiT Algorithmic Acceleration** decisively beats **both** Systems-Only and Algorithm-Only on consumer 16 GB unified memory:
+
+#### Kernel Microbenchmark (`512×512`, `C128`, Apple M2, `max_err = 0.00` bit-exact)
+| Projection | Old `Nunchaku` (`simdgroup`) | Old `SQ8 + MPS` (`170 MB` scratch) | **Metal 4 `MPP` `NF4+r32`** | **Metal 4 `MPP` `SQ8` (0-scratch)** |
+|---|---:|---:|---:|---:|
+| `sgl W_in` (`1152×27648×3072`) | `283.15 ms` (`0.70T`) | `199.75 ms` (`0.98T`) | **`106.77 ms` (`1.85T`, `2.65×`)** | **`111.65 ms` (`1.75T`, `1.79×`)** |
+| `sgl W_out` (`1152×3072×12288`) | `216.34 ms` (`0.40T`) | `91.50 ms` (`0.95T`) | **`47.06 ms` (`1.85T`, `4.60×`)** | **`49.91 ms` (`1.74T`, `1.83×`)** |
+| `dbl FFN` (`1024×9216×3072`) | `69.38 ms` (`0.84T`) | `112.75 ms` (`0.51T`) | **`31.98 ms` (`1.83T`, `2.17×`)** | **`33.48 ms` (`1.73T`, `3.37×`)** |
+
+#### End-to-End 2×2 Factorial: `FLUX.2-klein-4B` (`512×512`, `N=4`, [`results_strata_combo_flux2_512.json`](benchmarks/results_strata_combo_flux2_512.json))
+| Config (`--serve` on 16 GB MacBook Air M2) | Size | Total | Spd | DiT | DiT Spd | LPIPS ↓ | SSIM ↑ | PSNR ↑ | Face-LP ↓ | OCR CER ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `0_ref_int8_dense` (Ref INT8, `txt=512`, 4s) | `3.80G` | `141.56 s` | `1.00×` | `69.14 s` | `1.00×` | `0.0000` | `1.0000` | `∞` | `0.0000` | `0.000` |
+| `3_algo_only_4s` (Algo-Only: INT8 + `C128`+Trough) | `3.80G` | `147.09 s` | `0.96×` | `67.73 s` | `1.02×` | `0.1471` | `0.7664` | `20.21` | `0.1553` | `0.000` |
+| **`9_mpp_sys_mx48` (Sys-Only: `MPP` `MX48`, 4s)** | **`2.80G`** | **`46.51 s`**\* | **`3.04×`** | **`30.91 s`**\* | **`2.24×`** | **`0.0937`** | **`0.8376`** | **`22.42`** | **`0.1346`** | **`0.000`** |
+| `6_comb_strata_4s` (Combined `Nunchaku` `MX48`+Algo 4s) | `2.80G` | `29.05 s` | `4.87×` | `23.48 s` | `2.94×` | `0.1711` | `0.7290` | `18.98` | `0.1842` | `0.000` |
+| **`10_mpp_comb_mx48_4s` (Combined `MPP` `MX48`+Algo+`sgl19` 4s)** | **`2.80G`** | `31.64 s`\* | `4.47×` | **`21.84 s`** | **`3.17×`** | **`0.1733`** | **`0.7258`** | **`18.92`** | **`0.1850`** | **`0.000`** |
+| `8_comb_nf4_3s` (Combined `Nunchaku` `NF4`+Algo 3s) | `2.05G` | `21.46 s` | `6.60×` | `18.04 s` | `3.83×` | `0.2278` | `0.6677` | `17.28` | `0.2262` | `0.000` |
+| **`12_mpp_comb_nf4_3s` (Combined `MPP` `NF4`+Algo+`sgl19` 3s)** | **`2.05G`** | **`15.79 s`** | **`8.97×`** | **`13.06 s`** | **`5.29×`** | `0.2277` | `0.6653` | `17.26` | `0.2243` | **`0.000`** |
+
+*\*Unswapped warm runs hit `31.25–32.52 s` (`dit=26.1 s`) for `9_mpp_sys_mx48`, `24.86–27.36 s` (`dit=21.5 s`) for `10_mpp_comb_mx48_4s`, and **`15.26–15.38 s`** (`enc=0.90 s, dit=13.01 s, vae=1.20 s`) for `12_mpp_comb_nf4_3s`.*
+
+![FLUX.2-klein-4B Metal 4 MPP + Strata Systems x Algo 2x2 Proof](assets/strata_combo_flux2_512.png)
+
+#### Second-Architecture 2×2 Factorial: `Ideogram 4.6 dev` (`9.28B`, `384×384`, `N=4`, [`results_strata_combo_ideogram_384.json`](benchmarks/results_strata_combo_ideogram_384.json))
+Exploiting Ideogram 4.6's **opposite** layer geometry (compressing Front Conditioning Tower `L00–L19`, preserving Rear Synthesis Tower `L20–L33` in `Q4_K`):
+
+| Config (`sd-cli` sequential on 16 GB M2) | Size | Total | Spd | DiT | DiT Spd | LPIPS ↓ | SSIM ↑ | PSNR ↑ | Face-LP ↓ | OCR CER ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `0_ref_q4k_12s` (Ref `Q4_K_M`, 12s dense) | `5.81G` | `140.71 s` | `1.00×` | `131.76 s` | `1.00×` | `0.0000` | `1.0000` | `∞` | `0.0000` | `0.250` |
+| `1_sys_strata_mx34_12s` (Sys-Only: `Q3_K` Front/`Q4_K` Rear) | `4.77G` | `181.06 s` | `0.78×` | `172.28 s` | `0.76×` | `0.1621` | `0.8165` | `20.71` | `0.1066` | `0.250` |
+| `2_algo_q4k_champ` (Algo-Only: `Q4_K` + `Spec × L00–19`) | `5.81G` | `93.19 s` | `1.51×` | `85.61 s` | `1.54×` | **`0.1529`** | **`0.8246`** | **`21.76`** | `0.1373` | `0.250` |
+| **`3_comb_q40_champ` (Combined: `Q4_0` Front/`Q4_K` Rear + Algo)** | **`5.45G`** | **`65.99 s`** | **`2.13×`** | **`58.88 s`** | **`2.24×`** | `0.2002` | `0.7772` | `19.57` | `0.1564` | `0.250` |
+| `4_comb_mx34_champ` (Combined: `Q3_K` Front/`Q4_K` Rear + Algo) | `4.77G` | `78.33 s` | `1.80×` | `70.33 s` | `1.87×` | `0.2169` | `0.7727` | `18.91` | `0.1507` | `1.000` |
+
+*Key cross-architecture lesson:* On Apple Silicon DiTs (`M = 593–1041` compute-bound), **4-bit/8-bit register-fused kernels (`MPP NF4+r32 / SQ8` or `Q4_0 / Q4_K`)** outperform 3-bit K-quants (`Q3_K` is 44% slower in `ggml-metal` and hurts small typography when requantized from `Q4_K`).
+
+![Ideogram 4.6 dev Strata Systems x Algo 2x2 Proof](assets/strata_combo_ideogram_384.png)
+
 ---
 
 ## Track 4 (Research Paper Candidate) — Semantic Spatial Token Routing (`Semantic-RALU` & `Semantic-JiT`)

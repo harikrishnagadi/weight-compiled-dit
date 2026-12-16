@@ -3934,6 +3934,11 @@ static void ensure_compiled_lr(int dim, int ldh, int ldc) {
         uint32_t r = 0;
         if (fread(&r, 4, 1, fp) != 1) { fclose(fp); g_lr.failed = 1; return; }
         g_lr.rank[b] = (int)r;
+        if (r == 0) {
+            g_lr.V[b] = NULL;
+            g_lr.U[b] = NULL;
+            continue;
+        }
         size_t nV = (size_t)r * dim;
         size_t nU = (size_t)ldh * r;
         uint16_t *tmpV = malloc(nV * 2);
